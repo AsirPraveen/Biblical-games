@@ -1,0 +1,836 @@
+{
+ "verses": [
+  {
+   "id": "ps56_3",
+   "ref": "Psalm 56:3",
+   "virtue": "trust",
+   "power": 7,
+   "cost": 2,
+   "text": "What time I am afraid, I will trust in thee.",
+   "blanks": [
+    {
+     "word": "trust",
+     "decoys": [
+      "hide",
+      "delight",
+      "rest"
+     ]
+    },
+    {
+     "word": "afraid",
+     "decoys": [
+      "weary",
+      "alone",
+      "hungry"
+     ]
+    },
+    {
+     "word": "time",
+     "decoys": [
+      "day",
+      "hour",
+      "night"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ex14_13",
+   "ref": "Exodus 14:13",
+   "excerpt": true,
+   "virtue": "trust",
+   "power": 10,
+   "cost": 3,
+   "text": "Fear ye not, stand still, and see the salvation of the LORD, which he will shew to you to day",
+   "blanks": [
+    {
+     "word": "still",
+     "decoys": [
+      "fast",
+      "together",
+      "ready"
+     ]
+    },
+    {
+     "word": "salvation",
+     "decoys": [
+      "glory",
+      "judgment",
+      "wonders"
+     ]
+    },
+    {
+     "word": "Fear",
+     "decoys": [
+      "Weep",
+      "Turn",
+      "Murmur"
+     ]
+    },
+    {
+     "word": "shew",
+     "decoys": [
+      "give",
+      "speak",
+      "send"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ps107_1",
+   "ref": "Psalm 107:1",
+   "virtue": "thanks",
+   "power": 7,
+   "cost": 2,
+   "text": "O give thanks unto the LORD, for he is good: for his mercy endureth for ever.",
+   "blanks": [
+    {
+     "word": "thanks",
+     "decoys": [
+      "praise",
+      "glory",
+      "offerings"
+     ]
+    },
+    {
+     "word": "mercy",
+     "decoys": [
+      "kingdom",
+      "truth",
+      "word"
+     ]
+    },
+    {
+     "word": "good",
+     "decoys": [
+      "great",
+      "holy",
+      "near"
+     ]
+    },
+    {
+     "word": "endureth",
+     "decoys": [
+      "reigneth",
+      "shineth",
+      "abideth"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ex15_2",
+   "ref": "Exodus 15:2",
+   "excerpt": true,
+   "virtue": "hope",
+   "power": 7,
+   "cost": 2,
+   "text": "The LORD is my strength and song, and he is become my salvation",
+   "blanks": [
+    {
+     "word": "song",
+     "decoys": [
+      "shield",
+      "tower",
+      "light"
+     ]
+    },
+    {
+     "word": "strength",
+     "decoys": [
+      "shepherd",
+      "rock",
+      "refuge"
+     ]
+    },
+    {
+     "word": "salvation",
+     "decoys": [
+      "portion",
+      "helper",
+      "keeper"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ps103_2",
+   "ref": "Psalm 103:2",
+   "virtue": "thanks",
+   "power": 9,
+   "cost": 3,
+   "text": "Bless the LORD, O my soul, and forget not all his benefits:",
+   "blanks": [
+    {
+     "word": "forget",
+     "decoys": [
+      "doubt",
+      "despise",
+      "number"
+     ]
+    },
+    {
+     "word": "benefits",
+     "decoys": [
+      "statutes",
+      "commandments",
+      "wonders"
+     ]
+    },
+    {
+     "word": "soul",
+     "decoys": [
+      "heart",
+      "people",
+      "king"
+     ]
+    },
+    {
+     "word": "Bless",
+     "decoys": [
+      "Seek",
+      "Hear",
+      "Follow"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ps23_1",
+   "ref": "Psalm 23:1",
+   "virtue": "contentment",
+   "power": 7,
+   "cost": 2,
+   "text": "The LORD is my shepherd; I shall not want.",
+   "blanks": [
+    {
+     "word": "want",
+     "decoys": [
+      "fear",
+      "fall",
+      "faint"
+     ]
+    },
+    {
+     "word": "shepherd",
+     "decoys": [
+      "shield",
+      "strength",
+      "keeper"
+     ]
+    },
+    {
+     "word": "shall",
+     "decoys": [
+      "did",
+      "may",
+      "need"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dt8_3",
+   "ref": "Deuteronomy 8:3",
+   "excerpt": true,
+   "virtue": "contentment",
+   "power": 10,
+   "cost": 3,
+   "text": "man doth not live by bread only, but by every word that proceedeth out of the mouth of the LORD",
+   "blanks": [
+    {
+     "word": "bread",
+     "decoys": [
+      "water",
+      "gold",
+      "meat"
+     ]
+    },
+    {
+     "word": "word",
+     "decoys": [
+      "gift",
+      "blessing",
+      "promise"
+     ]
+    },
+    {
+     "word": "mouth",
+     "decoys": [
+      "hand",
+      "house",
+      "law"
+     ]
+    },
+    {
+     "word": "proceedeth",
+     "decoys": [
+      "cometh",
+      "falleth",
+      "poureth"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ex6_6",
+   "ref": "Exodus 6:6",
+   "excerpt": true,
+   "virtue": "hope",
+   "power": 10,
+   "cost": 3,
+   "text": "I am the LORD, and I will bring you out from under the burdens of the Egyptians",
+   "blanks": [
+    {
+     "word": "burdens",
+     "decoys": [
+      "chariots",
+      "idols",
+      "walls"
+     ]
+    },
+    {
+     "word": "bring",
+     "decoys": [
+      "call",
+      "send",
+      "drive"
+     ]
+    },
+    {
+     "word": "under",
+     "decoys": [
+      "among",
+      "behind",
+      "beside"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ps130_5",
+   "ref": "Psalm 130:5",
+   "virtue": "hope",
+   "power": 7,
+   "cost": 2,
+   "text": "I wait for the LORD, my soul doth wait, and in his word do I hope.",
+   "blanks": [
+    {
+     "word": "hope",
+     "decoys": [
+      "rest",
+      "stand",
+      "walk"
+     ]
+    },
+    {
+     "word": "soul",
+     "decoys": [
+      "heart",
+      "spirit",
+      "house"
+     ]
+    },
+    {
+     "word": "word",
+     "decoys": [
+      "law",
+      "name",
+      "strength"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ps118_6",
+   "ref": "Psalm 118:6",
+   "virtue": "trust",
+   "power": 8,
+   "cost": 2,
+   "text": "The LORD is on my side; I will not fear: what can man do unto me?",
+   "blanks": [
+    {
+     "word": "fear",
+     "decoys": [
+      "fall",
+      "weep",
+      "flee"
+     ]
+    },
+    {
+     "word": "side",
+     "decoys": [
+      "throne",
+      "shield",
+      "path"
+     ]
+    },
+    {
+     "word": "man",
+     "decoys": [
+      "kings",
+      "death",
+      "armies"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ps118_24",
+   "ref": "Psalm 118:24",
+   "virtue": "thanks",
+   "power": 8,
+   "cost": 2,
+   "text": "This is the day which the LORD hath made; we will rejoice and be glad in it.",
+   "blanks": [
+    {
+     "word": "rejoice",
+     "decoys": [
+      "worship",
+      "labour",
+      "sing"
+     ]
+    },
+    {
+     "word": "day",
+     "decoys": [
+      "land",
+      "way",
+      "house"
+     ]
+    },
+    {
+     "word": "glad",
+     "decoys": [
+      "still",
+      "strong",
+      "free"
+     ]
+    },
+    {
+     "word": "made",
+     "decoys": [
+      "given",
+      "blessed",
+      "chosen"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ps37_16",
+   "ref": "Psalm 37:16",
+   "virtue": "contentment",
+   "power": 8,
+   "cost": 2,
+   "text": "A little that a righteous man hath is better than the riches of many wicked.",
+   "blanks": [
+    {
+     "word": "little",
+     "decoys": [
+      "house",
+      "field",
+      "crumb"
+     ]
+    },
+    {
+     "word": "riches",
+     "decoys": [
+      "armies",
+      "houses",
+      "words"
+     ]
+    },
+    {
+     "word": "better",
+     "decoys": [
+      "sweeter",
+      "stronger",
+      "greater"
+     ]
+    },
+    {
+     "word": "righteous",
+     "decoys": [
+      "hungry",
+      "mighty",
+      "careful"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ge50_24",
+   "ref": "Genesis 50:24",
+   "excerpt": true,
+   "virtue": "hope",
+   "power": 12,
+   "cost": 3,
+   "text": "God will surely visit you, and bring you out of this land",
+   "blanks": [
+    {
+     "word": "visit",
+     "decoys": [
+      "remember",
+      "answer",
+      "follow"
+     ]
+    },
+    {
+     "word": "surely",
+     "decoys": [
+      "quickly",
+      "always",
+      "gladly"
+     ]
+    },
+    {
+     "word": "bring",
+     "decoys": [
+      "call",
+      "send",
+      "drive"
+     ]
+    }
+   ]
+  }
+ ],
+ "members": [
+  {
+   "id": "you",
+   "name": "You",
+   "role": "Brickmaker of Goshen",
+   "heart": 34,
+   "skill": {
+    "kind": "guard",
+    "name": "Stand still",
+    "cost": 1,
+    "hint": "Everyone takes half harm this round"
+   }
+  },
+  {
+   "id": "caleb",
+   "name": "Caleb",
+   "role": "Fear cannot shake him",
+   "heart": 40,
+   "steadfast": true,
+   "skill": {
+    "kind": "rally",
+    "name": "Take courage",
+    "cost": 2,
+    "hint": "Calms the shaken. Verses hit harder until the end of next round"
+   }
+  },
+  {
+   "id": "miriam",
+   "name": "Miriam",
+   "role": "Leads the song",
+   "heart": 28,
+   "skill": {
+    "kind": "song",
+    "name": "Song of the Sea",
+    "cost": 3,
+    "hint": "Restores everyone's heart and lifts the weary"
+   }
+  }
+ ],
+ "trials": [
+  {
+   "id": "hopelessness",
+   "name": "Hopelessness",
+   "grip": 60,
+   "phases": [
+    {
+     "above": 0,
+     "weak": "hope",
+     "resist": "thanks"
+    }
+   ],
+   "pattern": [
+    "weigh",
+    "sigh",
+    "crush"
+   ],
+   "moves": {
+    "weigh": {
+     "name": "Weigh down",
+     "kind": "strike",
+     "amount": 8
+    },
+    "sigh": {
+     "name": "Why try",
+     "kind": "drain",
+     "amount": 2
+    },
+    "crush": {
+     "name": "Never ending",
+     "kind": "strike",
+     "amount": 13,
+     "heavy": true
+    }
+   }
+  },
+  {
+   "id": "fear",
+   "name": "Fear",
+   "grip": 85,
+   "phases": [
+    {
+     "above": 0,
+     "weak": "trust",
+     "resist": "contentment"
+    }
+   ],
+   "pattern": [
+    "dread",
+    "tremble",
+    "loom"
+   ],
+   "moves": {
+    "dread": {
+     "name": "Dread",
+     "kind": "strike",
+     "amount": 9
+    },
+    "tremble": {
+     "name": "Tremble",
+     "kind": "shake",
+     "amount": 5
+    },
+    "loom": {
+     "name": "Looming dark",
+     "kind": "strike",
+     "amount": 19,
+     "heavy": true
+    }
+   }
+  },
+  {
+   "id": "grumbling",
+   "name": "Grumbling",
+   "grip": 56,
+   "growth": 1,
+   "phases": [
+    {
+     "above": 0,
+     "weak": "thanks",
+     "resist": "hope"
+    }
+   ],
+   "pattern": [
+    "murmur",
+    "complain",
+    "blame"
+   ],
+   "moves": {
+    "murmur": {
+     "name": "Murmur",
+     "kind": "all",
+     "amount": 4
+    },
+    "complain": {
+     "name": "Complain",
+     "kind": "drain",
+     "amount": 2
+    },
+    "blame": {
+     "name": "Blame",
+     "kind": "strike",
+     "amount": 9
+    }
+   }
+  },
+  {
+   "id": "craving",
+   "name": "Craving",
+   "grip": 78,
+   "phases": [
+    {
+     "above": 0,
+     "weak": "contentment",
+     "resist": "trust"
+    }
+   ],
+   "pattern": [
+    "gnaw",
+    "hunger",
+    "devour"
+   ],
+   "moves": {
+    "gnaw": {
+     "name": "Gnaw",
+     "kind": "strike",
+     "amount": 11
+    },
+    "hunger": {
+     "name": "Hunger",
+     "kind": "drain",
+     "amount": 3
+    },
+    "devour": {
+     "name": "Devour",
+     "kind": "strike",
+     "amount": 16,
+     "heavy": true
+    }
+   }
+  },
+  {
+   "id": "longing",
+   "name": "Longing for Egypt",
+   "grip": 260,
+   "boss": true,
+   "phases": [
+    {
+     "above": 0.66,
+     "weak": "contentment",
+     "resist": "trust",
+     "mask": "The flesh pots",
+     "line": "\"When we sat by the flesh pots...\" It smells of bread and home."
+    },
+    {
+     "above": 0.33,
+     "weak": "trust",
+     "resist": "thanks",
+     "mask": "The open graves",
+     "line": "The mirage darkens. \"Better to serve the Egyptians than die in the wilderness.\""
+    },
+    {
+     "above": 0,
+     "weak": "hope",
+     "resist": "contentment",
+     "mask": "The old chains",
+     "line": "The last mask slips. Behind the warm lights there were only chains."
+    }
+   ],
+   "pattern": [
+    "lookback",
+    "forget",
+    "chains",
+    "sigh"
+   ],
+   "moves": {
+    "lookback": {
+     "name": "Look back",
+     "kind": "all",
+     "amount": 8
+    },
+    "forget": {
+     "name": "Forgetting",
+     "kind": "drain",
+     "amount": 3
+    },
+    "chains": {
+     "name": "Heavy chains",
+     "kind": "strike",
+     "amount": 24,
+     "heavy": true
+    },
+    "sigh": {
+     "name": "Homesick sigh",
+     "kind": "shake",
+     "amount": 12
+    }
+   }
+  }
+ ],
+ "encounters": [
+  {
+   "id": "bricks",
+   "scene": "goshen",
+   "trials": [
+    "hopelessness"
+   ],
+   "grip": 0.75,
+   "harm": 0.7,
+   "line": "The count will never be enough. That is what it wants you to believe.",
+   "beads": 4
+  },
+  {
+   "id": "midnight",
+   "scene": "home",
+   "trials": [
+    "fear"
+   ],
+   "grip": 0.9,
+   "harm": 0.9,
+   "line": "It is not the night outside that has come in. It is Fear.",
+   "beads": 5
+  },
+  {
+   "id": "road_fear",
+   "scene": "road",
+   "trials": [
+    "fear"
+   ],
+   "grip": 0.6,
+   "harm": 0.7,
+   "beads": 4
+  },
+  {
+   "id": "road_hopeless",
+   "scene": "road",
+   "trials": [
+    "hopelessness"
+   ],
+   "grip": 0.8,
+   "harm": 0.8,
+   "beads": 4
+  },
+  {
+   "id": "sea",
+   "scene": "sea",
+   "trials": [
+    "fear"
+   ],
+   "grip": 1.2,
+   "harm": 1.2,
+   "line": "Chariots behind, deep water ahead. Fear has never been this tall.",
+   "beads": 8
+  },
+  {
+   "id": "shur_grumble",
+   "scene": "marah",
+   "trials": [
+    "grumbling"
+   ],
+   "grip": 1,
+   "harm": 1,
+   "beads": 5
+  },
+  {
+   "id": "shur_crave",
+   "scene": "marah",
+   "trials": [
+    "craving"
+   ],
+   "grip": 1,
+   "harm": 1.05,
+   "beads": 5
+  },
+  {
+   "id": "marah",
+   "scene": "marah",
+   "trials": [
+    "grumbling",
+    "grumbling"
+   ],
+   "grip": 1,
+   "harm": 1,
+   "line": "One voice complains, then another. Grumbling grows louder each round.",
+   "beads": 8
+  },
+  {
+   "id": "longing",
+   "scene": "night",
+   "trials": [
+    "longing"
+   ],
+   "grip": 0.9,
+   "harm": 0.92,
+   "line": "It looks like home. It changes its face, so watch what it yields to.",
+   "beads": 20
+  }
+ ]
+}

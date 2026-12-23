@@ -1,0 +1,10 @@
+.dart_tool/
+build/
+.gradle/
+local.properties
+/android/app/src/main/assets/
+# Real signing keys must never be uploaded. test.keystore is a throwaway.
+*.jks
+*.keystore
+!/android/test.keystore
+key.properties
