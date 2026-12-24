@@ -1,0 +1,9 @@
+import { choose, LAND, type Mind } from '../src/mind';
+import { begin, GROW, lots, over, play, PRICE, total, type Event } from '../src/rules';
+const dice = (s: number) => () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 2 ** 32; };
+/** Play n pairs of games, each lot twice with the first move changed over. */
+function match(a: Mind, b: Mind, n: number, sum: number, la = LAND.each, lb = la) { let A = 0, B = 0, first = 0, gap = 0, all = 0, turns = 0, N = 0; const ev: Record<string, number> = {}; for (let k = 0; k < n; k++) for (const swap of [0, 1]) { const r = dice(k * 7717 + 5 + swap); let g = begin(0, lots(dice(k * 991 + sum), sum)); const log: Event[] = []; while (!over(g)) { const isA = g.turn === swap; LAND.each = isA ? la : lb; g = play(g, choose(g, isA ? a : b, r), log); turns++; } const t = total(g), d = t[0] - t[1]; if (d > 0) first++; if (d * (swap ? -1 : 1) > 0) A++; else if (d) B++; gap += Math.abs(d); all += t[0] + t[1]; N++; for (const e of log) ev[e.kind] = (ev[e.kind] ?? 0) + 1; } LAND.each = la; for (const e in ev) ev[e] = +(ev[e] / N).toFixed(1); return `${A}-${B} first ${first}/${N} gap ${(gap / N).toFixed(1)} sum ${(all / N).toFixed(0)} ${JSON.stringify(ev)}`; }
+const [step, grow, sum, poor, land, feed] = process.argv.slice(2).map(Number); PRICE.step = step; GROW.upto = grow; GROW.feed = feed; PRICE.poor = poor; LAND.each = land;
+const M = { d1: { depth: 1, slip: 3 }, d2: { depth: 2, slip: 1 }, d4: { depth: 4, slip: 0.3 } }, name = process.argv.slice(2).join(' ');
+console.log(name, 'equal', match(M.d4, M.d4, 10, sum)); console.log(name, 'd2 v d1', match(M.d2, M.d1, 20, sum).slice(0, 22), '| d4 v d2', match(M.d4, M.d2, 8, sum).slice(0, 22));
+for (const l of [-4, 0, 3]) console.log(name, `land ${l} against ${LAND.each}`, match({ depth: 3, slip: 0.3 }, { depth: 3, slip: 0.3 }, 10, sum, l, LAND.each).slice(0, 130));

@@ -1,0 +1,27 @@
+{
+  "name": "the-fiftieth-year",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 8809",
+    "build": "tsc --noEmit && vite build",
+    "test": "vitest run",
+    "balance": "vite-node tools/balance.ts 10 0 21 1 1 1"
+  },
+  "dependencies": {
+    "@fontsource/alegreya-sans": "^5.3.1",
+    "@fontsource/forum": "^5.3.1",
+    "solid-js": "^1.9.21"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "sharp": "^0.35.6",
+    "typescript": "^5.9.3",
+    "vite": "^5.4.21",
+    "vite-node": "^2.1.9",
+    "vite-plugin-solid": "^2.11.17",
+    "vitest": "^2.1.9"
+  },
+  "description": "A board game of sowing, reaping and the year of Jubilee."
+}
