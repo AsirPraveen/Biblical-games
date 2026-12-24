@@ -1,0 +1,24 @@
+{
+  "name": "songs-of-the-steps",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "A music game of the fifteen Songs of Degrees, played into stained glass.",
+  "scripts": {
+    "dev": "vite --port 8810",
+    "build": "tsc --noEmit && vite build",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@fontsource/grenze": "^5.3.1",
+    "@fontsource/grenze-gotisch": "^5.3.1",
+    "lit": "^3.3.3"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "sharp": "^0.35.6",
+    "typescript": "^5.9.3",
+    "vite": "^5.4.21",
+    "vitest": "^2.1.9"
+  }
+}
