@@ -1,0 +1,25 @@
+{
+  "name": "by-heart",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Learn verses of the Bible by heart, a stitch at a time.",
+  "scripts": {
+    "dev": "vite --port 8816",
+    "build": "tsc --noEmit && vite build",
+    "test": "vitest run",
+    "motifs": "node tools/motifs.mjs"
+  },
+  "dependencies": {
+    "@fontsource/andada-pro": "^5.3.1",
+    "alpinejs": "^3.17.6"
+  },
+  "devDependencies": {
+    "@types/alpinejs": "^3.17.0",
+    "@types/node": "^20.19.43",
+    "sharp": "^0.35.6",
+    "typescript": "^5.9.3",
+    "vite": "^5.4.21",
+    "vitest": "^2.1.9"
+  }
+}

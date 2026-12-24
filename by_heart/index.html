@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>By Heart</title>
+<meta name="description" content="Learn verses of the Bible by heart, a stitch at a time." />
+<meta name="theme-color" content="#e9dfca" />
+<link rel="manifest" href="./manifest.webmanifest" />
+<link rel="icon" href="./icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="./icon-192.png" />
+</head>
+<body>
+<div id="app" x-data="app" x-cloak :class="'p-' + page">
+  <nav aria-label="Pages" x-show="page !== 'learn' && page !== 'done'">
+    <template x-for="[p, t] in [['today', 'Today'], ['verses', 'Verses'], ['sampler', 'Sampler']]"><button :class="{ on: page === p }" :aria-current="page === p ? 'page' : null" @click="go(p)" x-text="t"></button></template>
+  </nav>
+  <main>
+    <template x-if="page === 'today'"><section class="today">
+      <h1 aria-label="By Heart"><canvas x-init="stitched($el, 'By Heart', innerWidth < 700 ? 6 : 9)"></canvas></h1>
+      <div class="pair">
+        <template x-if="due().length"><div class="card lead">
+          <canvas aria-hidden="true" x-effect="draw($el, due()[0].motif, share(due()[0].ref), innerWidth < 700 ? 5 : 7)"></canvas>
+          <div class="txt"><h2 x-text="due().length === 1 ? 'One verse to say today' : due().length + ' verses to say today'"></h2><p x-text="due().slice(0, 4).map((c) => c.ref).join(', ') + (due().length > 4 ? ' and more' : '')"></p><button class="main" @click="practise()">Say them</button></div>
+        </div></template>
+        <template x-if="next()"><div class="card" :class="{ lead: !due().length }">
+          <canvas aria-hidden="true" x-effect="draw($el, next().motif, 1, innerWidth < 700 ? 5 : (due().length ? 5 : 8))"></canvas>
+          <div class="txt"><h2 x-text="started().length ? 'A new verse' : 'Your first verse'"></h2><p class="verse" x-text="next().text"></p><p class="ref" x-text="next().ref"></p><button :class="{ main: !due().length }" @click="begin(next().ref)">Learn it</button></div>
+        </div></template>
+      </div>
+      <p class="count" x-show="started().length" x-text="started().length + (started().length === 1 ? ' verse started, ' : ' verses started, ') + known() + ' known by heart.' + (!due().length && coming() ? ' The next one comes back ' + coming() + '.' : '')"></p>
+      <p class="count" x-show="!started().length">Learn a verse, and a picture begins to be sewn. Say it again on the days it comes back, and the picture is finished.</p>
+      <canvas class="frieze" aria-hidden="true" x-init="frieze($el)" @resize.window.debounce="frieze($el)"></canvas>
+    </section></template>
+
+    <template x-if="page === 'verses'"><section class="list">
+      <template x-for="(s, i) in sets" :key="s.name"><div class="set">
+        <button class="head" :aria-expanded="open === i" @click="open = open === i ? -1 : i"><b x-text="s.name"></b><span x-text="s.say"></span><i x-text="s.verses.filter((v) => kept.cards[v.ref]?.box).length + ' of ' + s.verses.length"></i></button>
+        <template x-if="open === i"><div class="rows"><template x-for="v in s.verses" :key="v.ref"><button class="row" @click="begin(v.ref)"><canvas aria-hidden="true" x-effect="draw($el, v.motif, share(v.ref), 3)"></canvas><span><b x-text="v.ref"></b><span class="say" x-text="v.text"></span></span><i x-text="state(v.ref)"></i></button></template></div></template>
+      </div></template>
+      <div class="set">
+        <button class="head" :aria-expanded="open === 99" @click="open = open === 99 ? -1 : 99"><b>Your own</b><span>Any verse, in any language</span><i x-text="mine().length"></i></button>
+        <template x-if="open === 99"><div class="rows">
+          <template x-for="v in mine()" :key="v.ref"><div class="own"><button class="row" @click="begin(v.ref)"><canvas aria-hidden="true" x-effect="draw($el, v.motif, share(v.ref), 3)"></canvas><span><b x-text="v.ref"></b><span class="say" x-text="v.text"></span></span><i x-text="state(v.ref)"></i></button><button class="text" @click="remove(v.ref)" x-text="ask === v.ref ? 'Tap again to remove it' : 'Remove'"></button></div></template>
+          <button class="main" @click="go('own')">Add a verse</button>
+        </div></template>
+      </div>
+    </section></template>
+
+    <template x-if="page === 'own'"><section class="form card">
+      <h2>Add a verse</h2>
+      <label>Its name<input x-model="own.ref" maxlength="40" placeholder="Psalm 34:8" /></label>
+      <label>Its words<textarea x-model="own.text" maxlength="700" rows="5"></textarea></label>
+      <fieldset><legend>Its picture</legend><div class="pics"><template x-for="n in names" :key="n"><button type="button" :class="{ on: own.motif === n }" :aria-pressed="own.motif === n" :aria-label="n" @click="own.motif = n"><canvas x-init="draw($el, n, 1, 2)"></canvas></button></template></div></fieldset>
+      <p class="say" role="alert" x-show="own.say" x-text="own.say"></p>
+      <div class="line"><button class="main" @click="add()">Learn it</button><button class="text" @click="go('verses')">Back</button></div>
+    </section></template>
+
+    <template x-if="page === 'sampler'"><section class="wall">
+      <canvas id="wall" role="img" :aria-label="'Your sampler, with ' + started().length + ' pictures'" x-init="wall($el)" @resize.window.debounce="wall($el)"></canvas>
+      <div class="card tools">
+        <label>Stitched by<input :value="kept.name" maxlength="24" @change="kept.name = $event.target.value; keep(); wall(document.querySelector('#wall'))" /></label>
+        <div class="line"><button class="main" @click="picture()" :disabled="!started().length">Save the picture</button><button @click="copy()">Save a copy of my verses</button><label class="file">Bring a copy back<input type="file" accept="application/json,.json" @change="bring($event)" /></label><button class="text" @click="kept.sound = !kept.sound; keep()" x-text="kept.sound ? 'Sound on' : 'Sound off'"></button></div>
+        <p role="status" x-text="note || 'Everything is kept on this device only. Save a copy now and then.'"></p>
+      </div>
+    </section></template>
+
+    <template x-if="page === 'learn'"><section class="learn">
+      <header><button class="text" @click="go('today')">Stop</button><b x-text="card.ref"></b><span class="dots" role="img" :aria-label="'Step ' + (at + 1) + ' of ' + steps.length"><template x-for="(s, i) in steps"><i :class="{ on: i <= at }"></i></template></span></header>
+      <div class="cloth card"><p class="how" x-text="heading()"></p>
+        <p class="big" :class="step()"><template x-for="(x, i) in w" :key="i"><span><span class="w" :class="{ gap: hidden.includes(i), open: hidden.includes(i) && shown[i], next: !shown[i] && hidden[spot] === i, far: step() === 'heart' && !shown[i] && i > spot }" x-text="shown[i] ? x.raw : (step() === 'letters' ? x.key.toUpperCase() : '\u00a0')" :style="!shown[i] && step() !== 'letters' ? `width:${step() === 'heart' ? 2.6 : Math.max(2, x.raw.length * 0.52)}em` : ''"></span> </span></template></p>
+      </div>
+      <div class="hand">
+        <template x-if="step() === 'read'"><div class="line mid"><button class="main" @click="forward()">I have read it</button><button x-show="canHear" @click="hear()">Hear it</button></div></template>
+        <template x-if="step() === 'gap1' || step() === 'gap2'"><div class="tiles"><template x-for="p in picks" :key="spot + p"><button :class="{ bad: bad === p }" @click="pick(p)" x-text="p"></button></template></div></template>
+        <template x-if="step() === 'letters' || step() === 'heart'"><div class="keys"><template x-for="r in keys"><div><template x-for="k in r"><button :class="{ bad: bad === k }" @click="type(k)" x-text="k"></button></template></div></template>
+          <template x-if="w[spot] && !/[a-z]/.test(w[spot].key)"><div><button class="odd" @click="type(w[spot].key)" x-text="w[spot].key"></button></div></template></div></template>
+        <div class="line mid" x-show="step() !== 'read'"><button class="text" x-show="step() === 'letters' || step() === 'heart'" @click="help()" :disabled="spot >= w.length">Show me the word</button><button class="text" x-show="steps.length === 1" @click="relearn()">Learn it again from the start</button><span class="slips" x-show="miss" x-text="miss === 1 ? '1 slip' : miss + ' slips'"></span></div>
+      </div>
+    </section></template>
+
+    <template x-if="page === 'done'"><section class="done">
+      <canvas id="sewing" aria-hidden="true"></canvas>
+      <div class="card"><h2 x-text="card.ref"></h2><p x-text="result.text"></p><div class="line mid"><button class="main" @click="after()" x-text="result.left ? 'Next verse' : 'Finish'"></button><button @click="go('sampler')" x-show="!result.left">See the sampler</button></div></div>
+    </section></template>
+  </main>
+</div>
+<script type="module" src="/src/main.ts"></script></body>
+</html>

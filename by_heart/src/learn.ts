@@ -1,0 +1,21 @@
+/** How a verse is learned and kept. No screens here, and the day is always handed in. */
+export interface Card { ref: string; text: string; motif: string; box: number; due: number; seen: number; own?: boolean } export type Rnd = () => number;
+export interface Word { raw: string; key: string } export const SPANS = [1, 3, 7, 16, 35], SHARE = [0, 0.4, 0.55, 0.7, 0.85, 1], KNOWN = 5;
+export const rnd = (s: number): Rnd => () => { s = (s + 0x6d2b79f5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+/** The first letter of a word, without accents or marks. */
+const key = (w: string) => (w.normalize('NFD').replace(/[\u0300-\u036f]/g, '').match(/[\p{L}\p{N}]/u)?.[0] ?? '').toLowerCase();
+/** Marks standing alone join the word before them, so every word has a letter to type. */
+export function words(text: string): Word[] { const out: Word[] = []; let lead = ''; for (const raw of text.trim().split(/\s+/)) { if (!raw) continue; const k = key(raw); if (k) { out.push({ raw: lead + raw, key: k }); lead = ''; } else if (out.length) out[out.length - 1].raw += ` ${raw}`; else lead += `${raw} `; } return out; }
+export const bare = (w: string) => w.toLowerCase().replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '');
+/** Which words to take out: longer words first, spread along the verse. */
+export function gaps(w: Word[], share: number, r: Rnd): number[] { const n = Math.max(1, Math.round(w.length * share)), out: number[] = []; for (let i = 0; i < n; i++) { const a = Math.floor((i * w.length) / n), b = Math.max(a + 1, Math.floor(((i + 1) * w.length) / n)); let best = a, top = -1; for (let j = a; j < b; j++) { const v = Math.min(7, bare(w[j].raw).length) + r() * 4; if (v > top) { top = v; best = j; } } out.push(best); } return out; }
+/** Four words to choose from, one of them right. */
+export function choices(w: Word[], at: number, r: Rnd, more: string[] = []): string[] { const right = bare(w[at].raw), pool = [...new Set([...w.map((x) => bare(x.raw)), ...more.map(bare)])].filter((x) => x && x !== right), near = pool.sort((a, b) => Math.abs(a.length - right.length) - Math.abs(b.length - right.length) || (a < b ? -1 : 1)).slice(0, 8), out = [right]; while (out.length < 4 && near.length) out.push(near.splice(Math.floor(r() * near.length), 1)[0]); for (let i = out.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [out[i], out[j]] = [out[j], out[i]]; } return out; }
+/** The day where the person is, as a number. */
+export const day = (d = new Date()) => Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 86400000);
+export const allowed = (n: number) => Math.max(1, Math.floor(n * 0.1)); export const isDue = (c: Card, today: number) => c.box > 0 && c.due <= today;
+/** After saying it from memory. Practising early never hurts, and never hurries it on. */
+export function grade(c: Card, misses: number, today: number): Card { const ok = misses <= allowed(words(c.text).length), o = { ...c, seen: c.seen + 1 }; if (!ok) { o.box = Math.max(1, c.box - 1); o.due = today + 1; } else if (c.box === 0 || c.due <= today) { o.box = Math.min(KNOWN, c.box + 1); o.due = today + (c.box >= KNOWN ? 60 : SPANS[o.box - 1]); } return o; }
+/** The order of sewing: the most used thread first, white last, to and fro along the rows. */
+export function stitches(rows: string[]): [number, number, string][] { const by = new Map<string, [number, number, string][]>(); rows.forEach((row, y) => { for (let i = 0; i < row.length; i++) { const x = y % 2 ? row.length - 1 - i : i, c = row[x]; if (c !== '.') { if (!by.has(c)) by.set(c, []); by.get(c)!.push([x, y, c]); } } }); return [...by.entries()].sort((a, b) => +(a[0] === 'w') - +(b[0] === 'w') || b[1].length - a[1].length).flatMap((x) => x[1]); }
+export const short = (ref: string) => ref.replace(/^((?:[123] )?)(\w+)/, (_, n: string, b: string) => n.trim() + ({ Psalm: 'Ps', Philippians: 'Phil', Lamentations: 'Lam', Ecclesiastes: 'Eccl', Galatians: 'Gal', Corinthians: 'Cor', Ephesians: 'Eph', Proverbs: 'Prov', Genesis: 'Gen', Matthew: 'Matt', Romans: 'Rom', Timothy: 'Tim', Isaiah: 'Isa', Joshua: 'Josh', Peter: 'Pet' }[b] ?? b.slice(0, 5)));
