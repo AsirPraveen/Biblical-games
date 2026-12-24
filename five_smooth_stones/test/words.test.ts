@@ -1,0 +1,11 @@
+import { readFileSync } from 'node:fs';
+import { expect, it } from 'vitest';
+import { PANELS } from '../src/art';
+import { LEVELS } from '../src/rules';
+import { open, parse } from '../src/store';
+import { PAGES, TAUNTS } from '../src/story';
+const kjv = JSON.parse(readFileSync(new URL('./samuel.json', import.meta.url), 'utf8')) as Record<string, string>;
+it('every verse is in the King James Bible, word for word', () => { for (const v of [...PAGES.flatMap((p) => [p.verse, p.then]), ...TAUNTS]) expect(kjv[v.ref], v.ref).toContain(v.text.replace(/\u2019/g, "'")); });
+it('has a page and a picture for every scene', () => { expect(PANELS).toHaveLength(PAGES.length); PAGES.forEach((p, i) => expect(p.level).toBe(LEVELS[i])); });
+it('opens scenes one after another', () => { const t = PAGES.map(() => 0); expect(open(1, t)).toBe(true); expect(open(2, t)).toBe(false); t[1] = 1; expect(open(2, t)).toBe(true); expect(open(3, t)).toBe(false); t.fill(2); expect(open(8, t)).toBe(true); });
+it('survives a broken save', () => { for (const t of [null, '{', '5', '{"threads":[9,"x"],"best":-3}']) { const s = parse(t); expect(s.threads.every((n) => n === 0)).toBe(true); expect(s.best).toBe(0); } expect(parse('{"threads":[0,3,2],"slow":true}').threads.slice(0, 4)).toEqual([0, 3, 2, 0]); });
