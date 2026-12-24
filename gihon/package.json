@@ -1,0 +1,25 @@
+{
+  "name": "gihon",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Dig the spring of Gihon into Jerusalem before Assyria comes.",
+  "scripts": {
+    "dev": "vite --port 8819",
+    "build": "tsc --noEmit && vite build",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@fontsource/libre-caslon-display": "^5.3.1",
+    "@fontsource/libre-caslon-text": "^5.3.1",
+    "twgl.js": "^7.0.6"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "sharp": "^0.35.6",
+    "typescript": "^5.9.3",
+    "vite": "^5.4.21",
+    "vite-node": "^2.1.9",
+    "vitest": "^2.1.9"
+  }
+}
