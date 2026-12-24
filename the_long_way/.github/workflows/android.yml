@@ -64,6 +64,8 @@ jobs:
           arch: x86_64
           target: google_apis
           profile: pixel_6
+          cores: 4
+          ram-size: 4096M
           disable-animations: true
           script: node android/phone_test.mjs the-long-way-test.apk shots
       - uses: actions/upload-artifact@v4

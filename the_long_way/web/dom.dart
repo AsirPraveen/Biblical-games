@@ -1,6 +1,7 @@
 /// Small helpers for building the page.
 library;
 
+import 'dart:async';
 import 'dart:js_interop';
 import 'dart:js_interop_unsafe';
 import 'dart:math';
@@ -165,6 +166,10 @@ HTMLElement verseBlock(Verse v) => el('div', 'verse-block', [
 final _loops = Expando<int>();
 
 /// Calls [draw] with seconds passed until [canvas] leaves the page.
+///
+/// A phone that cannot keep up is given a rest after each picture, as long as
+/// that picture took to reach the screen. Without it the work piles up until
+/// the phone stops answering.
 void animate(
   HTMLCanvasElement canvas,
   void Function(double dt) draw, {
@@ -173,17 +178,30 @@ void animate(
   // Showing the same canvas again must not leave two loops running.
   final mine = _loops[canvas] = (_loops[canvas] ?? 0) + 1;
   double? last;
+  var drew = false;
+  var lag = 0.0;
   late final JSFunction loop;
+  void next() => window.requestAnimationFrame(loop);
   loop = ((double now) {
     if (!canvas.isConnected || _loops[canvas] != mine) return;
+    if (drew) {
+      drew = false;
+      // Capped, since the time spent away from the game also lands here.
+      lag += (min(400, now - last!) - lag) * .3;
+      if (lag > 50) {
+        Timer(Duration(milliseconds: lag.round()), next);
+        return;
+      }
+    }
     if (last == null || now - last! >= every) {
-      final dt = last == null ? 0.0 : min(0.1, (now - last!) / 1000);
+      final dt = last == null ? 0.0 : min(0.25, (now - last!) / 1000);
       last = now;
       draw(dt);
+      drew = true;
     }
-    window.requestAnimationFrame(loop);
+    next();
   }).toJS;
-  window.requestAnimationFrame(loop);
+  next();
 }
 
 /// A small picture, drawn large and crisp.

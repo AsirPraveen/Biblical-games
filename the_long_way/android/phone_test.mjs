@@ -83,6 +83,13 @@ const inFront = () => text('shell', 'dumpsys', 'activity', 'activities')
 try {
   // The first swipe-to-leave-full-screen tip would cover the game.
   adb('shell', 'settings', 'put', 'secure', 'immersive_mode_confirmations', 'confirmed');
+  // The phone's own "System UI isn't responding" would cover the game and take
+  // its taps. The game's own stops are looked for at the end.
+  adb('shell', 'settings', 'put', 'global', 'hide_error_dialogs', '1');
+  // A phone that has just started is busy with itself for a while.
+  const load = () => Number(text('shell', 'cat', '/proc/loadavg').split(' ')[0]);
+  for (let i = 0; i < 36 && load() > 3; i++) await sleep(5000);
+  console.log(`     the phone is ready, load ${load()}`);
   adb('install', '-r', apk);
   adb('logcat', '-c');
   start();
@@ -149,6 +156,8 @@ try {
   check(`no errors in the game ${errors.join()}`, errors.length === 0);
   const log = text('logcat', '-d', '-s', 'AndroidRuntime:E');
   check('no crash', !log.includes(APP));
+  const stuck = text('logcat', '-d', '-s', 'ActivityManager:E');
+  check('never stopped responding', !stuck.includes(`ANR in ${APP}`));
   console.log('ALL PASSED');
   process.exit(0);
 } catch (e) {
