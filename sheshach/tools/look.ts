@@ -1,0 +1,2 @@
+import sharp from 'sharp'; import { type Beast, panel } from '../src/brick';
+const L: (Beast | null)[] = ['lion', 'bull', 'dragon', 'rose', null, 'lion']; const s = L.map((b, i) => `<g transform="translate(${(i % 3) * 124} ${Math.floor(i / 3) * 88})">${panel(b, i + 3, i === 5).replace('<svg ', '<svg width="120" height="84" ')}</g>`).join(''); await sharp(Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="1116" height="528" viewBox="0 0 372 176">${s}</svg>`)).png().toFile(process.argv[2]);

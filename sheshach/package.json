@@ -1,0 +1,25 @@
+{
+  "name": "sheshach",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Break the ciphers of the exile: verses of Jeremiah, Daniel and Ezekiel.",
+  "scripts": {
+    "dev": "vite --port 8820",
+    "build": "tsc --noEmit && vite build",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@fontsource/rakkas": "^5.3.1",
+    "@fontsource/rubik": "^5.3.1",
+    "hyperapp": "^2.0.22"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "sharp": "^0.35.6",
+    "typescript": "^5.9.3",
+    "vite": "^5.4.21",
+    "vite-node": "^2.1.9",
+    "vitest": "^2.1.9"
+  }
+}

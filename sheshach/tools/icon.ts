@@ -1,0 +1,2 @@
+import { writeFileSync } from 'node:fs'; import sharp from 'sharp'; import { beasts, joints, wall } from '../src/brick';
+const s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">${wall(120, 120, 5)}<g transform="translate(4 20) scale(.93)">${beasts.lion}</g>${joints(120, 120)}</svg>`; writeFileSync('public/icon.svg', s); for (const n of [192, 512]) await sharp(Buffer.from(s), { density: 400 }).resize(n, n).png().toFile(`public/icon-${n}.png`);
