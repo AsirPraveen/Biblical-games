@@ -1,0 +1,25 @@
+{
+  "name": "two-spies",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Joshua 2: get two spies through Jericho unseen.",
+  "scripts": {
+    "dev": "vite --port 8817",
+    "build": "tsc --noEmit && vite build",
+    "test": "vitest run",
+    "make": "vite-node tools/make.ts"
+  },
+  "dependencies": {
+    "@fontsource/fredoka": "^5.3.1",
+    "zdog": "^1.1.3"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "sharp": "^0.35.6",
+    "typescript": "^5.9.3",
+    "vite": "^5.4.21",
+    "vite-node": "^2.1.9",
+    "vitest": "^2.1.9"
+  }
+}

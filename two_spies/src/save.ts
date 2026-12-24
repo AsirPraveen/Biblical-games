@@ -1,0 +1,3 @@
+import levels from './levels.json';
+const KEY = 'two_spies_v1'; export interface Kept { best: number[]; sound: boolean } export function read(t: string | null): Kept { const k: Kept = { best: levels.map(() => 0), sound: true }; try { const v = JSON.parse(t ?? '{}'); k.best = k.best.map((_, i) => { const n = v?.best?.[i]; return Number.isInteger(n) && n >= levels[i].best && n < 100000 ? n : 0; }); if (typeof v?.sound === 'boolean') k.sound = v.sound; } catch { /* start again */ } return k; }
+export const kept = read((() => { try { return localStorage.getItem(KEY); } catch { return null; } })()); export const store = () => { try { localStorage.setItem(KEY, JSON.stringify(kept)); } catch { /* private window */ } };
