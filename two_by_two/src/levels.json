@@ -1,0 +1,400 @@
+[
+ {
+  "room": [
+   "...",
+   "..."
+  ],
+  "animals": [
+   "tortoise",
+   "dove"
+  ]
+ },
+ {
+  "room": [
+   "....",
+   "...."
+  ],
+  "animals": [
+   "sheep",
+   "tortoise",
+   "dove"
+  ]
+ },
+ {
+  "room": [
+   "....",
+   "....",
+   "...."
+  ],
+  "animals": [
+   "ostrich",
+   "sheep",
+   "tortoise",
+   "hare"
+  ]
+ },
+ {
+  "room": [
+   "....",
+   "..#.",
+   "...."
+  ],
+  "animals": [
+   "sheep",
+   "ostrich",
+   "tortoise"
+  ]
+ },
+ {
+  "room": [
+   "....",
+   "....",
+   "...."
+  ],
+  "animals": [
+   "fox",
+   "hare",
+   "dove"
+  ]
+ },
+ {
+  "room": [
+   ".....",
+   ".....",
+   "....."
+  ],
+  "animals": [
+   "lion",
+   "sheep",
+   "tortoise"
+  ]
+ },
+ {
+  "room": [
+   "..#..",
+   ".....",
+   "....."
+  ],
+  "animals": [
+   "crocodile",
+   "dove",
+   "hare"
+  ]
+ },
+ {
+  "room": [
+   "#....",
+   ".....",
+   "....."
+  ],
+  "animals": [
+   "lion",
+   "fox",
+   "ostrich",
+   "mouse"
+  ]
+ },
+ {
+  "room": [
+   ".#...",
+   ".#...",
+   ".....",
+   "....."
+  ],
+  "animals": [
+   "fox",
+   "sheep",
+   "ostrich",
+   "lion"
+  ]
+ },
+ {
+  "room": [
+   ".#...",
+   ".....",
+   ".....",
+   "....."
+  ],
+  "animals": [
+   "crocodile",
+   "lion",
+   "sheep",
+   "hare"
+  ]
+ },
+ {
+  "room": [
+   "....",
+   "....",
+   "...."
+  ],
+  "animals": [
+   "donkey",
+   "ostrich",
+   "owl"
+  ]
+ },
+ {
+  "room": [
+   ".....",
+   ".....",
+   ".....",
+   "....."
+  ],
+  "animals": [
+   "bear",
+   "peacock",
+   "donkey"
+  ]
+ },
+ {
+  "room": [
+   ".....",
+   ".....",
+   ".....",
+   "..#.."
+  ],
+  "animals": [
+   "bear",
+   "donkey",
+   "owl",
+   "tortoise"
+  ]
+ },
+ {
+  "room": [
+   ".....",
+   ".....",
+   ".....",
+   "....."
+  ],
+  "animals": [
+   "bear",
+   "peacock",
+   "donkey",
+   "mouse"
+  ]
+ },
+ {
+  "room": [
+   "....",
+   "....",
+   ".h.."
+  ],
+  "animals": [
+   "sheep",
+   "ostrich",
+   "mouse"
+  ]
+ },
+ {
+  "room": [
+   "h....",
+   ".....",
+   "....."
+  ],
+  "animals": [
+   "camel",
+   "sheep",
+   "mouse"
+  ]
+ },
+ {
+  "room": [
+   ".h...",
+   ".....",
+   "..#..",
+   "....."
+  ],
+  "animals": [
+   "camel",
+   "donkey",
+   "fox",
+   "owl"
+  ]
+ },
+ {
+  "room": [
+   "..h..",
+   ".....",
+   ".....",
+   "....."
+  ],
+  "animals": [
+   "elephant",
+   "fox",
+   "owl"
+  ]
+ },
+ {
+  "room": [
+   "......",
+   ".....#",
+   "......",
+   "......"
+  ],
+  "animals": [
+   "elephant",
+   "camel",
+   "fox",
+   "owl"
+  ]
+ },
+ {
+  "room": [
+   "......",
+   "......",
+   ".#....",
+   "......"
+  ],
+  "animals": [
+   "camel",
+   "sheep",
+   "fox",
+   "donkey",
+   "tortoise"
+  ]
+ },
+ {
+  "room": [
+   "....",
+   "....",
+   "...."
+  ],
+  "animals": [
+   "giraffe",
+   "ostrich"
+  ]
+ },
+ {
+  "room": [
+   ".....",
+   ".....",
+   "....#",
+   "....."
+  ],
+  "animals": [
+   "giraffe",
+   "lion",
+   "ostrich",
+   "dove"
+  ]
+ },
+ {
+  "room": [
+   ".....",
+   "#....",
+   ".....",
+   "....."
+  ],
+  "animals": [
+   "giraffe",
+   "peacock",
+   "fox",
+   "owl"
+  ]
+ },
+ {
+  "room": [
+   "#.....",
+   "......",
+   "....#.",
+   "......"
+  ],
+  "animals": [
+   "giraffe",
+   "camel",
+   "mouse",
+   "owl"
+  ]
+ },
+ {
+  "room": [
+   "......",
+   "#..h..",
+   "......",
+   "......"
+  ],
+  "animals": [
+   "bear",
+   "camel",
+   "lion",
+   "sheep"
+  ]
+ },
+ {
+  "room": [
+   "......",
+   "......",
+   "......",
+   "..h..."
+  ],
+  "animals": [
+   "elephant",
+   "giraffe",
+   "mouse"
+  ]
+ },
+ {
+  "room": [
+   "#.....",
+   "......",
+   "...#..",
+   "...h..",
+   "......"
+  ],
+  "animals": [
+   "elephant",
+   "bear",
+   "lion",
+   "dove"
+  ]
+ },
+ {
+  "room": [
+   ".#....",
+   "..#.h.",
+   "......",
+   "......",
+   "......"
+  ],
+  "animals": [
+   "giraffe",
+   "crocodile",
+   "lion",
+   "hare",
+   "owl"
+  ]
+ },
+ {
+  "room": [
+   "#..h..",
+   "......",
+   "......",
+   "......",
+   "......"
+  ],
+  "animals": [
+   "giraffe",
+   "bear",
+   "donkey",
+   "fox"
+  ]
+ },
+ {
+  "room": [
+   ".......",
+   "...#...",
+   ".......",
+   "....h#.",
+   "......."
+  ],
+  "animals": [
+   "elephant",
+   "giraffe",
+   "lion",
+   "fox",
+   "dove"
+  ]
+ }
+]
