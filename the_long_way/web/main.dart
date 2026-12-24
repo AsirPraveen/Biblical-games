@@ -33,6 +33,7 @@ void main() {
   battles = GameContent.fromJson(_data('battle'));
   content = WorldContent.fromJson(_data('world'));
   saved = _load();
+  drawFrames();
   fitApp();
   ResizeObserver(((JSAny _, JSAny _) => fitApp()).toJS).observe(document.body!);
   document.addEventListener(
@@ -172,7 +173,8 @@ void _over(
   List<String> people = const [],
 }) {
   final canvas = el('canvas', 'scene-canvas') as HTMLCanvasElement;
-  final scene = Scene(canvas, backdrop, const [], people);
+  final scene = Scene(canvas, backdrop, const [], people)
+    ..procession = people.isNotEmpty;
   show(el('main', 'over $cls', [canvas, el('div', 'sheet', parts)]));
   animate(canvas, (dt) => scene.draw(dt, still: calm));
 }
@@ -185,6 +187,7 @@ void showTitle() {
     'title',
     [
       el('h1', '', 'The Long Way'),
+      el('i', 'rule'),
       el(
         'p',
         'scripture',
@@ -247,7 +250,7 @@ void _whoAreYou() {
   for (final (look, usual) in [('you', 'Asher'), ('you_girl', 'Dinah')]) {
     faces[look] = button(
       'face-pick',
-      picture(person(look, 'down', 0), 'big'),
+      picture(portrait(look), 'big'),
       () => choose(look, usual),
     )..setAttribute('aria-label', usual == 'Asher' ? 'A boy' : 'A girl');
   }

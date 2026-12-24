@@ -351,57 +351,92 @@
    "if": [
     "looked_back"
    ],
-   "text": "Stand against the glow in the west: go to the fire"
+   "text": "Stand against the glow in the west: go to the fire",
+   "to": [
+    "elim f"
+   ]
   },
   {
    "if": [
     "sweet",
     "promise"
    ],
-   "text": "Help around the camp, then rest by the fire"
+   "text": "Help around the camp, then rest by the fire",
+   "to": [
+    "elim 1 !cup1 water>=1",
+    "elim 2 !cup2 water>=1",
+    "elim 3 !cup3 water>=1",
+    "elim 4 !cup4 water>=1",
+    "elim S !cup1 !water>=1",
+    "elim S !cup2 !water>=1",
+    "elim S !cup3 !water>=1",
+    "elim S !cup4 !water>=1",
+    "elim f cup1 cup2 cup3 cup4"
+   ]
   },
   {
    "if": [
     "elim_seen"
    ],
-   "text": "Look around Elim, and speak with Moses"
+   "text": "Look around Elim, and speak with Moses",
+   "to": [
+    "elim M"
+   ]
   },
   {
    "if": [
     "sweet"
    ],
-   "text": "Follow the pillar east to Elim"
+   "text": "Follow the pillar east to Elim",
+   "to": [
+    "elim M"
+   ]
   },
   {
    "if": [
     "tree>=1"
    ],
-   "text": "Bring the tree to Moses"
+   "text": "Bring the tree to Moses",
+   "to": [
+    "marah M"
+   ]
   },
   {
    "if": [
     "clue"
    ],
-   "text": "Find the lone tree with broken rock at its foot"
+   "text": "Find the lone tree with broken rock at its foot",
+   "to": [
+    "marah 3"
+   ]
   },
   {
    "if": [
     "quieted"
    ],
-   "text": "See what Aaron wants, near the water"
+   "text": "See what Aaron wants, near the water",
+   "to": [
+    "marah N"
+   ]
   },
   {
    "if": [
     "sang",
     "marah_seen"
    ],
-   "text": "Speak to the shouting officer"
+   "text": "Speak to the shouting officer",
+   "to": [
+    "marah G"
+   ]
   },
   {
    "if": [
     "sang"
    ],
-   "text": "Follow the pillar east through the wilderness"
+   "text": "Follow the pillar east through the wilderness",
+   "to": [
+    "marah G"
+   ]
   },
   {
    "if": [
@@ -409,37 +444,57 @@
     "help2",
     "help3"
    ],
-   "text": "Speak with Miriam on the far shore"
+   "text": "Speak with Miriam on the far shore",
+   "to": [
+    "farshore W"
+   ]
   },
   {
    "if": [
     "crossing"
    ],
-   "text": "Help the three who are struggling, and get across"
+   "text": "Help the three who are struggling, and get across",
+   "to": [
+    "seabed 1 !help1",
+    "seabed 2 !help2",
+    "seabed 3 !help3"
+   ]
   },
   {
    "if": [
     "parted"
    ],
-   "text": "Cross the sea on the dry ground"
+   "text": "Cross the sea on the dry ground",
+   "to": [
+    "seabed 1"
+   ]
   },
   {
    "if": [
     "shore_seen"
    ],
-   "text": "Go to Moses by the water"
+   "text": "Go to Moses by the water",
+   "to": [
+    "shore M"
+   ]
   },
   {
    "if": [
     "left"
    ],
-   "text": "Follow the pillar east"
+   "text": "Follow the pillar east",
+   "to": [
+    "shore M"
+   ]
   },
   {
    "if": [
     "night"
    ],
-   "text": "Speak to Mother when you are ready to eat"
+   "text": "Speak to Mother when you are ready to eat",
+   "to": [
+    "home B"
+   ]
   },
   {
    "if": [
@@ -449,7 +504,10 @@
     "bread",
     "zadok_marked"
    ],
-   "text": "Go home and mark your own door"
+   "text": "Go home and mark your own door",
+   "to": [
+    "goshen a"
+   ]
   },
   {
    "if": [
@@ -458,7 +516,10 @@
     "hyssop",
     "bread"
    ],
-   "text": "Mark old Zadok's doorpost"
+   "text": "Mark old Zadok's doorpost",
+   "to": [
+    "goshen d"
+   ]
   },
   {
    "if": [
@@ -466,48 +527,72 @@
     "lamb",
     "hyssop"
    ],
-   "text": "Bake the bread with Mother"
+   "text": "Bake the bread with Mother",
+   "to": [
+    "home B"
+   ]
   },
   {
    "if": [
     "told",
     "lamb"
    ],
-   "text": "Cut hyssop by the reeds"
+   "text": "Cut hyssop by the reeds",
+   "to": [
+    "goshen y"
+   ]
   },
   {
    "if": [
     "told"
    ],
-   "text": "Choose a lamb without blemish from the flock"
+   "text": "Choose a lamb without blemish from the flock",
+   "to": [
+    "goshen 3"
+   ]
   },
   {
    "if": [
     "plagues"
    ],
-   "text": "Hear Moses in the square"
+   "text": "Hear Moses in the square",
+   "to": [
+    "goshen M"
+   ]
   },
   {
    "if": [
     "straw>=5",
     "!zadok"
    ],
-   "text": "Speak with old Zadok, in the west"
+   "text": "Speak with old Zadok, in the west",
+   "to": [
+    "goshen Z"
+   ]
   },
   {
    "if": [
     "straw>=5"
    ],
-   "text": "Make bricks at the clay pit"
+   "text": "Make bricks at the clay pit",
+   "to": [
+    "goshen c"
+   ]
   },
   {
    "if": [
     "task"
    ],
-   "text": "Gather five bundles of straw in the north field"
+   "text": "Gather five bundles of straw in the north field",
+   "to": [
+    "goshen *"
+   ]
   },
   {
-   "text": "Find out what the officers want, east of the village"
+   "text": "Find out what the officers want, east of the village",
+   "to": [
+    "goshen O"
+   ]
   }
  ],
  "maps": [

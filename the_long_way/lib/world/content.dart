@@ -227,7 +227,11 @@ class WorldContent {
     : maps = {for (final m in j['maps']) m['id'] as String: MapDef.fromJson(m)},
       goals = [
         for (final g in j['goals'])
-          (List<String>.from(g['if'] ?? const []), g['text'] as String),
+          (
+            List<String>.from(g['if'] ?? const []),
+            g['text'] as String,
+            List<String>.from(g['to'] ?? const []),
+          ),
       ],
       items = {
         for (final MapEntry(:key, :value) in (j['items'] as Json).entries)
@@ -244,8 +248,9 @@ class WorldContent {
       start = (j['start'][0], j['start'][1]);
   final Map<String, MapDef> maps;
 
-  /// What to do next. First match wins.
-  final List<(List<String>, String)> goals;
+  /// What to do next, and where: `map marker`, then any flags that place
+  /// depends on. First match wins.
+  final List<(List<String>, String, List<String>)> goals;
 
   final Map<String, ItemDef> items;
   final Map<String, ShopDef> shops;

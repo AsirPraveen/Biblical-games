@@ -9,6 +9,7 @@ import 'package:the_long_way/battle/content.dart';
 import 'package:the_long_way/battle/recall.dart';
 import 'package:web/web.dart';
 
+import 'art.dart';
 import 'settings.dart';
 import 'sound.dart';
 
@@ -109,6 +110,39 @@ void show(HTMLElement screen) {
   app.scrollTop = 0;
 }
 
+/// Each virtue's own colour, as in the page's styles.
+const virtueLight = {
+  Virtue.trust: '#8fc3ee',
+  Virtue.thanks: '#f4cb62',
+  Virtue.contentment: '#9fce86',
+  Virtue.hope: '#f3a3ae',
+};
+
+/// Draws the frames around panels, and hands them to the page's styles.
+void drawFrames() {
+  final root = (document.documentElement! as HTMLElement).style;
+  void frame(String name, String edge, String shine, String dark, String fill) {
+    final p = Pix(14, 14)
+      ..box(1, 0, 12, 14, '#0b0918')
+      ..box(0, 1, 14, 12, '#0b0918')
+      ..box(1, 1, 12, 12, edge)
+      ..box(1, 1, 12, 1, shine)
+      ..box(1, 1, 1, 12, shine)
+      ..box(2, 12, 11, 1, dark)
+      ..box(12, 2, 1, 11, dark)
+      ..box(2, 2, 10, 10, '#0b0918')
+      ..box(3, 3, 8, 8, fill);
+    // A bright stud in each corner.
+    for (final (x, y) in [(2, 2), (11, 2), (2, 11), (11, 11)]) {
+      p.dot(x, y, shine);
+    }
+    root.setProperty('--$name', 'url(${p.image().toDataURL()})');
+  }
+
+  frame('frame', '#a8733f', '#f0c272', '#6b4028', '#1b1638');
+  frame('frame-paper', '#a8733f', '#f0c272', '#6b4028', '#f3e7cd');
+}
+
 HTMLElement virtueTag(Virtue v) => el('span', 'virtue ${v.name}', v.label);
 
 HTMLElement pips(Mastery m) {
@@ -165,5 +199,7 @@ HTMLElement picture(HTMLCanvasElement art, String cls) {
 HTMLElement bar(String cls, num value, num most) {
   final fill = el('i', '');
   fill.style.width = '${100 * value / most}%';
-  return el('span', 'bar $cls', fill);
+  // Runs from full to faint, so that trouble shows before the number is read.
+  final low = value / most <= .3 ? ' low' : (value / most <= .6 ? ' mid' : '');
+  return el('span', 'bar $cls$low', fill);
 }

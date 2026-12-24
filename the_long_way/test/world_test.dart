@@ -6,6 +6,7 @@ import 'package:test/test.dart';
 import 'package:the_long_way/battle/content.dart';
 import 'package:the_long_way/world/content.dart';
 import 'package:the_long_way/world/befriend.dart';
+import 'package:the_long_way/world/guide.dart';
 import 'package:the_long_way/world/shop.dart';
 import 'package:the_long_way/world/state.dart';
 import 'package:the_long_way/world/story.dart';
@@ -123,6 +124,45 @@ void main() {
           expect(content.items.keys.followedBy(['cups']), contains(args[0]));
       }
     }
+  });
+
+  test('a player who only follows the goal pointer reaches the end', () {
+    final state = GameState();
+    final world = World(content, state, random: Random(5));
+    var ended = false;
+
+    void play(Meeting? meeting) {
+      if (meeting == null) return;
+      final run = ScriptRun(world, meeting);
+      for (var beat = run.next(); beat != null; beat = run.next()) {
+        if (beat case Ask(:final options)) {
+          final i = options.indexWhere(walkthroughAnswers.contains);
+          run.choose(i < 0 ? 0 : i);
+        }
+        if (beat is Ending) ended = true;
+      }
+    }
+
+    play((steps: ['!warp home s'], entity: null));
+    for (var visits = 0; !ended; visits++) {
+      final where = 'on ${state.map}, goal: ${world.goal}';
+      expect(visits, lessThan(150), reason: where);
+      final to = guide(world);
+      expect(to, isNotNull, reason: where);
+      final map = state.map;
+      for (var steps = 0; steps < 300; steps++) {
+        final way = route(world, to!.$1, to.$2);
+        expect(way, isNotNull, reason: '$where, no way to $to');
+        if (way!.isEmpty) break;
+        if (!world.step(way.first)) {
+          play(world.interact());
+          break;
+        }
+        play(world.arrive());
+        if (ended || state.map != map || guide(world) != to) break;
+      }
+    }
+    expect(state.flags, contains('done'));
   });
 
   test('the whole chapter can be finished, and every fight is winnable', () {

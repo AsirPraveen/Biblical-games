@@ -74,9 +74,23 @@ class World {
     _ => map.pillar,
   };
 
-  String get goal => content.goals
-      .firstWhere((g) => state.holds(g.$1), orElse: () => (const [], ''))
-      .$2;
+  (List<String>, String, List<String>) get _goal => content.goals.firstWhere(
+    (g) => state.holds(g.$1),
+    orElse: () => (const [], '', const []),
+  );
+
+  String get goal => _goal.$2;
+
+  /// Places the goal is about, as (map, marker), nearest rule first.
+  List<(String, String)> get goalPlaces => [
+    for (final place in _goal.$3)
+      if (place.split(' ') case [
+        final map,
+        final marker,
+        ...final needs,
+      ] when state.holds(needs))
+        (map, marker),
+  ];
 
   void enter(String mapId, String spot) {
     state.map = mapId;

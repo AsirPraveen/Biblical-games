@@ -7,6 +7,7 @@ import 'dart:math';
 
 import 'package:the_long_way/battle/content.dart';
 import 'package:the_long_way/world/content.dart';
+import 'package:the_long_way/world/guide.dart';
 import 'package:the_long_way/world/state.dart';
 import 'package:the_long_way/world/story.dart';
 import 'package:the_long_way/world/world.dart';
@@ -15,8 +16,10 @@ import 'package:web/web.dart';
 import 'art.dart';
 import 'battle_screen.dart';
 import 'dom.dart';
+import 'land.dart';
 import 'meet_screen.dart';
 import 'menu_screen.dart' as pages;
+import 'scene.dart';
 import 'shop_screen.dart';
 import 'sound.dart';
 
@@ -25,6 +28,8 @@ import 'sound.dart';
 extension type _Touch(JSObject _) implements JSObject {
   external double get clientX;
   external double get clientY;
+  external double get offsetX;
+  external double get offsetY;
 }
 
 /// Something drawn between tiles, sliding towards where it really is.
@@ -69,7 +74,7 @@ class WorldScreen {
     _settle();
   }
 
-  static const _pace = 5.2;
+  static const _pace = 5.2, _run = 8.4;
 
   final WorldContent content;
   final GameContent battles;
@@ -107,12 +112,29 @@ class WorldScreen {
   final Map<String, _Glide> _roamers = {};
   Completer<void>? _tap;
 
+  /// Where a tap on the map is taking the player, and when it was made.
+  (int, int)? _aim;
+  double _aimed = 0;
+
+  /// Steps taken without a pause. After a few, the player runs.
+  int _streak = 0;
+  final _puffs = <({double x, double y, double born})>[];
+
+  (int, int)? _guide;
+  double _guideClock = 0;
+
+  // The painted ground, and what it was painted for.
+  HTMLCanvasElement? _painted;
+  String _landKey = '';
+  int _landX = 0, _landY = 0;
+  int _zoom = 1, _cx = 0, _cy = 0;
+
   /// Finishes the line being written out, if one is.
   void Function()? _hurry;
 
   // Story scenes.
   (num, num)? _gaze;
-  double _camX = 0, _camY = 0;
+  double _camX = 0, _camY = 0, _lift = 0;
   bool _camSet = false;
   ({String? id, String sign, double until})? _emote;
   double _shake = 0, _glow = 0, _part = 99;
@@ -157,6 +179,7 @@ class WorldScreen {
     });
     on('pointerup', (_) => release());
     on('pointercancel', (_) => release());
+    canvas.addEventListener('pointerdown', _tapMap.toJS);
     return el('main', 'world', [
       canvas,
       el('div', 'bars'),
@@ -168,6 +191,41 @@ class WorldScreen {
       _talk,
       _fade,
     ]);
+  }
+
+  /// Walks to wherever the map is tapped, and speaks to whoever is there.
+  void _tapMap(PointerEvent e) {
+    sound.unlock();
+    if (busy) return act();
+    final touch = _Touch(e), size = window.devicePixelRatio / _zoom;
+    final x = ((touch.offsetX * size + _cx) / 16).floor();
+    var y = ((touch.offsetY * size + _cy) / 16).floor();
+    bool someone(int y) => world.entities.any(
+      (e) => e.x == x && e.y == y && (e.def.solid || e.def.kind == Kind.pickup),
+    );
+    // People are taller than their square, so a tap on a head counts.
+    if (!someone(y) && someone(y + 1)) y++;
+    _aim = (x, y);
+    _aimed = _t;
+  }
+
+  /// The next step towards the tapped place.
+  Dir? _towardsAim() {
+    if (_aim case (final x, final y)) {
+      final way = route(world, x, y);
+      if (way == null || way.isEmpty) {
+        _aim = null;
+      } else if (way.length == 1 && world.blocked(x, y)) {
+        // Arrived beside something solid: turn to it, and speak.
+        _aim = null;
+        world.step(way.first);
+        _me.dir = world.facing;
+        act();
+      } else {
+        return way.first;
+      }
+    }
+    return null;
   }
 
   void openMenu() {
@@ -188,6 +246,7 @@ class WorldScreen {
   void open() {
     show(_root);
     held = null;
+    _aim = null;
     sound.tune(world.light == 'night' ? 'night' : world.map.music);
     animate(canvas, _frame, every: 15);
   }
@@ -202,6 +261,7 @@ class WorldScreen {
 
   void key(Dir? dir) {
     held = dir;
+    _aim = null;
     if (dir != null) _nudge = dir;
   }
 
@@ -236,6 +296,10 @@ class WorldScreen {
     _gaze = null;
     _camSet = false;
     _glow = 0;
+    _aim = null;
+    _streak = 0;
+    _puffs.clear();
+    _guideClock = 0;
   }
 
   /// The name of a place, for a moment, on arriving.
@@ -254,6 +318,7 @@ class WorldScreen {
     if (busy) return;
     busy = true;
     _nudge = null;
+    _aim = null;
     _root.classList.add('story');
     onMeeting?.call(meeting);
     final script = ScriptRun(world, meeting);
@@ -500,24 +565,37 @@ class WorldScreen {
       ).open();
       if (await ended.future) break;
       final again = Completer<void>();
+      // Sitting down by the way while the others go slowly past.
+      final canvas = el('canvas', 'scene-canvas') as HTMLCanvasElement;
+      final scene = Scene(canvas, 'night', const [], [
+        state.look,
+        ...state.party.skip(1),
+      ])..procession = true;
+      for (final one in scene.party) {
+        one.down = true;
+      }
       show(
-        el('main', 'rest page', [
-          el('h2', '', 'You are weary'),
-          el(
-            'p',
-            'story',
-            'You sit down and rest until your strength comes back. '
-                'Every verse you learned is still with you.',
-          ),
-          el(
-            'p',
-            'note',
-            'A Trial shows its next move one round ahead. When a heavy blow is '
-                'coming, Stand still halves it.',
-          ),
-          button('primary', 'Try again', again.complete),
+        el('main', 'over page rest', [
+          canvas,
+          el('div', 'sheet', [
+            el('h2', '', 'You are weary'),
+            el(
+              'p',
+              'story',
+              'You sit down and rest until your strength comes back. '
+                  'Every verse you learned is still with you.',
+            ),
+            el(
+              'p',
+              'note',
+              'A Trial shows its next move one round ahead. When a heavy blow '
+                  'is coming, Stand still halves it.',
+            ),
+            button('primary', 'Try again', again.complete),
+          ]),
         ]),
       );
+      animate(canvas, (dt) => scene.draw(dt, still: calm));
       await again.future;
     }
     open();
@@ -555,14 +633,23 @@ class WorldScreen {
   void _frame(double dt) {
     dt *= haste;
     _t += dt;
-    final pace = _pace * dt;
+    final running = settings.run && _streak > 2 && !busy;
+    final pace = (running ? _run : _pace) * dt;
     final before = _me.moving;
     if (!busy) {
-      final wish = held ?? _nudge;
-      if (!_me.moving && wish != null) {
+      if (held != null || _nudge != null) _aim = null;
+      final wish = _me.moving ? null : held ?? _nudge ?? _towardsAim();
+      if (!_me.moving && wish == null) _streak = 0;
+      if (wish != null && !busy) {
         _nudge = null;
         final from = (state.x, state.y);
         if (world.step(wish)) {
+          _streak++;
+          if (running &&
+              !calm &&
+              '.,='.contains(world.tile(from.$1, from.$2))) {
+            _puffs.add((x: from.$1 + 0.0, y: from.$2 + 0.0, born: _t));
+          }
           _trail.insert(0, from);
           if (_trail.length > 5) _trail.removeLast();
         }
@@ -593,6 +680,12 @@ class WorldScreen {
       if (_me.moving && world.map.pursuer != null) met ??= world.tick(dt);
       if (met != null) run(met);
     }
+    _puffs.removeWhere((p) => _t - p.born > .5);
+    _guideClock -= dt;
+    if (_guideClock <= 0) {
+      _guideClock = .4;
+      _guide = settings.pointer && !busy ? guide(world) : null;
+    }
     final goal = world.goal;
     if (_goal.textContent != goal) _goal.textContent = goal;
     final near = busy ? null : world.facingEntity;
@@ -617,7 +710,7 @@ class WorldScreen {
     // Rooms are small, so come closer.
     final map = world.map;
     final rows = map.inside ? min(184, map.height * 16 + 8) : 184;
-    final zoom = max(1, (h * dpr / rows).round());
+    final zoom = _zoom = max(1, (h * dpr / rows).round());
     final cw = max(1, (w * dpr / zoom).ceil());
     final ch = max(1, (h * dpr / zoom).ceil());
     if (canvas.width == cw && canvas.height == ch) return;
@@ -659,10 +752,16 @@ class WorldScreen {
     _camX += (lookX - _camX) * ease;
     // Keep people clear of the box they are speaking in.
     final lift = busy && _talk.childElementCount > 0 ? 2.2 : 0;
-    _camY += (lookY + lift - _camY) * ease;
+    _lift += (lift - _lift) * .14;
+    _camY += (lookY - _camY) * ease;
     final jolt = _shake > 0 ? (sin(_t * 80) * 2).round() : 0;
     final cx = _camera(_camX * 16 + 8, vw, map.width * 16) + jolt;
-    final cy = _camera(_camY * 16 + 8, vh, map.height * 16);
+    // Near the bottom of a map, that means looking a little past its edge.
+    final low = _camera(_camY * 16 + 8, vh, map.height * 16);
+    final want = ((_camY + _lift) * 16 + 8 - vh / 2).round();
+    final cy = low + (want - low).clamp(0, (_lift * 24).round());
+    _cx = cx;
+    _cy = cy;
     final frame = calm ? 0 : (_t * 4).floor();
     final light = world.light;
     _box('#15122e', 0, 0, vw, vh);
@@ -671,26 +770,21 @@ class WorldScreen {
     void stand(num foot, HTMLCanvasElement img, num x, num y) =>
         standing.add((foot, () => ctx.drawImage(img, x.round(), y.round())));
 
-    // Out of doors, the land carries on past the edge of the map.
-    final beyond = map.inside ? 0 : 60;
-    final x0 = max(-beyond, (cx / 16).floor() - 1);
-    final x1 = min(map.width - 1 + beyond, (cx + vw) ~/ 16 + 1);
-    final y0 = max(-beyond, (cy / 16).floor() - 1);
-    final y1 = min(map.height - 1 + beyond, (cy + vh) ~/ 16 + 2);
+    _paint(vw, vh);
+    ctx.drawImage(_painted!, -_landX * 16 - cx, -_landY * 16 - cy);
+    final x0 = max(-_landX, (cx / 16).floor() - 1);
+    final x1 = min(map.width - 1 + _landX, (cx + vw) ~/ 16 + 1);
+    final y0 = max(-_landY, (cy / 16).floor() - 1);
+    final y1 = min(map.height - 1 + _landY, (cy + vh) ~/ 16 + 2);
     for (var y = y0; y <= y1; y++) {
       for (var x = x0; x <= x1; x++) {
         final t = _land(x, y);
         final v = ((x * 3747 + y * 6682 + x * y * 97) >> 3) & 15;
-        final up = tall(t, v, frame + x);
         final sx = x * 16 - cx, sy = y * 16 - cy;
-        ctx.drawImage(
-          ground(up != null || t == 'u' ? _under(x, y, t) : t, v, frame),
-          sx,
-          sy,
-        );
+        if (t == '~' || t == 'z') _glint(t, x, y, sx, sy);
+        if (t == '%') ctx.drawImage(ground(t, v, frame), sx, sy);
         _edges(t, x, y, sx, sy);
-        if (up != null) {
-          final (img, rise) = up;
+        if (tall(t, v, frame + x) case (final img, final rise)?) {
           stand(
             // Thicket covers the feet of whoever stands in it.
             t == 'S' ? y - 0.5 : (t == 'v' ? y + .6 : y + 0.4),
@@ -699,6 +793,29 @@ class WorldScreen {
             sy - rise,
           );
         }
+      }
+    }
+    if (_aim case (final x, final y)) {
+      // Where the tap landed.
+      final r = 7 - ((_t - _aimed) * 10 % 3).floor();
+      for (final (dx, dy) in [(-1, -1), (1, -1), (-1, 1), (1, 1)]) {
+        final px = x * 16 + 8 - cx + dx * r, py = y * 16 + 9 - cy + dy * r;
+        _box('#fff4dc', dx < 0 ? px : px - 3, py, 4, 1, .9);
+        _box('#fff4dc', px, dy < 0 ? py : py - 3, 1, 4, .9);
+      }
+    }
+    for (final p in _puffs) {
+      final age = (_t - p.born) / .5, sy = p.y * 16 - cy + 12 - age * 5;
+      for (final dx in [2, 7, 11]) {
+        final w = 3 + age * 3;
+        _box(
+          '#f3ddb4',
+          p.x * 16 - cx + dx - age,
+          sy + dx % 3,
+          w,
+          2,
+          .6 - age * .6,
+        );
       }
     }
 
@@ -808,7 +925,80 @@ class WorldScreen {
     if (world.pursuerX case final edge?) _dust(edge * 16 - cx, vh);
     _night(light, cx, cy, vw, vh);
     _air(light, cx, cy, vw, vh);
+    if (!busy) _point(cx, cy, vw, vh);
     if (_emote case final e? when e.until > _t) _bubble(e.id, e.sign, cx, cy);
+  }
+
+  /// Paints the ground if anything about it has changed.
+  void _paint(int vw, int vh) {
+    final map = world.map;
+    final changes = [
+      for (final c in map.changing.values) state.flags.contains(c.$1),
+      if (_part < 99) (_part * 2).floor(),
+    ];
+    // Out of doors, the land carries on past the edge of a small map.
+    final mx = max(1, ((vw / 16 - map.width) / 2).ceil() + 1);
+    final my = max(5, ((vh / 16 - map.height) / 2).ceil() + 1);
+    final key = '${map.id} $mx $my $changes';
+    if (key == _landKey) return;
+    _landKey = key;
+    _landX = mx;
+    _landY = my;
+    _painted = paintLand(map.width, map.height, mx, my, _land, _under);
+  }
+
+  /// Light moving on the water.
+  void _glint(String t, int x, int y, int sx, int sy) {
+    for (var i = 0; i < 2; i++) {
+      final seed = x * 53 + y * 91 + i * 37;
+      final wave = sin((calm ? 0 : _t) * (1 + seed % 3 * .3) + seed);
+      if (wave < .35) continue;
+      final w = ((wave - .3) * 9).round();
+      final px = sx + 8 + seed % 7 - 3 - w ~/ 2, py = sy + 2 + seed * 7 % 12;
+      _box(t == '~' ? '#bfe6e4' : '#a9b07c', px, py, w, 1, .75);
+    }
+  }
+
+  /// Shows where the goal is: over it, or at the edge of the view.
+  void _point(int cx, int cy, int vw, int vh) {
+    final to = _guide;
+    if (to == null) return;
+    // Beside it already: no need, and it would cover the player's face.
+    final (x, y) = (state.x, state.y);
+    if ((to.$1 - x).abs() + (to.$2 - y).abs() <= 1) return;
+    final person = world.entities.any(
+      (e) => (e.x, e.y) == to && looks.containsKey(e.def.look),
+    );
+    final bob = calm ? 0 : (sin(_t * 5) * 2).round();
+    final gx = to.$1 * 16 + 8 - cx, gy = to.$2 * 16 - (person ? 14 : 5) - cy;
+    if (gx > 6 && gx < vw - 6 && gy > 8 && gy < vh - 6) {
+      for (final (grow, c) in [(1, '#2a1b2e'), (0, '#ffd98a')]) {
+        for (var k = 0; k < 6 + grow; k++) {
+          final half = 5 + grow - k;
+          if (half < 0) continue;
+          _box(c, gx - half, gy - 6 + k + bob - grow, half * 2, 1 + grow);
+        }
+      }
+      return;
+    }
+    final dx = gx - vw / 2, dy = gy - vh / 2;
+    final reach = min(
+      (vw / 2 - 16) / max(1, dx.abs()),
+      (vh / 2 - 26) / max(1, dy.abs()),
+    );
+    final far = sqrt(dx * dx + dy * dy), ux = dx / far, uy = dy / far;
+    final ax = vw / 2 + dx * reach + ux * bob,
+        ay = vh / 2 + dy * reach + uy * bob;
+    for (final (grow, c) in [(1.2, '#2a1b2e'), (0.0, '#ffd98a')]) {
+      for (var y = -9; y <= 9; y++) {
+        for (var x = -9; x <= 9; x++) {
+          // Along the way it points, and across it.
+          final along = x * ux + y * uy, across = (x * uy - y * ux).abs();
+          if (along < -4 - grow || across > (5 - along) * .75 + grow) continue;
+          _box(c, ax + x, ay + y, 1, 1);
+        }
+      }
+    }
   }
 
   /// Weather and light: what makes each place feel like itself.
@@ -840,6 +1030,18 @@ class WorldScreen {
           final w = sqrt(400 - k * k) * 5;
           _box('#1a1040', x - w / 2, y + k * 1.4, w, 3, .07);
         }
+      }
+    }
+    if (!map.inside && light == 'day' && !calm) {
+      // A few birds, high up, now and then.
+      final across = _t * 34 % (vw + 700) - 40;
+      for (var i = 0; i < 5; i++) {
+        final x = across - i * 11 - i % 2 * 5, y = 24 + (i - 2).abs() * 7;
+        final up = sin(_t * 9 + i) > 0 ? 0 : 1;
+        _box('#1a1020', x + 16, y + 60, 5, 1, .16);
+        _box('#f7f0e0', x - 3, y + up, 3, 1);
+        _box('#f7f0e0', x + 1, y + up, 3, 1);
+        _box('#5b5068', x, y + 1, 1, 1);
       }
     }
     switch (map.id) {
@@ -936,39 +1138,16 @@ class WorldScreen {
   void _edges(String t, int x, int y, int sx, int sy) {
     bool same(int dx, int dy, String set) =>
         set.contains(_land(x + dx, y + dy));
-    switch (t) {
-      case '~' || 'z':
-        const wet = '~z% ';
-        if (!same(0, -1, wet)) {
-          _box('#8a6a4c', sx, sy, 16, 2);
-          _box('#a9d3cf', sx, sy + 2, 16, 1);
-        }
-        if (!same(0, 1, wet)) _box('#a9d3cf', sx, sy + 14, 16, 2);
-        if (!same(-1, 0, wet)) _box('#a9d3cf', sx, sy, 2, 16);
-        if (!same(1, 0, wet)) _box('#a9d3cf', sx + 14, sy, 2, 16);
-      case '%':
-        if (same(0, 1, 'so')) _box('#c5e6e2', sx, sy + 12 + (x % 2), 16, 4);
-        if (same(0, -1, 'so')) _box('#c5e6e2', sx, sy, 16, 3 + (x % 2));
-      case 'R':
-        if (!same(0, -1, 'R')) _box('#e9c79c', sx, sy, 16, 3);
-        if (!same(-1, 0, 'R')) _box('#e9c79c', sx, sy, 2, 16);
-        if (!same(1, 0, 'R')) _box('#9c6f4b', sx + 14, sy, 2, 16);
-      case 'W' || 'w' || 'D':
-        if (!same(-1, 0, 'WwD')) _box('#7d5038', sx, sy, 1, 16);
-        if (!same(1, 0, 'WwD')) _box('#7d5038', sx + 15, sy, 1, 16);
-        final marked =
-            t == 'D' &&
-            world.map.id == 'goshen' &&
-            state.flags.contains('zadok_marked') &&
-            y == 13;
-        if (marked) {
-          _box('#8c1f24', sx + 2, sy + 1, 12, 1);
-          _box('#8c1f24', sx + 2, sy + 2, 1, 7);
-          _box('#8c1f24', sx + 13, sy + 2, 1, 7);
-        }
-      case '^':
-        if (!same(0, 1, '^ ')) _box('#6b4335', sx, sy + 12, 16, 4);
-        if (!same(0, -1, '^ ')) _box('#c99268', sx, sy, 16, 2);
+    if (t == '%') {
+      if (same(0, 1, 'so')) _box('#c5e6e2', sx, sy + 12 + (x % 2), 16, 4);
+      if (same(0, -1, 'so')) _box('#c5e6e2', sx, sy, 16, 3 + (x % 2));
+    } else if (t == 'D' &&
+        world.map.id == 'goshen' &&
+        state.flags.contains('zadok_marked') &&
+        y == 13) {
+      _box('#8c1f24', sx + 2, sy + 2, 12, 2);
+      _box('#8c1f24', sx + 2, sy + 4, 2, 8);
+      _box('#8c1f24', sx + 12, sy + 4, 2, 8);
     }
   }
 
@@ -1038,6 +1217,29 @@ class WorldScreen {
         lamp(x * 16 + 8 - cx, y * 16 - k * 34 - cy, 90 + flick);
       }
     }
-    ctx.drawImage(_dark, 0, 0);
+    ctx
+      ..drawImage(_dark, 0, 0)
+      ..globalCompositeOperation = 'lighter';
+    // Fire is warm as well as bright.
+    void warm(num x, num y, double r, double strength) {
+      final g = ctx.createRadialGradient(x, y, 0, x, y, r)
+        ..addColorStop(0, 'rgba(255,140,50,$strength)')
+        ..addColorStop(1, 'rgba(255,120,40,0)');
+      ctx
+        ..fillStyle = g
+        ..fillRect(x - r, y - r, r * 2, r * 2);
+    }
+
+    for (final (x, y) in [
+      for (final e in world.entities)
+        if (e.def.look == 'fire') (e.x, e.y),
+      ...world.map.find('h'),
+    ]) {
+      warm(x * 16 + 8 - cx, y * 16 + 8 - cy, 54 + flick * 2, .3);
+    }
+    if (world.pillar case (final x, final y) when light == 'night') {
+      warm(x * 16 + 8 - cx, y * 16 - 20 - cy, 130 + flick * 2, .34);
+    }
+    ctx.globalCompositeOperation = 'source-over';
   }
 }

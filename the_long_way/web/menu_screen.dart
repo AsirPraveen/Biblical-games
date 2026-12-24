@@ -52,7 +52,7 @@ void openMenu(
   };
 
   for (final t in _tabs) {
-    tabs[t] = button('tab', t, () {
+    tabs[t] = button('tab', [picture(sign(t.toLowerCase()), 'sign'), t], () {
       _tab = t;
       sound.play(Sfx.open);
       refresh();
@@ -336,6 +336,18 @@ List<HTMLElement> settingsPage(void Function() refresh) {
       ['Full', 'Calm'],
       settings.still ? 1 : 0,
       (s, i) => s.still = i == 1,
+    ),
+    pick(
+      'Pace',
+      ['Walk', 'Run'],
+      settings.run ? 1 : 0,
+      (s, i) => s.run = i == 1,
+    ),
+    pick(
+      'Goal pointer',
+      ['Off', 'On'],
+      settings.pointer ? 1 : 0,
+      (s, i) => s.pointer = i == 1,
     ),
     pick(
       'Walking pad',

@@ -21,6 +21,8 @@ class Settings {
           j['still'] ??
           window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       leftHanded = j['leftHanded'] ?? false;
+      run = j['run'] ?? true;
+      pointer = j['pointer'] ?? true;
     } catch (_) {
       // Damaged or blocked storage: the defaults are fine.
     }
@@ -35,6 +37,12 @@ class Settings {
   /// Holds back shaking, drifting and typing effects.
   bool still = false;
   bool leftHanded = false;
+
+  /// Breaks into a run after a few steps.
+  bool run = true;
+
+  /// Points to the next goal on the map.
+  bool pointer = true;
 
   /// Letters shown each second. 0 shows everything at once.
   int get letters => still ? 0 : const [28, 60, 0][text];
@@ -51,6 +59,8 @@ class Settings {
           'text': text,
           'still': still,
           'leftHanded': leftHanded,
+          'run': run,
+          'pointer': pointer,
         }),
       );
     } catch (_) {}

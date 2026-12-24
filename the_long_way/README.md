@@ -27,6 +27,9 @@ Plain Dart tools work on this PC even though Smart App Control blocks Flutter's.
 - `lib/world/`, `lib/battle/`: all the rules. Pure Dart, no UI.
 - `web/`: screens, code-drawn pixel art, synthesised music and sound. `fitApp` in
   `dom.dart` keeps everything landscape, turning the page on an upright phone.
+  `land.dart` paints a whole map's ground as one landscape; `scene.dart` draws
+  battles and the title; `lib/world/guide.dart` finds the way for tap-to-walk and
+  for the goal pointer (each goal's `to` in `make_world.py`).
 
 ## Why not Flutter + Flame
 That was the first plan. Flutter cannot build on this PC, so every visual change

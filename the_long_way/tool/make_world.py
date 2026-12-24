@@ -783,6 +783,35 @@ for m in maps:
     if m["id"]=="elim": m["onEnter"]=[v(["!set elim_seen","Green. You had almost forgotten the colour."],"!elim_seen")]
 goals=[g for g in goals if g[0]!=["sweet","!promise"]]; goals.insert(4,(["sweet"],"Follow the pillar east to Elim"))
 # spots named s are called @ on some maps
-s=json.dumps({"start":["home","s"],"items":items,"shops":shops,"creatures":creatures,"goals":[{"if":c,"text":t} if c else {"text":t} for c,t in goals],"maps":maps},ensure_ascii=False,indent=1)
+# Where each goal points: "map marker", then any flags it depends on.
+TO={
+ "Stand against the glow in the west: go to the fire":["elim f"],
+ "Help around the camp, then rest by the fire":["elim %d !cup%d water>=1"%(n,n) for n in (1,2,3,4)]+["elim S !cup%d !water>=1"%n for n in (1,2,3,4)]+["elim f cup1 cup2 cup3 cup4"],
+ "Look around Elim, and speak with Moses":["elim M"],
+ "Follow the pillar east to Elim":["elim M"],
+ "Bring the tree to Moses":["marah M"],
+ "Find the lone tree with broken rock at its foot":["marah 3"],
+ "See what Aaron wants, near the water":["marah N"],
+ "Speak to the shouting officer":["marah G"],
+ "Follow the pillar east through the wilderness":["marah G"],
+ "Speak with Miriam on the far shore":["farshore W"],
+ "Help the three who are struggling, and get across":["seabed 1 !help1","seabed 2 !help2","seabed 3 !help3"],
+ "Cross the sea on the dry ground":["seabed 1"],
+ "Go to Moses by the water":["shore M"],
+ "Follow the pillar east":["shore M"],
+ "Speak to Mother when you are ready to eat":["home B"],
+ "Go home and mark your own door":["goshen a"],
+ "Mark old Zadok's doorpost":["goshen d"],
+ "Bake the bread with Mother":["home B"],
+ "Cut hyssop by the reeds":["goshen y"],
+ "Choose a lamb without blemish from the flock":["goshen 3"],
+ "Hear Moses in the square":["goshen M"],
+ "Speak with old Zadok, in the west":["goshen Z"],
+ "Make bricks at the clay pit":["goshen c"],
+ "Gather five bundles of straw in the north field":["goshen *"],
+ "Find out what the officers want, east of the village":["goshen O"],
+}
+assert set(TO)<={t for _,t in goals}, set(TO)-{t for _,t in goals}
+s=json.dumps({"start":["home","s"],"items":items,"shops":shops,"creatures":creatures,"goals":[{**({"if":c} if c else {}),"text":t,**({"to":TO[t]} if t in TO else {})} for c,t in goals],"maps":maps},ensure_ascii=False,indent=1)
 for k in("shore","farshore","shur","marah","elim","seabed"): s=s.replace(f"!warp {k} s",f"!warp {k} @")
 open(sys.argv[1],"w",encoding="utf8",newline="\n").write(s)

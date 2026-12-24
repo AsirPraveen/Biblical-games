@@ -58,6 +58,9 @@ class BattleScreen {
   int active = 0, target = 0;
   bool busy = false;
 
+  /// The colour of the verse being spoken.
+  String light = '#ffd98a';
+
   void open() {
     sound.tune(encounter.trials.contains('longing') ? 'boss' : 'battle');
     show(
@@ -68,6 +71,7 @@ class BattleScreen {
           panel,
           el('div', 'status', [partyRow, spiritRow]),
         ]),
+        if (!calm) el('div', 'curtain'),
       ]),
     );
     // About 24 frames a second: suits pixel art and saves battery.
@@ -164,7 +168,7 @@ class BattleScreen {
       if (battle.trials.length > 1) {
         label.setAttribute('aria-pressed', '${i == target}');
       }
-      label.style.left = battle.trials.length > 1 ? '${54 + i * 31}%' : '45%';
+      label.style.left = battle.trials.length > 1 ? '${54 + i * 31}%' : '50%';
       overlay.append(label);
     }
   }
@@ -181,9 +185,14 @@ class BattleScreen {
       String hint,
       void Function() go, {
       bool can = true,
-    }) => button('action $cls', [el('b', '', title), el('small', '', hint)], go)
-      ..disabled = !can
-      ..setAttribute('data-pick', '');
+    }) =>
+        button('action $cls', [
+            picture(sign(cls), 'sign'),
+            el('b', '', title),
+            el('small', '', hint),
+          ], go)
+          ..disabled = !can
+          ..setAttribute('data-pick', '');
     panel.textContent = '';
     add(panel, [
       el('p', 'who', [el('b', '', who.def.name), el('span', '', line)]),
@@ -336,6 +345,7 @@ class BattleScreen {
             : 'The word is "${prompt.answer}"';
         back.disabled = true;
         await _wait(right ? 800 : 1900);
+        light = virtueLight[verse.virtue]!;
         await _play(battle.speak(active, verse.id, target, recalled: right));
       });
       b.setAttribute('data-pick', '');
@@ -433,8 +443,11 @@ class BattleScreen {
       switch (e.type) {
         case EventType.verse:
           actor!.lunge = 0.4;
-          await _wait(180);
-          shade!.hurt = 0.3;
+          scene.speak(e.member!, e.trial!, light);
+          await _wait((Scene.flight * 1000).round());
+          shade!.hurt = e.effect > 1 ? 0.45 : 0.3;
+          scene.burst(e.trial!, light, strong: e.effect > 1);
+          if (e.effect > 1 && !calm) scene.shake();
           sound.play(e.effect > 1 ? Sfx.strong : Sfx.hit);
           _float(
             scene.trialHead(e.trial!),
@@ -443,6 +456,7 @@ class BattleScreen {
           );
         case EventType.fled:
           shade!.leaving = true;
+          scene.dissolve(e.trial!);
           sound.play(Sfx.flee);
         case EventType.phase:
           scene.mask = battle.trials[e.trial!].phaseIndex;
@@ -451,6 +465,7 @@ class BattleScreen {
           sound.play(Sfx.heavy);
         case EventType.pray || EventType.guard || EventType.rally:
           actor!.glow = 0.9;
+          scene.lift(e.member!, '#ffd98a');
           if (e.type == EventType.guard) scene.guard = true;
           sound.play(Sfx.pray);
         case EventType.helper:
@@ -461,11 +476,13 @@ class BattleScreen {
           if (e.trial case final t?) {
             await _wait(320);
             scene.trials[t].hurt = .3;
+            scene.burst(t, '#ffd98a', strong: true);
             sound.play(Sfx.strong);
             _float(scene.trialHead(t), '${e.amount}', 'big');
           }
         case EventType.item:
           actor!.glow = .9;
+          scene.lift(e.member!, '#9fce86');
           sound.play(Sfx.pray);
           _float(scene.partyHead(e.member!), '+${e.amount}', 'heal');
         case EventType.song:
@@ -473,12 +490,14 @@ class BattleScreen {
             a
               ..glow = 1
               ..down = false;
+            scene.lift(i, '#9fce86');
             _float(scene.partyHead(i), '+${e.amount}', 'heal');
           }
           sound.play(Sfx.song);
         case EventType.strike:
           shade!.lunge = 0.4;
-          await _wait(160);
+          scene.threaten(e.trial!, e.member!);
+          await _wait((Scene.flight * 1000).round());
           actor!.hurt = 0.3;
           if (e.move!.heavy && !calm) scene.shake();
           sound.play(e.move!.heavy ? Sfx.heavy : Sfx.hurt);

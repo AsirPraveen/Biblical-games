@@ -12,6 +12,30 @@ import 'art.dart';
 const sceneH = 160;
 const _ground = 62;
 
+/// How light or shadow travels when a verse is spoken or a Trial strikes.
+class _Beam {
+  _Beam(this.x0, this.y0, this.x1, this.y1, this.color, {this.dark = false});
+  final double x0, y0, x1, y1;
+  final String color;
+  final bool dark;
+  double age = 0;
+}
+
+/// A mote that flies off, slows and goes out.
+class _Mote {
+  _Mote(this.x, this.y, this.vx, this.vy, this.life, this.color, this.size);
+  double x, y, vx, vy, life;
+  final String color;
+  final int size;
+}
+
+class _Ring {
+  _Ring(this.x, this.y, this.color, this.reach);
+  final double x, y, reach;
+  final String color;
+  double age = 0;
+}
+
 class Actor {
   double x = 0, y = 0;
 
@@ -283,6 +307,144 @@ class Scene {
   double near = 0;
   double _near = 0;
 
+  /// People on the move across the dunes, for the title.
+  bool procession = false;
+
+  final _beams = <_Beam>[];
+  final _motes = <_Mote>[];
+  final _rings = <_Ring>[];
+  final _luck = Random();
+  bool _quiet = false;
+
+  /// How long light takes to cross from one side to the other.
+  static const flight = .36;
+
+  /// A verse leaves [from] as light and reaches Trial [to].
+  void speak(int from, int to, String color) {
+    if (_quiet) return;
+    final a = party[from], b = trials[to];
+    _beams.add(
+      _Beam(a.x + 26, a.y + 14, b.x, b.y - _height(to) / 2 - 5, color),
+    );
+  }
+
+  /// Shadow leaves Trial [from] and reaches [to].
+  void threaten(int from, int to) {
+    if (_quiet) return;
+    final a = trials[from], b = party[to];
+    _beams.add(
+      _Beam(
+        a.x - 14,
+        a.y - _height(from) / 2,
+        b.x + 16,
+        b.y + 22,
+        '#4b3a80',
+        dark: true,
+      ),
+    );
+  }
+
+  /// Light breaks over a Trial. A verse that suits it breaks brighter.
+  void burst(int trial, String color, {bool strong = false}) {
+    if (_quiet) return;
+    final x = trials[trial].x, y = trials[trial].y - _height(trial) / 2 - 5;
+    _rings.add(_Ring(x, y, color, strong ? 58 : 30));
+    if (strong) _rings.add(_Ring(x, y, '#fff4dc', 38));
+    for (var i = 0; i < (strong ? 46 : 20); i++) {
+      final way = _luck.nextDouble() * 2 * pi;
+      final speed = 20 + _luck.nextDouble() * (strong ? 110 : 60);
+      _motes.add(
+        _Mote(
+          x,
+          y,
+          cos(way) * speed,
+          sin(way) * speed,
+          .4 + _luck.nextDouble() * .6,
+          i.isEven ? color : '#fff4dc',
+          i % 4 == 0 ? 2 : 1,
+        ),
+      );
+    }
+  }
+
+  /// A Trial comes apart into light, which rises.
+  void dissolve(int trial) {
+    if (_quiet) return;
+    final h = _height(trial);
+    for (var i = 0; i < 70; i++) {
+      _motes.add(
+        _Mote(
+          trials[trial].x + (_luck.nextDouble() - .5) * h * .9,
+          trials[trial].y - _luck.nextDouble() * h,
+          (_luck.nextDouble() - .3) * 26,
+          -14 - _luck.nextDouble() * 50,
+          .7 + _luck.nextDouble() * 1.1,
+          i % 3 == 0 ? '#fff4dc' : '#ffd98a',
+          i % 5 == 0 ? 2 : 1,
+        ),
+      );
+    }
+  }
+
+  /// Something good rises around [member].
+  void lift(int member, String color) {
+    if (_quiet) return;
+    for (var i = 0; i < 22; i++) {
+      _motes.add(
+        _Mote(
+          party[member].x + _luck.nextDouble() * 32,
+          party[member].y + 46 - _luck.nextDouble() * 20,
+          0,
+          -18 - _luck.nextDouble() * 40,
+          .5 + _luck.nextDouble() * .7,
+          i % 3 == 0 ? '#fff4dc' : color,
+          i % 4 == 0 ? 2 : 1,
+        ),
+      );
+    }
+  }
+
+  void _effects(double dt) {
+    for (final b in _beams) {
+      b.age += dt / flight;
+      final arc = b.dark ? 16.0 : 26.0;
+      for (var i = 0; i < 26; i++) {
+        final p = b.age - i * .017;
+        if (p < 0 || p > 1) continue;
+        final wave = sin(p * 14 + i) * (b.dark ? 4 : 3) * (i % 3 - 1);
+        final x = b.x0 + (b.x1 - b.x0) * p;
+        final y = b.y0 + (b.y1 - b.y0) * p - sin(p * pi) * arc + wave;
+        final size = i < 4 ? 4 : (i < 12 ? 3 : 2);
+        ctx.globalAlpha = 1 - i / 28;
+        _r(i < 3 && !b.dark ? '#ffffff' : b.color, x, y, size, size);
+        if (b.dark && i < 8) _r('#c79bf0', x + 1, y + 1, 1, 1);
+      }
+    }
+    _beams.removeWhere((b) => b.age > 1.45);
+    for (final r in _rings) {
+      r.age += dt / .45;
+      final far = r.reach * sqrt(min(1, r.age));
+      ctx.globalAlpha = max(0, 1 - r.age);
+      for (var i = 0; i < 90; i++) {
+        final way = i / 45 * pi;
+        _r(r.color, r.x + cos(way) * far, r.y + sin(way) * far * .8, 2, 2);
+      }
+    }
+    _rings.removeWhere((r) => r.age > 1);
+    for (final m in _motes) {
+      m
+        ..life -= dt
+        ..x += m.vx * dt
+        ..y += m.vy * dt
+        ..vx *= 1 - dt * 1.6
+        ..vy *= 1 - dt * 1.6;
+      ctx.globalAlpha = (m.life * 2.5).clamp(0, 1).toDouble();
+      _r(m.color, m.x, m.y, m.size, m.size);
+    }
+    _motes.removeWhere((m) => m.life <= 0);
+    ctx.globalAlpha = 1;
+  }
+
   late final party = [for (final _ in partyIds) Actor()];
   late final trials = [for (final _ in trialIds) Actor()];
 
@@ -309,12 +471,12 @@ class Scene {
       ..height = sceneH;
     for (final (i, a) in party.indexed) {
       a
-        ..x = w * .3 - i * 26
-        ..y = (i == 1 ? 56 : 51) + (trialIds.isEmpty && wild == null ? 24 : 0);
+        ..x = procession ? w * .84 - i * 36 : w * .25 - i * 30
+        ..y = procession ? 88 + i % 2 * 5 : (i == 1 ? 34 : 28);
     }
     helperActor
-      ..x = w * .3 + 24
-      ..y = 58;
+      ..x = w * .25 + 34
+      ..y = 78;
     for (final (i, a) in trials.indexed) {
       a
         ..x = w * (trials.length == 1 ? .73 : .6 + i * .23)
@@ -335,7 +497,7 @@ class Scene {
 
   /// Where a head is, as a share of the scene, for placing labels.
   (double, double) partyHead(int i) =>
-      ((party[i].x + 8) / sceneW, (party[i].y - 2) / sceneH);
+      ((party[i].x + 16) / sceneW, (party[i].y - 4) / sceneH);
   (double, double) trialHead(int i) =>
       (trials[i].x / sceneW, (trials[i].y - _height(i)) / sceneH);
   double _height(int i) => switch (trialIds[i]) {
@@ -355,6 +517,7 @@ class Scene {
   void draw(double dt, {bool still = false}) {
     _fit();
     if (sceneW == 0) return;
+    _quiet = still;
     if (!still) _t += dt;
     _shake = max(0, _shake - dt);
     ctx.save();
@@ -365,6 +528,7 @@ class Scene {
       if (a.fade > 0) _trial(i, a);
     }
     if (wild != null) _wild(dt);
+    if (procession) _walkers();
     for (final i in [0, 2, 1].where((i) => i < party.length)) {
       _tick(party[i], dt);
       _member(i, party[i]);
@@ -374,17 +538,22 @@ class Scene {
       final a = helperActor;
       final leap = a.lunge > 0 ? sin(a.lunge / .6 * pi) : 0;
       ctx.globalAlpha = .3;
-      _r('#1a1020', a.x + 3, a.y + 20, 14, 3);
+      _r('#1a1020', a.x + 3, a.y - 2, 24, 3);
       ctx.globalAlpha = 1;
       if (a.glow > 0) {
         ctx.globalAlpha = .5;
-        _r('#ffe9a8', a.x + 9, a.y - 14 + (_t * 30) % 14, 2, 20);
+        _r('#ffe9a8', a.x + 14, a.y - 36 + (_t * 30) % 14, 2, 20);
         ctx.globalAlpha = 1;
       }
+      final beast = animal(
+        helper!,
+        size: 1.5,
+        stride: leap > 0 || sin(_t * 1.6) > .8 ? 1 : 0,
+      );
       ctx.drawImage(
-        animal(helper!, stride: leap > 0 || sin(_t * 1.6) > .8 ? 1 : 0),
+        beast,
         (a.x + leap * 60).round(),
-        (a.y - leap * 16).round(),
+        (a.y - beast.height - leap * 16).round(),
       );
     }
     if (trials.length > 1 && active != null) {
@@ -395,6 +564,7 @@ class Scene {
       }
     }
     if (guard) _guard();
+    _effects(dt);
     ctx.restore();
   }
 
@@ -420,7 +590,7 @@ class Scene {
     }
     if (look.night) {
       // A thin moon.
-      final mx = sceneW * .86;
+      final mx = sceneW * .93;
       for (var y = -8; y <= 8; y++) {
         final w = sqrt(64 - y * y);
         final cut = sqrt(max(0, 60 - (y - 1) * (y - 1))) - 4;
@@ -457,10 +627,24 @@ class Scene {
         _pen.globalAlpha = .45;
         _r(look.far, x, far, 1, _ground - far + 1);
         _pen.globalAlpha = 1;
+        // Slopes that face the light are paler.
+        String slope(String c, double turn) => turn < -.12
+            ? mix(c, '#fff0c8', look.night ? .07 : .16)
+            : turn > .12
+            ? mix(c, '#2a1440', .16)
+            : c;
         final a = _ground - 22 + sin(x / 26) * 6 + sin(x / 11 + 2) * 2;
         _r(look.far, x, a, 1, _ground - a + 1);
+        final lit = slope(look.far, cos(x / 26) * .23 + cos(x / 11 + 2) * .18);
+        _r(lit, x, a, 1, 4 + x % 3);
+        _r(lit, x, a + 7, 1, x.isEven ? 2 : 0);
+        _r(mix(look.far, '#fff0c8', look.night ? .16 : .34), x, a, 1, 1);
         final b = _ground - 10 + sin(x / 38 + 4) * 6;
         _r(look.near, x, b, 1, max(0, _ground - b + 1));
+        _r(slope(look.near, cos(x / 38 + 4) * .3), x, b, 1, 3 + x % 2);
+        if (b < _ground) {
+          _r(mix(look.near, '#fff0c8', look.night ? .14 : .28), x, b, 1, 1);
+        }
       }
       if (look.camp) {
         for (final x in [.06, .17, .4, .57, .93]) {
@@ -473,6 +657,25 @@ class Scene {
     for (var i = 0; i < 150; i++) {
       final y = _ground + 2 + i * 17 % (sceneH - _ground);
       _r(look.sandDark, i * 47 % sceneW, y, 3 + (y - _ground) ~/ 9, 1);
+    }
+    if (!look.indoors) {
+      // Ripples of wind-blown sand, wider the nearer they are.
+      for (var i = 0; i < 15; i++) {
+        final base = _ground + 5 + i * i * .42 + i;
+        for (var x = 0; x < sceneW; x++) {
+          if (sin(x / 31 + i * 2.3) + sin(x / 13 + i) < .15) continue;
+          final y = base + sin(x / (13 + i) + i * 1.7) * (1 + i * .22);
+          _r(mix(look.sand, '#fff0c8', look.night ? .1 : .26), x, y, 1, 1);
+          _r(look.sandDark, x, y + 1, 1, 1);
+        }
+      }
+      for (var i = 0; i < 13; i++) {
+        final x = (i * 83 + 19) % sceneW, y = _ground + 8 + i * 29 % 60;
+        final w = 2 + (y - _ground) ~/ 14 + i % 2;
+        _r(mix(look.sandDark, '#2a1440', .5), x, y + 1, w + 2, 1);
+        _r(mix(look.sandDark, '#2a1440', .22), x, y - 1, w, 2);
+        _r(mix(look.sand, '#fff0c8', .3), x, y - 1, max(1, w - 2), 1);
+      }
     }
     for (var i = 0; i < 5; i++) {
       _pen.globalAlpha = .1;
@@ -624,7 +827,7 @@ class Scene {
     final colors = fire
         ? ['#7a3355', '#c9533f', '#f0913f', '#ffd98a']
         : ['#d8e0d8', '#e8ebe0', '#f5f3e8', '#fffdf5'];
-    final mid = sceneW * .5;
+    final mid = sceneW * (procession ? .8 : .5);
     for (var y = 0; y < _ground; y += 2) {
       final sway = sin(y / 13 - _t * (fire ? 2.6 : 0.7)) * 3;
       final flick = sin(y / 5 + _t * (fire ? 7 : 1)) * 2;
@@ -641,38 +844,107 @@ class Scene {
     ctx.globalAlpha = 1;
   }
 
+  static final _figures = <String, HTMLCanvasElement>{};
+
+  /// A person seen close: plain, lit up by a blow, or kneeling.
+  static HTMLCanvasElement _figure(String id, String pose) =>
+      _figures.putIfAbsent('$id $pose', () {
+        final (rows, palette) = _party[id]!;
+        final p = Pix(16, 24);
+        for (final (y, row) in rows.indexed) {
+          // The weary kneel: skip some rows so the figure sinks.
+          final down = pose == 'down';
+          if (down && y >= 13 && y < 20) continue;
+          for (var x = 0; x < row.length; x++) {
+            if (palette[row[x]] case final c?) {
+              p.dot(x, y + (down && y < 13 ? 7 : 0), c);
+            }
+          }
+        }
+        final big = p.doubled()..light('#2a1b2e', deep: 2, by: .2);
+        return (pose == 'struck' ? big.flat('#fff4dc') : big).image();
+      });
+
   void _member(int i, Actor a) {
-    final (rows, palette) = _party[partyIds[i]]!;
-    final push = a.lunge > 0 ? sin(a.lunge / 0.4 * pi) * 10 : 0;
-    final jolt = a.hurt > 0 ? -3 : 0;
+    final push = a.lunge > 0 ? sin(a.lunge / 0.4 * pi) * 14 : 0;
+    final jolt = a.hurt > 0 ? -5 : 0;
     final x = a.x + push + jolt;
-    final bob = a.down ? 0 : (sin(_t * 2.6 + i * 1.7) > 0.3 ? 1 : 0);
+    final breath = a.down || sin(_t * 2.6 + i * 1.7) < .3 ? 0 : 1;
     ctx.globalAlpha = 0.3;
-    _r('#1a1020', x + 1, a.y + 22, 14, 3);
+    _r('#1a1020', x + 3, a.y + 45, 27, 4);
+    _r('#1a1020', x, a.y + 46, 33, 2);
     ctx.globalAlpha = 1;
     if (active == i) {
       final dy = sin(_t * 6) > 0 ? 1 : 0;
-      for (var k = 0; k < 3; k++) {
-        _r('#ffe9a8', x + 5 + k, a.y - 9 + k + dy, 6 - k * 2, 1);
+      for (var k = 0; k < 5; k++) {
+        _r('#2a1b2e', x + 9 + k, a.y - 9 + k + dy, 13 - k * 2, 2);
+      }
+      for (var k = 0; k < 4; k++) {
+        _r('#ffd98a', x + 11 + k, a.y - 8 + k + dy, 9 - k * 2, 1);
       }
     }
     if (a.glow > 0 || (rally && !a.down)) {
       ctx.globalAlpha = a.glow > 0 ? 0.55 : 0.22;
-      final lift = (_t * 14) % 8;
-      for (var k = 0; k < 6; k++) {
-        _r('#ffe9a8', x + k * 3, a.y + 18 - (lift + k * 5) % 24, 1, 4);
+      final lift = (_t * 24) % 16;
+      for (var k = 0; k < 8; k++) {
+        _r('#ffe9a8', x + k * 4.4, a.y + 38 - (lift + k * 11) % 48, 1, 8);
       }
       ctx.globalAlpha = 1;
     }
-    for (var y = 0; y < rows.length; y++) {
-      // The weary kneel: skip some rows so the figure sinks.
-      if (a.down && y >= 13 && y < 20) continue;
-      final dy = a.down && y < 13 ? 7 : (y < 16 ? bob : 0);
-      for (var c = 0; c < rows[y].length; c++) {
-        final color = palette[rows[y][c]];
-        if (color == null) continue;
-        _r(a.hurt > 0.12 ? '#fff4dc' : color, x + c, a.y + y + dy, 1, 1);
-      }
+    final figure = _figure(
+      partyIds[i],
+      a.hurt > .12
+          ? 'struck'
+          : a.down
+          ? 'down'
+          : 'up',
+    );
+    final sx = x.round(), sy = a.y.round();
+    if (breath == 0) {
+      ctx.drawImage(figure, sx, sy);
+    } else {
+      // Breathing: all but the feet sinks by a pixel.
+      ctx
+        ..drawImage(figure, 0, 34, 32, 14, sx, sy + 34, 32, 14)
+        ..drawImage(figure, 0, 0, 32, 34, sx, sy + 1, 32, 34);
+    }
+  }
+
+  /// The people crossing the dunes, with their flocks and herds (Exodus 12:38).
+  void _walkers() {
+    const line = [
+      'moses', 'aaron', 'man', 'lamb', 'goat', 'woman', 'child', 'elder', //
+      'camel', 'girl', 'man', 'lamb', 'lamb', 'mother', 'child', 'ass',
+      'woman', 'man', 'goat', 'elder', 'camel', 'man',
+    ];
+    final known = [
+      for (final w in line)
+        if (looks.containsKey(w) ||
+            beasts.containsKey(w) ||
+            thing(w, 0) != null)
+          w,
+    ];
+    // A long low dune for them to walk along.
+    double dune(num x) => 104 + sin(x / 47 + 1) * 4 + sin(x / 21) * 1.2;
+    final round = max(sceneW + 60, known.length * 24);
+    for (var x = 0; x < sceneW; x++) {
+      final y = dune(x);
+      _r('#9a7672', x, y, 1, 1);
+      _r('#6b4f5c', x, y + 1, 1, 9);
+    }
+    for (final (i, who) in known.indexed) {
+      final x = (_t * 7 - i * 24) % round - 30;
+      if (x > sceneW) continue;
+      final step = (_t * 4 + i * .7).floor();
+      final img = looks.containsKey(who)
+          ? person(who, 'right', step % 4)
+          : beasts.containsKey(who)
+          ? animal(who, stride: step % 2)
+          : thing(who, step)!;
+      ctx.globalAlpha = .3;
+      _r('#150d24', x + 1, dune(x + 8) - 1, 15, 2);
+      ctx.globalAlpha = 1;
+      ctx.drawImage(img, x.round(), (dune(x + 8) - img.height + 1).round());
     }
   }
 
@@ -680,7 +952,8 @@ class Scene {
     ctx.globalAlpha = 0.35 + sin(_t * 5) * 0.1;
     for (var y = -26; y <= 26; y += 1) {
       final x = sceneW * .44 + sqrt(1 - y * y / 729) * 9;
-      _r('#bfe3ff', x, 66 + y, 2, 1);
+      _r('#bfe3ff', x + 6, 60 + y, 2, 1);
+      if (y % 3 == 0) _r('#f2faff', x + 7, 60 + y, 1, 1);
     }
     ctx.globalAlpha = 1;
   }

@@ -13,6 +13,20 @@ HTMLCanvasElement _canvas(int w, int h) =>
       ..width = w
       ..height = h;
 
+/// [a] moved towards [b]: 0 is all [a], 1 is all [b].
+String mix(String a, String b, double t) {
+  final x = int.parse(a.substring(1), radix: 16);
+  final y = int.parse(b.substring(1), radix: 16);
+  var out = 0;
+  for (final s in [16, 8, 0]) {
+    final p = x >> s & 255, q = y >> s & 255;
+    out |= (p + (q - p) * t).round().clamp(0, 255) << s;
+  }
+  return '#${out.toRadixString(16).padLeft(6, '0')}';
+}
+
+const _sun = '#fff0c8', _dusk = '#2a1440';
+
 /// A little grid of colours that can outline itself.
 class Pix {
   Pix(this.w, this.h) : cells = List.filled(w * h, null);
@@ -57,6 +71,63 @@ class Pix {
         }
       }
     }
+  }
+
+  /// Twice the size, with slanting edges smoothed and not just enlarged.
+  Pix doubled() {
+    final p = Pix(w * 2, h * 2);
+    String? at(int x, int y) =>
+        x < 0 || y < 0 || x >= w || y >= h ? null : cells[y * w + x];
+    for (var y = 0; y < h; y++) {
+      for (var x = 0; x < w; x++) {
+        final c = at(x, y);
+        final up = at(x, y - 1), left = at(x - 1, y);
+        final right = at(x + 1, y), down = at(x, y + 1);
+        var (a, b, d, e) = (c, c, c, c);
+        if (up != down && left != right) {
+          if (left == up) a = up;
+          if (up == right) b = right;
+          if (left == down) d = left;
+          if (down == right) e = right;
+        }
+        for (final (i, v) in [a, b, d, e].indexed) {
+          p.cells[(y * 2 + i ~/ 2) * p.w + x * 2 + i % 2] = v;
+        }
+      }
+    }
+    return p;
+  }
+
+  /// Lights the left of everything and shades the right, inside its outline.
+  void light(String ink, {int deep = 1, double by = .22}) {
+    final was = [...cells];
+    bool rim(int x, int y) =>
+        x < 0 || x >= w || was[y * w + x] == null || was[y * w + x] == ink;
+    for (var y = 0; y < h; y++) {
+      for (var x = 0; x < w; x++) {
+        final c = was[y * w + x];
+        if (c == null || c == ink) continue;
+        for (var k = 1; k <= deep; k++) {
+          if (rim(x + k, y)) {
+            cells[y * w + x] = mix(c, _dusk, by);
+            break;
+          }
+          if (rim(x - k, y)) {
+            cells[y * w + x] = mix(c, _sun, by);
+            break;
+          }
+        }
+      }
+    }
+  }
+
+  /// One flat colour in the same shape.
+  Pix flat(String c) {
+    final p = Pix(w, h);
+    for (var i = 0; i < cells.length; i++) {
+      if (cells[i] != null) p.cells[i] = c;
+    }
+    return p;
   }
 
   HTMLCanvasElement image({bool flip = false}) {
@@ -286,7 +357,20 @@ Pix _person(Look l, String facing, int stride) {
       if (!side) p.box(13, y, 2, 1, l.trim);
     }
   }
-  p.outline('#2a1b2e');
+  if (!back && !side) {
+    // A little colour in the cheeks.
+    final blush = mix(l.skin, '#d2503c', .28);
+    if (l.beard == null) {
+      p
+        ..box(6, h + 6, 1, 1, blush)
+        ..box(12, h + 6, 1, 1, blush);
+    }
+  }
+  p
+    ..box(7, h - 1, 3, 1, mix(top_, _sun, .4))
+    ..box(6, h, 2, 1, mix(top_, _sun, .3))
+    ..light('#2a1b2e')
+    ..outline('#2a1b2e');
   if (l.staff) {
     final sx = side ? 15 : 1;
     p
@@ -305,21 +389,242 @@ HTMLCanvasElement person(String look, String dir, int stride) =>
       return _person(looks[look]!, facing, stride).image(flip: dir == 'left');
     });
 
-/// A close view of a face, for beside what they say.
-HTMLCanvasElement portrait(String look) =>
-    _people.putIfAbsent('$look portrait', () {
-      final l = looks[look]!;
-      final small = l.child ? 5 : 0;
-      final whole = _person(l, 'down', 0);
-      final p = Pix(18, 15);
-      for (var y = 0; y < 15; y++) {
-        for (var x = 0; x < 18; x++) {
-          final c = whole.cells[min(24, y + small) * 18 + x];
-          if (c != null) p.dot(x, y, c);
-        }
+/// A close view of a face, 40 pixels square, for beside what they say.
+HTMLCanvasElement portrait(String look) => _people.putIfAbsent(
+  '$look portrait',
+  () => _portrait(
+    looks[look]!,
+    old: look == 'elder' || look == 'moses' || look == 'aaron',
+  ).image(),
+);
+
+Pix _portrait(Look l, {bool old = false}) {
+  const ink = '#2a1b2e';
+  final p = Pix(40, 40);
+  final girl = l.head == 'veil' || l.head == 'long' || l.head == 'bob';
+  // Children have rounder, lower faces.
+  final cy = l.child ? 21 : 18, rx = l.child ? 9.5 : 9.0;
+  final ry = l.child ? 9.5 : 11.0;
+  final cloth = l.cloth, deep = mix(cloth, _dusk, .3);
+  final pale = mix(cloth, _sun, .35);
+  final shine = mix(l.hair, _sun, .28);
+
+  // Whatever hangs behind the head.
+  switch (l.head) {
+    case 'veil':
+      p
+        ..blob(20, cy, 14, 16, cloth)
+        ..box(7, cy, 26, 22, cloth)
+        ..blob(20, cy + 2, 11, 14, deep);
+    case 'long':
+      p
+        ..blob(20, cy - 1, 12.5, 13, l.hair)
+        ..box(8, cy, 25, 14, l.hair);
+    case 'bob':
+      p
+        ..blob(20, cy - 2, 12.5, 12, l.hair)
+        ..box(8, cy - 2, 25, 11, l.hair);
+    case 'nemes':
+      p.blob(20, cy - 3, 13, 12, cloth);
+      for (var y = cy - 4; y < 36; y++) {
+        final out = 12 + (y - cy + 4) ~/ 5;
+        p.box(20 - out, y, out * 2 + 1, 1, y % 4 < 2 ? cloth : l.trim);
       }
-      return p.image();
-    });
+    case 'wrap':
+      p.box(8, cy - 4, 6, 20, deep);
+    default:
+      p.blob(20, cy - 2, 11, 11, l.hair);
+  }
+
+  // Neck and shoulders.
+  p.box(16, cy + 7, 8, 10, l.shade);
+  final sh = l.child ? 33 : 31;
+  for (var y = sh; y < 40; y++) {
+    final half = min(18, (l.child ? 9 : 12) + (y - sh) * 2);
+    p.box(20 - half, y, half * 2 + 1, 1, l.robe);
+    p.box(20 + half - 5, y, 5, 1, l.fold);
+    p.box(20 - half, y, 2, 1, mix(l.robe, _sun, .25));
+  }
+  for (var k = 0; k < 7; k++) {
+    // An open collar with a woven edge.
+    p
+      ..box(14 + k, sh - 1 + k, 13 - k * 2, 1, k < 5 ? l.skin : l.shade)
+      ..box(13 + k, sh - 1 + k, 2, 1, l.trim)
+      ..box(26 - k, sh - 1 + k, 2, 1, l.trim);
+  }
+
+  // The face, turned a little to the light.
+  if (!girl && l.head != 'nemes') {
+    p
+      ..blob(20 - rx, cy + 1, 1.6, 2.4, l.skin)
+      ..blob(20 + rx, cy + 1, 1.6, 2.4, l.shade);
+  }
+  for (var y = -ry; y <= ry; y++) {
+    // Wide at the brow, narrower at the chin.
+    final jaw = y > 2 ? 1 - (y - 2) * (l.child ? .018 : .026) : 1.0;
+    final half = (rx * sqrt(max(0, 1 - y * y / (ry * ry + 1))) * jaw).round();
+    for (var x = -half; x <= half; x++) {
+      final dark = x > half - 3 || y > ry - 3 && x > -2;
+      p.dot(
+        20 + x,
+        cy + y,
+        dark
+            ? mix(l.skin, l.shade, .75)
+            : x < -half + 2
+            ? mix(l.skin, _sun, .22)
+            : l.skin,
+      );
+    }
+  }
+  final blush = mix(l.skin, '#d2503c', l.child || girl ? .3 : .16);
+  p
+    ..box(13, cy + 4, 3, 2, blush)
+    ..box(25, cy + 4, 3, 2, mix(blush, l.shade, .3));
+  if (old) {
+    p
+      ..box(17, cy - 7, 7, 1, mix(l.skin, l.shade, .6))
+      ..box(12, cy + 3, 2, 1, l.shade)
+      ..box(27, cy + 3, 2, 1, l.shade);
+  }
+
+  // Eyes, brows, nose and mouth.
+  final brow = l.beard ?? l.hair;
+  final ey = l.child ? cy + 1 : cy - 1;
+  for (final x in [14, 23]) {
+    p
+      ..box(x, ey, 5, 3, '#f7efe2')
+      ..box(x, ey - 1, 5, 1, ink)
+      ..box(x + 1, ey, 3, 3, '#5a3626')
+      ..box(x + 2, ey, 1, 3, ink)
+      ..dot(x + 1, ey, '#ffffff')
+      ..box(x + 1, ey + 3, 3, 1, mix(l.skin, l.shade, .7))
+      ..box(x, ey - 4, 5, l.beard == null ? 1 : 2, brow);
+    if (girl || l.head == 'nemes') p.dot(x < 20 ? x - 1 : x + 5, ey - 1, ink);
+  }
+  p
+    ..box(20, ey + 2, 1, 3, mix(l.skin, l.shade, .6))
+    ..box(19, ey + 5, 3, 1, l.shade)
+    ..dot(19, ey + 4, mix(l.skin, _sun, .3));
+  final my = l.child ? cy + 6 : cy + 7;
+  if (l.beard case final beard?) {
+    final under = mix(beard, _dusk, .22), over = mix(beard, _sun, .25);
+    final long = old ? 9 : 5;
+    for (var y = 0; y < 6 + long; y++) {
+      final half = y < 7 ? 9 - y ~/ 4 : max(1, 8 - (y - 6) * (old ? .8 : 1.4));
+      for (num x = -half; x <= half; x++) {
+        if (y < 3 && x.abs() < 6.5 - y) continue;
+        final strand = (x + 20).round() % 3;
+        p.dot(
+          20 + x,
+          cy + 3 + y,
+          x > half - 2 || strand == 0
+              ? under
+              : strand == 1 && x < 2
+              ? over
+              : beard,
+        );
+      }
+    }
+    p
+      ..box(16, my - 1, 9, 1, beard)
+      ..box(15, my, 3, 1, beard)
+      ..box(23, my, 3, 1, under)
+      ..box(18, my, 5, 1, '#8a4038');
+  } else {
+    p
+      ..box(17, my, 7, 1, '#8a4038')
+      ..box(18, my + 1, 5, 1, mix(l.skin, '#c0504a', girl ? .55 : .3))
+      ..dot(16, my - 1, l.shade)
+      ..dot(24, my - 1, l.shade);
+  }
+
+  // What is worn on the head.
+  final brim = cy - (l.child ? 5 : 7);
+  void crown(num half, num high, String c, String lit, String dim) {
+    for (var y = 0; y <= high; y++) {
+      final w = half * sqrt(1 - pow(y / (high + 1), 2));
+      p
+        ..box(20 - w, brim - y, w * 2 + 1, 1, c)
+        ..box(20 + w - 4, brim - y, 4, 1, dim)
+        ..box(20 - w + 1, brim - y, y > 2 ? 4 : 2, 1, lit);
+    }
+  }
+
+  switch (l.head) {
+    case 'wrap':
+      crown(12.5, 10, cloth, pale, deep);
+      for (final (x, y, w) in [(12, 3, 9), (16, 6, 10), (13, 8, 6)]) {
+        p.box(x, brim - y, w, 1, deep);
+      }
+      p
+        ..box(8, brim + 1, 25, 3, l.trim)
+        ..box(8, brim + 3, 25, 1, mix(l.trim, _dusk, .35))
+        ..box(7, brim + 4, 4, 16, cloth)
+        ..box(7, brim + 4, 1, 16, pale)
+        ..box(10, brim + 4, 1, 16, deep);
+    case 'veil':
+      crown(12.5, 8, cloth, pale, deep);
+      for (var y = brim; y < 38; y++) {
+        final open = min(10, 7 + (y - brim) ~/ 3);
+        p
+          ..box(6, y, 14 - open, 1, y.isEven ? cloth : mix(cloth, _sun, .12))
+          ..box(19 - open, y, 1, 1, deep)
+          ..box(21 + open, y, 13 - open, 1, y % 5 == 0 ? deep : cloth)
+          ..box(21 + open, y, 1, 1, deep);
+      }
+      p
+        ..box(13, brim + 1, 15, 1, l.hair)
+        ..box(9, brim, 23, 1, l.trim);
+    case 'nemes':
+      crown(12, 8, cloth, pale, deep);
+      for (var y = 2; y < 9; y += 3) {
+        p.box(10 + y ~/ 2, brim - y, 21 - y, 1, l.trim);
+      }
+      p.box(9, brim, 23, 2, l.trim);
+    case 'bob':
+      crown(12, 9, l.hair, shine, mix(l.hair, _dusk, .3));
+      p
+        ..box(10, brim + 1, 21, 3, l.hair)
+        ..box(12, brim - 4, 7, 1, shine)
+        ..box(9, brim - 1, 23, 1, l.trim);
+    case 'long':
+      crown(12, 9, l.hair, shine, mix(l.hair, _dusk, .3));
+      for (var x = 0; x < 9; x++) {
+        // Parted, and tucked behind a band.
+        p
+          ..box(11 + x, brim + 1, 1, max(0, 4 - x ~/ 2), l.hair)
+          ..box(29 - x, brim + 1, 1, max(0, 5 - x ~/ 2), l.hair);
+      }
+      p
+        ..box(8, brim + 2, 3, 20, l.hair)
+        ..box(30, brim + 2, 3, 20, l.hair)
+        ..box(9, brim + 2, 1, 14, shine)
+        ..box(9, brim - 2, 23, 2, l.trim)
+        ..box(12, brim - 5, 7, 1, shine);
+    default:
+      crown(11, 8, l.hair, shine, mix(l.hair, _dusk, .3));
+      for (final (x, d) in [
+        (10, 5),
+        (12, 3),
+        (15, 4),
+        (19, 2),
+        (23, 4),
+        (27, 3),
+        (29, 6),
+      ]) {
+        p.box(x, brim, 3, d, l.hair);
+      }
+      p
+        ..box(12, brim - 4, 6, 1, shine)
+        ..box(14, brim - 6, 5, 1, shine);
+      if (l.head == 'band') {
+        p
+          ..box(9, brim - 1, 23, 2, l.trim)
+          ..box(9, brim, 23, 1, mix(l.trim, _dusk, .3));
+      }
+  }
+  return p..outline(ink);
+}
 
 // ---------------------------------------------------------------- animals
 
@@ -1209,4 +1514,86 @@ HTMLCanvasElement itemIcon(String id) => _icons.putIfAbsent(id, () {
       p.blob(8, 8, 4, 4, '#b9a9c0');
   }
   return (p..outline('#2a1b2e')).image();
+});
+
+// ------------------------------------------------------- signs on buttons
+
+final _signs = <String, HTMLCanvasElement>{};
+
+/// A small sign for a button.
+HTMLCanvasElement sign(String id) => _signs.putIfAbsent(id, () {
+  final p = Pix(16, 16);
+  const gold = '#ffd98a', deep = '#c98a3f', pale = '#f3e7cd', clay = '#c0503f';
+  switch (id) {
+    case 'speak' || 'verses':
+      // An open scroll.
+      p
+        ..box(3, 3, 10, 10, pale)
+        ..box(1, 2, 3, 12, deep)
+        ..box(12, 2, 3, 12, deep)
+        ..box(1, 2, 1, 12, gold)
+        ..box(12, 2, 1, 12, gold);
+      for (final (y, w) in [(5, 6), (7, 5), (9, 6), (11, 3)]) {
+        p.box(5, y, w, 1, '#7d5a4b');
+      }
+    case 'pray':
+      // A small clay lamp.
+      p
+        ..box(2, 9, 11, 2, clay)
+        ..box(3, 11, 9, 2, '#8a3a34')
+        ..box(12, 8, 2, 2, clay)
+        ..box(5, 13, 5, 1, '#8a3a34')
+        ..blob(12, 4, 1.6, 2.6, '#f0913f')
+        ..blob(12, 5, .8, 1.4, '#fff4dc');
+    case 'skill':
+      // A star.
+      for (var k = 0; k < 7; k++) {
+        p
+          ..box(8 - k ~/ 3, 1 + k, k ~/ 3 * 2 + 1, 1, gold)
+          ..box(8 - k ~/ 3, 14 - k, k ~/ 3 * 2 + 1, 1, deep)
+          ..box(1 + k, 8 - k ~/ 3, 1, k ~/ 3 * 2 + 1, gold)
+          ..box(14 - k, 8 - k ~/ 3, 1, k ~/ 3 * 2 + 1, deep);
+      }
+      p.blob(8, 8, 1.6, 1.6, '#fff4dc');
+    case 'bag':
+      p
+        ..blob(8, 10, 5.4, 4, '#a8733f')
+        ..box(5, 4, 6, 2, '#6b4028')
+        ..box(4, 6, 8, 2, '#a8733f')
+        ..blob(6, 9, 1.4, 2, '#d09a5c')
+        ..box(4, 3, 2, 2, '#a8733f')
+        ..box(10, 3, 2, 2, '#a8733f')
+        ..box(11, 6, 1, 4, clay);
+    case 'friend' || 'animals':
+      // A paw.
+      p
+        ..blob(8, 10.4, 3.6, 2.8, gold)
+        ..blob(3, 7, 1, 1.6, gold)
+        ..blob(6, 4, 1, 1.6, gold)
+        ..blob(10, 4, 1, 1.6, gold)
+        ..blob(13, 7, 1, 1.6, gold);
+    case 'party':
+      p
+        ..blob(5, 6, 2, 2, '#c68a5c')
+        ..box(2, 9, 7, 5, clay)
+        ..blob(11, 5, 2, 2, '#a06a45')
+        ..box(9, 8, 6, 6, '#4a6fa5');
+    case 'journey':
+      // A winding road to a hill.
+      p
+        ..box(1, 2, 14, 12, '#e0b878')
+        ..blob(11, 5, 2.6, 1.6, '#9c6448');
+      for (final (x, y) in [
+        (3, 12), (5, 12), (7, 11), (8, 9), (6, 8), (4, 7), (4, 5), (6, 4), //
+      ]) {
+        p.box(x, y, 2, 1, clay);
+      }
+    case 'settings':
+      p
+        ..blob(8, 8, 5, 5, '#b9a9c0')
+        ..box(7, 1, 3, 14, '#b9a9c0')
+        ..box(1, 7, 14, 3, '#b9a9c0')
+        ..blob(8, 8, 2, 2, '#40366b');
+  }
+  return (p..outline('#1a1430')).image();
 });

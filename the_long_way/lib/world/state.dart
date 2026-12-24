@@ -76,15 +76,16 @@ class GameState {
 
   /// Understands `flag`, `!flag`, `item>=2` and `!flock:dove`.
   bool holds(List<String> conditions) => conditions.every((c) {
-    if (c.contains('>=')) {
-      final [item, n] = c.split('>=');
-      return (items[item] ?? 0) >= int.parse(n);
-    }
     final no = c.startsWith('!');
     final what = no ? c.substring(1) : c;
-    final has = what.startsWith('flock:')
-        ? flock.containsKey(what.substring(6))
-        : flags.contains(what);
+    final bool has;
+    if (what.split('>=') case [final item, final n]) {
+      has = (items[item] ?? 0) >= int.parse(n);
+    } else if (what.startsWith('flock:')) {
+      has = flock.containsKey(what.substring(6));
+    } else {
+      has = flags.contains(what);
+    }
     return has != no;
   });
 }
