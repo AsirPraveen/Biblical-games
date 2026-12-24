@@ -8,6 +8,13 @@ import 'package:web/web.dart';
 
 const tileSize = 16;
 
+/// Draws on [canvas] with the processor, not the graphics chip. These pictures
+/// are tiny and made of thousands of small boxes, which a phone's graphics chip
+/// falls far behind on.
+CanvasRenderingContext2D pen(HTMLCanvasElement canvas) =>
+    canvas.getContext('2d', {'willReadFrequently': true}.jsify())!
+        as CanvasRenderingContext2D;
+
 HTMLCanvasElement _canvas(int w, int h) =>
     (document.createElement('canvas') as HTMLCanvasElement)
       ..width = w
@@ -132,7 +139,7 @@ class Pix {
 
   HTMLCanvasElement image({bool flip = false}) {
     final canvas = _canvas(w, h);
-    final ctx = canvas.getContext('2d')! as CanvasRenderingContext2D;
+    final ctx = pen(canvas);
     for (var y = 0; y < h; y++) {
       for (var x = 0; x < w; x++) {
         final c = cells[y * w + x];

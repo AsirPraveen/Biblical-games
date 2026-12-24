@@ -134,7 +134,7 @@ class Land {
   late final canvas = document.createElement('canvas') as HTMLCanvasElement
     ..width = tw * 16
     ..height = th * 16;
-  late final _ctx = canvas.getContext('2d')! as CanvasRenderingContext2D;
+  late final _ctx = pen(canvas);
 
   /// Paints again wherever the map has changed.
   void refresh() {
@@ -385,7 +385,7 @@ class Land {
     final part = document.createElement('canvas') as HTMLCanvasElement
       ..width = w
       ..height = h;
-    (part.getContext('2d')! as CanvasRenderingContext2D).putImageData(
+    (pen(part)).putImageData(
       ImageData(Uint8ClampedList.view(out.buffer).toJS, w, h.toJS),
       0,
       0,

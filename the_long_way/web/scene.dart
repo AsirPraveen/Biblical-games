@@ -291,7 +291,7 @@ class Scene {
     this.partyIds, {
     this.helper,
     this.wild,
-  }) : ctx = canvas.getContext('2d')! as CanvasRenderingContext2D,
+  }) : ctx = pen(canvas),
        look = backdrops[backdrop]!;
 
   final HTMLCanvasElement canvas;
@@ -482,7 +482,7 @@ class Scene {
         ..x = w * (trials.length == 1 ? .73 : .6 + i * .23)
         ..y = trials.length == 1 ? 91 : 86 + i * 5;
     }
-    _pen = _still.getContext('2d')! as CanvasRenderingContext2D;
+    _pen = pen(_still);
     _paint();
     _pen = ctx;
   }
@@ -660,12 +660,13 @@ class Scene {
     }
     if (!look.indoors) {
       // Ripples of wind-blown sand, wider the nearer they are.
+      final crest = mix(look.sand, '#fff0c8', look.night ? .1 : .26);
       for (var i = 0; i < 15; i++) {
         final base = _ground + 5 + i * i * .42 + i;
         for (var x = 0; x < sceneW; x++) {
           if (sin(x / 31 + i * 2.3) + sin(x / 13 + i) < .15) continue;
           final y = base + sin(x / (13 + i) + i * 1.7) * (1 + i * .22);
-          _r(mix(look.sand, '#fff0c8', look.night ? .1 : .26), x, y, 1, 1);
+          _r(crest, x, y, 1, 1);
           _r(look.sandDark, x, y + 1, 1, 1);
         }
       }

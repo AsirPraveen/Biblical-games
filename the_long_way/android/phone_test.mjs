@@ -53,6 +53,14 @@ async function until(what, expression, seconds = 20) {
   }
   throw new Error(`Never happened: ${what}. On screen: ${await ask('document.body.innerText')}`);
 }
+// How smoothly it runs. This virtual phone has no graphics chip, so it is the
+// slowest phone the game will meet.
+async function speed(where) {
+  const [n, worst] = await ask(`new Promise((ok) => { let n = 0, worst = 0, last = performance.now(); const t = last;
+    const f = (now) => { n++; worst = Math.max(worst, now - last); last = now;
+      now - t < 2000 ? requestAnimationFrame(f) : ok([n / 2, Math.round(worst)]); }; requestAnimationFrame(f); })`);
+  console.log(`     ${where}: ${Math.round(n)} frames a second, longest wait ${worst} ms`);
+}
 const has = (s) => `!!document.querySelector(${JSON.stringify(s)})`;
 function check(what, ok) {
   if (!ok) throw new Error(`Wrong: ${what}`);
@@ -88,6 +96,7 @@ try {
   const size = text('shell', 'wm', 'size').match(/(\d+)x(\d+)/).slice(1).map(Number);
   check('fills the whole screen', Math.abs(full - Math.max(...size)) < 4);
   shot('1-title');
+  await speed('title');
 
   await tap('.title .primary');
   await until('name choice', "/Who walks/.test(document.body.innerText)");
@@ -102,6 +111,7 @@ try {
   }
   check('the opening scene ends', !(await ask(has('.world.story'))));
   shot('3-home');
+  await speed('first room');
 
   const before = await save();
   await tap('.pad-right');

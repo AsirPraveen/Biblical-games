@@ -82,7 +82,7 @@ class WorldScreen {
   final Future<void> Function() showEnding;
 
   final canvas = el('canvas', 'world-canvas') as HTMLCanvasElement;
-  late final ctx = canvas.getContext('2d')! as CanvasRenderingContext2D;
+  late final ctx = pen(canvas);
   final _dark = document.createElement('canvas') as HTMLCanvasElement;
   final _goal = el('p', 'goal')..setAttribute('aria-live', 'polite');
   final _place = el('p', 'place');
@@ -1199,7 +1199,7 @@ class WorldScreen {
       _ => ('', 0.0),
     };
     if (shade.isEmpty) return;
-    final d = _dark.getContext('2d')! as CanvasRenderingContext2D;
+    final d = pen(_dark);
     d
       ..globalCompositeOperation = 'source-over'
       ..clearRect(0, 0, vw, vh)
