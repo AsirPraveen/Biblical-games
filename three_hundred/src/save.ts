@@ -1,0 +1,4 @@
+import { NIGHTS } from './nights';
+const KEY = 'three_hundred_v1'; export interface Kept { best: number[]; sound: boolean }
+export function read(t: string | null): Kept { const k: Kept = { best: NIGHTS.map(() => 0), sound: true }; try { const v = JSON.parse(t ?? '{}'); if (Array.isArray(v?.best)) k.best = k.best.map((_, i) => (typeof v.best[i] === 'number' && v.best[i] >= 0 && v.best[i] <= 100 ? v.best[i] : 0)); if (typeof v?.sound === 'boolean') k.sound = v.sound; } catch { /* start again */ } return k; }
+export const kept = read((() => { try { return localStorage.getItem(KEY); } catch { return null; } })()); export const store = () => { try { localStorage.setItem(KEY, JSON.stringify(kept)); } catch { /* private window */ } }; export const marks = (i: number, p: number) => NIGHTS[i].marks.filter((m) => p >= m).length;

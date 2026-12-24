@@ -1,0 +1,24 @@
+{
+  "name": "three-hundred",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Gideon's night in Judges 7: rout a sleeping camp with torches, jars and trumpets.",
+  "scripts": {
+    "asm": "asc assembly/sim.ts -o src/sim.wasm -O3 --noAssert --runtime stub",
+    "dev": "vite --port 8813",
+    "build": "npm run asm && tsc --noEmit && vite build",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@fontsource/reem-kufi": "^5.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "assemblyscript": "^0.28.21",
+    "sharp": "^0.35.6",
+    "typescript": "^5.9.3",
+    "vite": "^5.4.21",
+    "vitest": "^2.1.9"
+  }
+}
