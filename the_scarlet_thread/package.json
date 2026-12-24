@@ -1,0 +1,30 @@
+{
+  "name": "the-scarlet-thread",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Follow any word through the whole Bible.",
+  "scripts": {
+    "dev": "vite --port 8811",
+    "pack": "node tools/pack.mjs",
+    "build": "tsc --noEmit && vite build",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@fontsource/archivo": "^5.3.1",
+    "@fontsource/archivo-black": "^5.3.1",
+    "d3-scale": "^4.0.3",
+    "d3-shape": "^3.2.1",
+    "mithril": "^2.3.8"
+  },
+  "devDependencies": {
+    "@types/d3-scale": "^4.0.9",
+    "@types/d3-shape": "^3.2.0",
+    "@types/mithril": "^2.2.9",
+    "@types/node": "^20.19.43",
+    "sharp": "^0.35.6",
+    "typescript": "^5.9.3",
+    "vite": "^5.4.21",
+    "vitest": "^2.1.9"
+  }
+}
