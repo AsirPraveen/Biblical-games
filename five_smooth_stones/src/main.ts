@@ -62,6 +62,7 @@ class Cloth extends Phaser.Scene {
   lay(slide = false) {
     this.scale.resize(innerWidth * DPR, innerHeight * DPR); const cam = this.cameras.main, r = this.room(), z = this.zoom();
     const x = (this.at + 0.5) * PW, y = PH / 2 - ((r.top + r.h / 2 - innerHeight / 2) * DPR) / z;
+    document.documentElement.style.setProperty('--foot', `${Math.min(innerHeight - 76, r.top + r.h / 2 + (PH * z) / DPR / 2 + 12)}px`);
     cam.setSize(innerWidth * DPR, innerHeight * DPR);
     if (slide && !calm) { cam.pan(x, y, 900, 'Sine.easeInOut', true); cam.zoomTo(z, 900, 'Sine.easeInOut', true); } else { cam.panEffect.reset(); cam.zoomEffect.reset(); cam.setZoom(z); cam.centerOn(x, y); }
   }
