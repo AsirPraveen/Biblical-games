@@ -13,14 +13,16 @@ const offline = (): Plugin => ({
     this.emitFile({
       type: 'asset', fileName: 'sw.js', source: `const NAME = 'evening-and-morning-${hash.digest('hex').slice(0, 10)}';
 const FILES = ${JSON.stringify(files)};
+// Only ever look in this version's own copy.
+const kept = (what) => caches.open(NAME).then((c) => c.match(what, { ignoreSearch: true }));
 addEventListener('install', (e) => e.waitUntil(caches.open(NAME).then((c) => c.addAll(FILES)).then(() => skipWaiting())));
 addEventListener('activate', (e) => e.waitUntil(caches.keys().then((all) => Promise.all(all.filter((k) => k.startsWith('evening-and-morning-') && k !== NAME).map((k) => caches.delete(k)))).then(() => clients.claim())));
 addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
   // Pages: newest first, the kept copy when offline. Everything else has its version in its name.
   e.respondWith(e.request.mode === 'navigate'
-    ? fetch(e.request).catch(() => caches.match('./'))
-    : caches.match(e.request, { ignoreSearch: true }).then((hit) => hit || fetch(e.request)));
+    ? fetch(e.request).catch(() => kept('./'))
+    : kept(e.request).then((hit) => hit || fetch(e.request)));
 });
 ` });
   },
