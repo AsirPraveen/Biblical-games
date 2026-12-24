@@ -1,0 +1,17 @@
+import { copy, DECK, type Hand, legal, mover, over, play, type Play, type Rnd, shuffle, type Side } from './rules';
+/** A quick sensible card, used to play a hand out to its end. */
+function quick(h: Hand, r: Rnd): Play {
+  const m = mover(h), L = legal(h), low = h.rules.low, any = () => L[Math.floor(r() * L.length)]; if (!h.led) { if (r() < 0.35) return { card: any(), turn: false }; const s = [...L].sort((a, b) => DECK[a].n - DECK[b].n); return { card: low ? s[0] : s[s.length - 1], turn: false }; }
+  const a = h.led, sa = DECK[a.card].house, wins = (c: number, t: boolean) => { const turned = a.turn !== t; return DECK[c].house === sa ? (turned ? DECK[c].n < DECK[a.card].n : DECK[c].n > DECK[a.card].n) : DECK[c].house === h.lot; }, use = (c: number) => Math.abs(DECK[c].n - 5) + (DECK[c].house === h.lot ? 5 : 0) + (h.rules.sceptres && DECK[c].n === 5 ? -4 : 0), want = !low, plain = L.filter((c) => wins(c, false) === want).sort((x, y) => (want ? use(x) - use(y) : use(y) - use(x))); if (plain.length) return { card: plain[0], turn: false };
+  if (h.turns[m] && r() < 0.55) { const t = L.filter((c) => wins(c, true) === want).sort((x, y) => use(x) - use(y)); if (t.length) return { card: t[0], turn: true }; } return { card: [...L].sort((x, y) => (want ? use(x) - use(y) + (h.rules.sceptres && DECK[x].n === 5 ? 20 : 0) - (h.rules.sceptres && DECK[y].n === 5 ? 20 : 0) : use(y) - use(x)))[0], turn: false };
+}
+/** Deal the unseen cards in a way that fits everything `me` has seen. */
+export function guess(h: Hand, me: Side, r: Rnd): Hand { const c = copy(h), you = (1 - me) as Side, known = you === 1 ? h.open.filter((x) => h.hands[1].includes(x)) : [], out = new Set([...h.seen, ...h.hands[me], ...known]), pool = shuffle([...DECK.keys()].filter((x) => !out.has(x)), r), need = h.hands[you].length, fit = pool.filter((x) => !h.voids[you][DECK[x].house]); c.hands[you] = [...known, ...fit, ...pool.filter((x) => !fit.includes(x))].slice(0, need); return c; }
+export const moves = (h: Hand): Play[] => { const m = mover(h), out: Play[] = []; for (const card of legal(h)) { out.push({ card, turn: false }); if (h.turns[m]) out.push({ card, turn: true }); } return out; };
+const score = (h: Hand) => (h.favour[0] - h.favour[1]) * (h.rules.low ? -1 : 1);
+function solve(h: Hand, a: number, b: number): number { if (over(h)) return score(h); const m = mover(h); let best = m === 0 ? -99 : 99; for (const p of moves(h)) { const c = copy(h); play(c, p); const v = solve(c, a, b); if (m === 0) { if (v > best) best = v; if (v > a) a = v; } else { if (v < best) best = v; if (v < b) b = v; } if (a >= b) break; } return best; }
+/** Choose by dealing the unseen cards many ways and playing each out. `care` is how many ways. */
+export function choose(h: Hand, care: number, r: Rnd): Play {
+  const me = mover(h), all = moves(h), sign = me === 0 ? 1 : -1; if (all.length === 1) return all[0]; if (care <= 0) return quick(h, r); const sum = all.map(() => 0), left = h.hands[me].length, exact = left <= 3; const n = exact ? Math.min(care, 24) : care;
+  for (let i = 0; i < n; i++) { const g = guess(h, me, r); all.forEach((p, k) => { const c = copy(g); play(c, p); let v: number; if (exact) v = solve(c, -99, 99); else { while (!over(c)) play(c, quick(c, r)); v = score(c); } sum[k] += v * sign; }); } let best = 0; all.forEach((p, k) => { if (sum[k] - (p.turn ? 0.45 * n * (left > 2 ? 1 : 0) : 0) > sum[best] - (all[best].turn ? 0.45 * n * (left > 2 ? 1 : 0) : 0)) best = k; }); return all[best];
+}

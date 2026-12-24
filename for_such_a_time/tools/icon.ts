@@ -1,0 +1,3 @@
+import { writeFileSync } from 'node:fs'; import sharp from 'sharp'; import { C, person } from '../src/art';
+const gilt = `<defs><pattern id="gilt" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="2" fill="#f3cf75"/><circle cx="9" cy="9" r="2" fill="#f3cf75"/></pattern></defs>`;
+const s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">${gilt}<rect width="512" height="512" fill="${C.lapis}"/><path d="M256 56c120 60 150 120 150 220v236h-300v-236c0-100 30-160 150-220z" fill="#f6dfa0" stroke="${C.gold}" stroke-width="16"/>${person('esther', 256, 620, 4.3)}</svg>`; writeFileSync('public/icon.svg', s); for (const n of [192, 512]) await sharp(Buffer.from(s), { density: 200 }).resize(n).png().toFile(`public/icon-${n}.png`);
