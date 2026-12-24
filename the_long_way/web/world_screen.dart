@@ -28,8 +28,6 @@ import 'sound.dart';
 extension type _Touch(JSObject _) implements JSObject {
   external double get clientX;
   external double get clientY;
-  external double get offsetX;
-  external double get offsetY;
 }
 
 /// Something drawn between tiles, sliding towards where it really is.
@@ -201,8 +199,14 @@ class WorldScreen {
     sound.unlock();
     if (busy) return act();
     final touch = _Touch(e), size = window.devicePixelRatio / _zoom;
-    final x = ((touch.offsetX * size + _cx) / 16).floor();
-    var y = ((touch.offsetY * size + _cy) / 16).floor();
+    final box = canvas.getBoundingClientRect();
+    // On an upright phone the game lies on its side.
+    final across = sideways
+        ? touch.clientY - box.top
+        : touch.clientX - box.left;
+    final down = sideways ? box.right - touch.clientX : touch.clientY - box.top;
+    final x = ((across * size + _cx) / 16).floor();
+    var y = ((down * size + _cy) / 16).floor();
     bool someone(int y) => world.entities.any(
       (e) => e.x == x && e.y == y && (e.def.solid || e.def.kind == Kind.pickup),
     );
