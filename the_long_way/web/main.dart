@@ -12,6 +12,7 @@ import 'package:web/web.dart';
 import 'art.dart';
 import 'autoplay.dart';
 import 'dom.dart';
+import 'land.dart';
 import 'menu_screen.dart' show settingsPage;
 import 'scene.dart';
 import 'world_screen.dart';
@@ -54,6 +55,7 @@ void main() {
   // The Android app calls this for the phone's Back button.
   globalContext['longWayBack'] = _back.toJS;
   showTitle();
+  Timer(const Duration(milliseconds: 600), warmLand);
 }
 
 GameState? _load() {

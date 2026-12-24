@@ -124,7 +124,10 @@ class WorldScreen {
   double _guideClock = 0;
 
   // The painted ground, and what it was painted for.
-  HTMLCanvasElement? _painted;
+  Land? _painted;
+
+  /// Every place painted so far, so that going back is instant.
+  final _lands = <String, Land>{};
   String _landKey = '';
   int _landX = 0, _landY = 0;
   int _zoom = 1, _cx = 0, _cy = 0;
@@ -771,7 +774,7 @@ class WorldScreen {
         standing.add((foot, () => ctx.drawImage(img, x.round(), y.round())));
 
     _paint(vw, vh);
-    ctx.drawImage(_painted!, -_landX * 16 - cx, -_landY * 16 - cy);
+    ctx.drawImage(_painted!.canvas, -_landX * 16 - cx, -_landY * 16 - cy);
     final x0 = max(-_landX, (cx / 16).floor() - 1);
     final x1 = min(map.width - 1 + _landX, (cx + vw) ~/ 16 + 1);
     final y0 = max(-_landY, (cy / 16).floor() - 1);
@@ -939,12 +942,18 @@ class WorldScreen {
     // Out of doors, the land carries on past the edge of a small map.
     final mx = max(1, ((vw / 16 - map.width) / 2).ceil() + 1);
     final my = max(5, ((vh / 16 - map.height) / 2).ceil() + 1);
-    final key = '${map.id} $mx $my $changes';
+    final place = '${map.id} $mx $my', key = '$place $changes';
     if (key == _landKey) return;
     _landKey = key;
     _landX = mx;
     _landY = my;
-    _painted = paintLand(map.width, map.height, mx, my, _land, _under);
+    final known = _lands[place];
+    _painted = known ?? Land(map.width, map.height, mx, my, _land, _under);
+    if (known == null) {
+      _lands[place] = _painted!;
+    } else {
+      known.refresh();
+    }
   }
 
   /// Light moving on the water.

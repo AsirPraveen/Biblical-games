@@ -682,6 +682,13 @@ class Scene {
       _r('#1a1020', 0, _ground + 34 + i * 14, sceneW, sceneH);
     }
     _pen.globalAlpha = 1;
+    if (procession) {
+      for (var x = 0; x < sceneW; x++) {
+        final y = _dune(x);
+        _r('#9a7672', x, y, 1, 1);
+        _r('#6b4f5c', x, y + 1, 1, 9);
+      }
+    }
     if (look.palms) {
       _palm(sceneW * .04, _ground + 8, 62);
       _palm(sceneW * .13, _ground + 2, 44);
@@ -910,6 +917,9 @@ class Scene {
     }
   }
 
+  /// The long low dune they walk along.
+  static double _dune(num x) => 104 + sin(x / 47 + 1) * 4 + sin(x / 21) * 1.2;
+
   /// The people crossing the dunes, with their flocks and herds (Exodus 12:38).
   void _walkers() {
     const line = [
@@ -924,14 +934,7 @@ class Scene {
             thing(w, 0) != null)
           w,
     ];
-    // A long low dune for them to walk along.
-    double dune(num x) => 104 + sin(x / 47 + 1) * 4 + sin(x / 21) * 1.2;
     final round = max(sceneW + 60, known.length * 24);
-    for (var x = 0; x < sceneW; x++) {
-      final y = dune(x);
-      _r('#9a7672', x, y, 1, 1);
-      _r('#6b4f5c', x, y + 1, 1, 9);
-    }
     for (final (i, who) in known.indexed) {
       final x = (_t * 7 - i * 24) % round - 30;
       if (x > sceneW) continue;
@@ -942,9 +945,9 @@ class Scene {
           ? animal(who, stride: step % 2)
           : thing(who, step)!;
       ctx.globalAlpha = .3;
-      _r('#150d24', x + 1, dune(x + 8) - 1, 15, 2);
+      _r('#150d24', x + 1, _dune(x + 8) - 1, 15, 2);
       ctx.globalAlpha = 1;
-      ctx.drawImage(img, x.round(), (dune(x + 8) - img.height + 1).round());
+      ctx.drawImage(img, x.round(), (_dune(x + 8) - img.height + 1).round());
     }
   }
 

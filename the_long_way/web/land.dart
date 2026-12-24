@@ -17,24 +17,39 @@ class _Noise {
   _Noise(int seed, int cell) {
     final r = Random(seed), n = 128 ~/ cell;
     final at = [for (var i = 0; i < n * n; i++) r.nextDouble()];
-    double smooth(double t) => t * t * (3 - 2 * t);
-    for (var y = 0; y < 128; y++) {
-      for (var x = 0; x < 128; x++) {
-        final cx = x ~/ cell, cy = y ~/ cell;
-        final fx = smooth(x % cell / cell), fy = smooth(y % cell / cell);
-        double p(int i, int j) => at[(cy + j) % n * n + (cx + i) % n];
-        final top = p(0, 0) + (p(1, 0) - p(0, 0)) * fx;
-        final low = p(0, 1) + (p(1, 1) - p(0, 1)) * fx;
-        _v[y * 128 + x] = top + (low - top) * fy;
+    final ease = Float64List(cell);
+    for (var i = 0; i < cell; i++) {
+      final t = i / cell;
+      ease[i] = t * t * (3 - 2 * t);
+    }
+    for (var j = 0; j < n; j++) {
+      for (var i = 0; i < n; i++) {
+        final a = at[j * n + i], b = at[j * n + (i + 1) % n];
+        final c = at[(j + 1) % n * n + i];
+        final d = at[(j + 1) % n * n + (i + 1) % n];
+        for (var y = 0; y < cell; y++) {
+          for (var x = 0; x < cell; x++) {
+            final top = a + (b - a) * ease[x], low = c + (d - c) * ease[x];
+            _v[(j * cell + y) * 128 + i * cell + x] =
+                top + (low - top) * ease[y];
+          }
+        }
       }
     }
   }
   final _v = Float64List(128 * 128);
+
+  @pragma('dart2js:prefer-inline')
+  @pragma('dart2js:index-bounds:trust')
   double at(int x, int y) => _v[(y & 127) * 128 + (x & 127)];
 }
 
 final _white = _Noise(7, 1), _fine = _Noise(11, 4);
 final _mid = _Noise(23, 16), _broad = _Noise(41, 64);
+
+/// Gets the slow part done before the first map is needed.
+void warmLand() =>
+    _white.at(0, 0) + _fine.at(0, 0) + _mid.at(0, 0) + _broad.at(0, 0);
 
 /// Ordered dither, which gives in-between shades that still look like pixels.
 const _bayer = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
@@ -44,9 +59,10 @@ int _abgr(String hex) {
   return 0xFF000000 | (v & 0xFF) << 16 | (v & 0xFF00) | (v >> 16 & 0xFF);
 }
 
-List<int> _ramp(List<String> hex) => [for (final h in hex) _abgr(h)];
+Uint32List _ramp(List<String> hex) =>
+    Uint32List.fromList([for (final h in hex) _abgr(h)]);
 
-final _ramps = {
+final _byKind = {
   '.': _ramp(['#c4955a', '#d1a467', '#dcb277', '#e4bf88', '#eecd9c']),
   '"': _ramp(['#4c7038', '#5f8341', '#75964a', '#8ba956', '#a6bf68']),
   '=': _ramp(['#a97c4f', '#b98c5c', '#c69b69', '#d1a978', '#dcb98b']),
@@ -57,17 +73,30 @@ final _ramps = {
   's': _ramp(['#6b5a55', '#7d6a60', '#8f7b6c', '#a18d7b', '#b8a48f']),
   '^': _ramp(['#8d5c43', '#9f6b4c', '#b07b57', '#c08c65', '#d19f77']),
 };
+
+/// The same, by place in [_kinds].
+final _ramps = [for (final k in _kinds.split('')) _byKind[k]!];
 final _face = _ramp(['#4b2f2c', '#5f3d34', '#74493b', '#8a5944', '#a06b50']);
 final _foam = _abgr('#e2f1e6'), _shallow = _abgr('#9fd6cd');
 final _lip = _abgr('#ebc79b'), _root = _abgr('#33533a');
 
+@pragma('dart2js:prefer-inline')
+@pragma('dart2js:index-bounds:trust')
+int _pick(Uint32List ramp, double level) {
+  final at = level + .5;
+  return ramp[at < 0 ? 0 : (at >= 5 ? 4 : at.toInt())];
+}
+
 int _shade(int c, double by) {
-  int part(int shift) =>
-      ((c >> shift & 0xFF) * by).round().clamp(0, 255) << shift;
-  return 0xFF000000 | part(16) | part(8) | part(0);
+  // Only ever darkens, so nothing can overflow.
+  final b = ((c >> 16 & 0xFF) * by).toInt(), g = ((c >> 8 & 0xFF) * by).toInt();
+  return 0xFF000000 | b << 16 | g << 8 | ((c & 0xFF) * by).toInt();
 }
 
 const _kinds = '."=:v~zs^';
+
+@pragma('dart2js:prefer-inline')
+bool _wet(int kind) => kind == 5 || kind == 6;
 
 /// Which kind of open ground a tile is, or null for floors, walls and roofs.
 String? _kind(String t) => switch (t) {
@@ -83,237 +112,306 @@ const _house = 'RWwD';
 String _base(String t, int x, int y, String Function(int, int, String) under) =>
     t == 'u' || tall(t, 0, 0) != null ? under(x, y, t) : t;
 
-/// [tile] gives any tile, and [under] the ground beneath something standing on
-/// it. [mx] and [my] tiles are added around the map.
-HTMLCanvasElement paintLand(
-  int width,
-  int height,
-  int mx,
-  int my,
-  String Function(int x, int y) tile,
-  String Function(int x, int y, String t) under,
-) {
-  final tw = width + mx * 2, th = height + my * 2;
-  final w = tw * 16, h = th * 16;
-  final real = List.filled(tw * th, '.'), bare = List.filled(tw * th, '');
-  final kind = Uint8List(tw * th);
-  for (var y = 0; y < th; y++) {
-    for (var x = 0; x < tw; x++) {
-      final t = tile(x - mx, y - my);
-      real[y * tw + x] = t;
-      final base = _base(t, x - mx, y - my, under);
-      bare[y * tw + x] = _kind(base) == null && !_house.contains(t) ? base : '';
-      final k = _kind(base) ?? _kind(under(x - mx, y - my, t)) ?? '.';
-      kind[y * tw + x] = _kinds.indexOf(k);
-    }
+/// A map's ground. [tile] gives any tile, and [under] the ground beneath
+/// something standing on it. [mx] and [my] tiles are added around the map.
+class Land {
+  Land(this.width, this.height, this.mx, this.my, this.tile, this.under) {
+    _look();
+    _paint(0, 0, tw, th);
   }
-  int kindAt(int x, int y) =>
-      kind[y.clamp(0, th - 1) * tw + x.clamp(0, tw - 1)];
 
-  // How far each water tile is from land, up to three tiles.
-  final wet = {5, 6};
-  final deep = Float64List(tw * th);
-  for (var y = 0; y < th; y++) {
-    for (var x = 0; x < tw; x++) {
-      if (!wet.contains(kindAt(x, y))) continue;
-      var d = 3;
-      for (var j = -2; j <= 2; j++) {
-        for (var i = -2; i <= 2; i++) {
-          if (!wet.contains(kindAt(x + i, y + j))) {
-            d = min(d, max(i.abs(), j.abs()));
-          }
-        }
-      }
-      deep[y * tw + x] = d.toDouble();
-    }
-  }
-  double deepAt(int x, int y) =>
-      deep[y.clamp(0, th - 1) * tw + x.clamp(0, tw - 1)];
+  final int width, height, mx, my;
+  final String Function(int x, int y) tile;
+  final String Function(int x, int y, String t) under;
 
-  // First, what each pixel is, how near it is to something else, and what.
-  final what = Uint8List(w * h), other = Uint8List(w * h);
-  final edge = Float32List(w * h), depth = Float32List(w * h);
-  final share = Float64List(_kinds.length);
-  for (var y = 0; y < h; y++) {
-    for (var x = 0; x < w; x++) {
-      final i = y * w + x;
-      final gx =
-          (x + .5) / 16 -
-          .5 +
-          (_fine.at(x, y) - .5) * .34 +
-          (_mid.at(x + 40, y) - .5) * .3;
-      final gy =
-          (y + .5) / 16 -
-          .5 +
-          (_fine.at(x + 64, y + 31) - .5) * .34 +
-          (_mid.at(x, y + 77) - .5) * .3;
-      final tx = gx.floor(), ty = gy.floor();
-      final fx = gx - tx, fy = gy - ty;
-      final a = kindAt(tx, ty), b = kindAt(tx + 1, ty);
-      final c = kindAt(tx, ty + 1), d = kindAt(tx + 1, ty + 1);
-      if (wet.contains(a) || wet.contains(b) || wet.contains(d)) {
-        depth[i] =
-            (deepAt(tx, ty) * (1 - fx) + deepAt(tx + 1, ty) * fx) * (1 - fy) +
-            (deepAt(tx, ty + 1) * (1 - fx) + deepAt(tx + 1, ty + 1) * fx) * fy;
-      }
-      if (a == b && a == c && a == d) {
-        what[i] = other[i] = a;
-        edge[i] = 1;
-        continue;
-      }
-      share[a] = share[b] = share[c] = share[d] = 0;
-      share[a] += (1 - fx) * (1 - fy);
-      share[b] += fx * (1 - fy);
-      share[c] += (1 - fx) * fy;
-      share[d] += fx * fy;
-      var best = a, next = -1;
-      for (final k in [b, c, d]) {
-        if (share[k] > share[best]) best = k;
-      }
-      for (final k in [a, b, c, d]) {
-        if (k != best && (next < 0 || share[k] > share[next])) next = k;
-      }
-      what[i] = best;
-      other[i] = next;
-      edge[i] = share[best] - share[next];
+  late final int tw = width + mx * 2, th = height + my * 2;
+  late final _real = List.filled(tw * th, ''), _bare = List.filled(tw * th, '');
+  late final _kindOf = Uint8List(tw * th);
+  late final _deep = Float64List(tw * th);
+
+  /// Tiles of dry ground with only the same around them: no borders to work out.
+  late final _plain = Uint8List(tw * th);
+  late final canvas = document.createElement('canvas') as HTMLCanvasElement
+    ..width = tw * 16
+    ..height = th * 16;
+  late final _ctx = canvas.getContext('2d')! as CanvasRenderingContext2D;
+
+  /// Paints again wherever the map has changed.
+  void refresh() {
+    if (_look() case (final x0, final y0, final x1, final y1)?) {
+      // Shores, depth, cliffs and shadows reach a few tiles further.
+      _paint(max(0, x0 - 4), max(0, y0 - 4), min(tw, x1 + 5), min(th, y1 + 5));
     }
   }
 
-  // Then its colour.
-  final out = Uint32List(w * h);
-  const rock = 8, tallness = 13;
-  final toFoot = Uint8List(w); // Rows of rock still below, in each column.
-  for (var y = h - 1; y >= 0; y--) {
-    for (var x = 0; x < w; x++) {
-      final i = y * w + x, k = what[i], e = edge[i];
-      final dither = (_bayer[(y & 3) * 4 + (x & 3)] / 16 - .47) * .9;
-      final white = _white.at(x, y), broad = _broad.at(x, y);
-      final mid = _mid.at(x, y), fine = _fine.at(x, y);
-      final ramp = _ramps[_kinds[k]]!;
-      int pick(double level) =>
-          ramp[(level + dither).round().clamp(0, ramp.length - 1)];
-      var c = 0;
-      if (k != rock) toFoot[x] = 0;
-      switch (k) {
-        case 0: // Sand, blown into ripples.
-          var v = 1.1 + broad * 1.6 + mid * .9;
-          final ripple = sin(y * .85 + mid * 9 + x * .16);
-          if (broad > .42 && ripple > .72) v += .8;
-          if (broad > .42 && ripple < -.86) v -= .7;
-          if (white > .985) v -= 1.4;
-          c = pick(v);
-          if (wet.contains(other[i])) {
-            if (e < .5) c = _shade(c, .84);
-          } else if (other[i] == rock && e < .5) {
-            c = _shade(c, .92);
-          }
-        case 1 || 4: // Grass, and the tangle animals hide in.
-          var v = .8 + broad * 1.7 + mid * 1.1;
-          final blade = _white.at(x + (y ~/ 3) * 5, y ~/ 3);
-          if (blade > .84) v += 1.1;
-          if (blade < .13) v -= 1.1;
-          c = pick(v);
-          final low = other[i] != 1 && other[i] != 4;
-          if (low && e < .16) c = _root;
-          if (low && e >= .16 && e < .34 && blade > .5) c = ramp[4];
-        case 2: // Trodden earth, darker where its edges crumble.
-          var v = 1.7 + mid * 1.2 + (broad - .5);
-          if (sin(y * .5 + fine * 5) > .9) v -= .8;
-          if (white > .97) v += 1.2;
-          if (white < .02) v -= 1.3;
-          if (e < .24) v -= 1.3;
-          c = pick(v);
-        case 3: // Barley in rows.
-          final row = (x + (mid * 3).floor()) % 4;
-          var v =
-              1.2 +
-              broad * 1.2 +
-              (row == 0
-                  ? -1.2
-                  : row == 2
-                  ? 1.2
-                  : .3);
-          if (_white.at(x, y ~/ 4) > .8) v += 1;
-          if (e < .2) v -= 1.2;
-          c = pick(v);
-        case 5 || 6: // Water: deep, then shallow, then foam.
-          final d = depth[i];
-          var v = 3.7 - d * 1.35 + (mid - .5) * 1.1;
-          if (sin(y * .7 + mid * 11) > .93 && fine > .5) v += 1;
-          c = pick(v);
-          if (!wet.contains(other[i])) {
-            if (e < .13) {
-              c = k == 5 ? _foam : ramp[4];
-            } else if (e < .3 && k == 5) {
-              c = _shallow;
+  /// Reads the map. Returns the corners of what is new, or null.
+  (int, int, int, int)? _look() {
+    var (x0, y0, x1, y1) = (tw, th, -1, -1);
+    for (var y = 0; y < th; y++) {
+      for (var x = 0; x < tw; x++) {
+        final i = y * tw + x, t = tile(x - mx, y - my);
+        if (_real[i] == t) continue;
+        x0 = min(x0, x);
+        y0 = min(y0, y);
+        x1 = max(x1, x);
+        y1 = max(y1, y);
+        _real[i] = t;
+        final base = _base(t, x - mx, y - my, under);
+        _bare[i] = _kind(base) == null && !_house.contains(t) ? base : '';
+        final k = _kind(base) ?? _kind(under(x - mx, y - my, t)) ?? '.';
+        _kindOf[i] = _kinds.indexOf(k);
+      }
+    }
+    if (x1 < 0) return null;
+    // How far each water tile is from land, up to three tiles.
+    for (var y = 0; y < th; y++) {
+      for (var x = 0; x < tw; x++) {
+        var d = 0;
+        if (_wet(_kindAt(x, y))) {
+          d = 3;
+          for (var j = -2; j <= 2; j++) {
+            for (var i = -2; i <= 2; i++) {
+              if (!_wet(_kindAt(x + i, y + j))) {
+                d = min(d, max(i.abs(), j.abs()));
+              }
             }
           }
-        case 7: // The floor of the sea.
-          var v = .9 + broad * 1.7 + mid * 1.2;
-          if (sin(y * .6 + mid * 8) > .8) v += .7;
-          if (white > .985) v = 4.4;
-          c = pick(v);
-          if (wet.contains(other[i]) && e < .4) c = _shade(c, .8);
-        default: // Rock: a lit top, and a face where it drops away.
-          if (toFoot[x] < 40) toFoot[x]++;
-          final up = toFoot[x];
-          final cut = tallness + (fine * 3).floor();
-          final open = y == h - 1 || up > 30;
-          if (!open && up <= cut) {
-            final streak = _white.at(x ~/ 3, 5);
-            var v = up / cut * 3.4 - .3 + (streak - .5) * 1.8;
-            if ((up + (mid * 4).floor()) % 5 == 0) v -= 1.2;
-            c = up == cut
-                ? _lip
-                : _face[(v + dither).round().clamp(0, _face.length - 1)];
-          } else {
-            var v = 1 + broad * 1.5 + mid * 1.3;
-            final layer = (y + (mid * 13).floor()) % 9;
-            if (layer == 0) v -= 1.5;
-            if (layer == 1) v += .9;
-            if (white > .96) v -= .9;
-            c = pick(v);
-            if (e < .14) c = _lip;
+        }
+        _deep[y * tw + x] = d.toDouble();
+        final k = _kindAt(x, y);
+        var same = !_wet(k);
+        for (var j = -1; j <= 1 && same; j++) {
+          for (var i = -1; i <= 1 && same; i++) {
+            same = _kindAt(x + i, y + j) == k;
           }
+        }
+        _plain[y * tw + x] = same ? 1 : 0;
       }
-      out[i] = c;
     }
+    return (x0, y0, x1, y1);
   }
 
-  // High ground throws its shadow down and to the right.
-  for (var y = h - 1; y >= 0; y--) {
-    for (var x = w - 1; x >= 0; x--) {
-      final i = y * w + x;
-      if (what[i] == rock) continue;
-      var dark = false;
-      for (var s = 1; s <= 5 && !dark; s++) {
-        final sx = x - s, sy = y - s;
-        dark = sx >= 0 && sy >= 0 && what[sy * w + sx] == rock;
-      }
-      if (dark) out[i] = _shade(out[i], .74);
-    }
+  int _place(int x, int y) {
+    final i = x < 0 ? 0 : (x >= tw ? tw - 1 : x);
+    return (y < 0 ? 0 : (y >= th ? th - 1 : y)) * tw + i;
   }
 
-  final canvas = document.createElement('canvas') as HTMLCanvasElement
-    ..width = w
-    ..height = h;
-  final ctx = canvas.getContext('2d')! as CanvasRenderingContext2D;
-  ctx.putImageData(
-    ImageData(Uint8ClampedList.view(out.buffer).toJS, w, h.toJS),
-    0,
-    0,
-  );
-  String look(List<String> from, int x, int y) =>
-      x < 0 || y < 0 || x >= tw || y >= th ? ' ' : from[y * tw + x];
-  _dress(ctx, tw, th, (x, y) => look(real, x, y), (x, y) => look(bare, x, y));
-  return canvas;
+  int _kindAt(int x, int y) => _kindOf[_place(x, y)];
+  double _deepAt(int x, int y) => _deep[_place(x, y)];
+
+  /// Paints the tiles from ([x0], [y0]) up to but not including ([x1], [y1]).
+  @pragma('dart2js:index-bounds:trust')
+  void _paint(int x0, int y0, int x1, int y1) {
+    // Rock is measured from its foot, so look some way below; shadows fall
+    // from a little above and to the left.
+    final left = max(0, x0 * 16 - 6), top = max(0, y0 * 16 - 6);
+    final w = min(tw * 16, x1 * 16) - left;
+    final h = min(th * 16, y1 * 16 + 42) - top;
+    // First, what each pixel is, how near it is to something else, and what.
+    final what = Uint8List(w * h), other = Uint8List(w * h);
+    final edge = Float32List(w * h), depth = Float32List(w * h);
+    final share = Float64List(_kinds.length);
+    for (var row = 0; row < h; row++) {
+      final y = top + row;
+      for (var col = 0; col < w; col++) {
+        final x = left + col, i = row * w + col;
+        final here = (y >> 4) * tw + (x >> 4);
+        if (_plain[here] == 1) {
+          what[i] = other[i] = _kindOf[here];
+          edge[i] = 1;
+          continue;
+        }
+        final gx =
+            (x + .5) / 16 -
+            .5 +
+            (_fine.at(x, y) - .5) * .34 +
+            (_mid.at(x + 40, y) - .5) * .3;
+        final gy =
+            (y + .5) / 16 -
+            .5 +
+            (_fine.at(x + 64, y + 31) - .5) * .34 +
+            (_mid.at(x, y + 77) - .5) * .3;
+        // Never below -2, so this rounds down.
+        final tx = (gx + 2).toInt() - 2, ty = (gy + 2).toInt() - 2;
+        final fx = gx - tx, fy = gy - ty;
+        final a = _kindAt(tx, ty), b = _kindAt(tx + 1, ty);
+        final c = _kindAt(tx, ty + 1), d = _kindAt(tx + 1, ty + 1);
+        if (_wet(a) || _wet(b) || _wet(c) || _wet(d)) {
+          depth[i] =
+              (_deepAt(tx, ty) * (1 - fx) + _deepAt(tx + 1, ty) * fx) *
+                  (1 - fy) +
+              (_deepAt(tx, ty + 1) * (1 - fx) + _deepAt(tx + 1, ty + 1) * fx) *
+                  fy;
+        }
+        if (a == b && a == c && a == d) {
+          what[i] = other[i] = a;
+          edge[i] = 1;
+          continue;
+        }
+        share[a] = share[b] = share[c] = share[d] = 0;
+        share[a] += (1 - fx) * (1 - fy);
+        share[b] += fx * (1 - fy);
+        share[c] += (1 - fx) * fy;
+        share[d] += fx * fy;
+        var best = a, next = -1;
+        if (share[b] > share[best]) best = b;
+        if (share[c] > share[best]) best = c;
+        if (share[d] > share[best]) best = d;
+        for (var n = 0; n < 4; n++) {
+          final k = n == 0 ? a : (n == 1 ? b : (n == 2 ? c : d));
+          if (k != best && (next < 0 || share[k] > share[next])) next = k;
+        }
+        what[i] = best;
+        other[i] = next;
+        edge[i] = share[best] - share[next];
+      }
+    }
+
+    // Then its colour.
+    final out = Uint32List(w * h);
+    const rock = 8, tallness = 13;
+    final toFoot = Uint8List(w); // Rows of rock still below, in each column.
+    for (var row = h - 1; row >= 0; row--) {
+      final y = top + row;
+      for (var col = 0; col < w; col++) {
+        final x = left + col, i = row * w + col, k = what[i], e = edge[i];
+        final dither = (_bayer[(y & 3) * 4 + (x & 3)] / 16 - .47) * .9;
+        final white = _white.at(x, y), broad = _broad.at(x, y);
+        final mid = _mid.at(x, y), fine = _fine.at(x, y);
+        final ramp = _ramps[k];
+        final lone = other[i];
+        var c = 0;
+        if (k != rock) toFoot[col] = 0;
+        switch (k) {
+          case 0: // Sand, blown into ripples.
+            var v = 1.1 + broad * 1.6 + mid * .9;
+            final ripple = sin(y * .85 + mid * 9 + x * .16);
+            if (broad > .42 && ripple > .72) v += .8;
+            if (broad > .42 && ripple < -.86) v -= .7;
+            if (white > .985) v -= 1.4;
+            c = _pick(ramp, v + dither);
+            if (_wet(lone)) {
+              if (e < .5) c = _shade(c, .84);
+            } else if (lone == rock && e < .5) {
+              c = _shade(c, .92);
+            }
+          case 1 || 4: // Grass, and the tangle animals hide in.
+            var v = .8 + broad * 1.7 + mid * 1.1;
+            final blade = _white.at(x + (y ~/ 3) * 5, y ~/ 3);
+            if (blade > .84) v += 1.1;
+            if (blade < .13) v -= 1.1;
+            c = _pick(ramp, v + dither);
+            final low = lone != 1 && lone != 4;
+            if (low && e < .16) c = _root;
+            if (low && e >= .16 && e < .34 && blade > .5) c = ramp[4];
+          case 2: // Trodden earth, darker where its edges crumble.
+            var v = 1.7 + mid * 1.2 + (broad - .5);
+            if (sin(y * .5 + fine * 5) > .9) v -= .8;
+            if (white > .97) v += 1.2;
+            if (white < .02) v -= 1.3;
+            if (e < .24) v -= 1.3;
+            c = _pick(ramp, v + dither);
+          case 3: // Barley in rows.
+            final stalk = (x + (mid * 3).toInt()) % 4;
+            var v =
+                1.2 +
+                broad * 1.2 +
+                (stalk == 0
+                    ? -1.2
+                    : stalk == 2
+                    ? 1.2
+                    : .3);
+            if (_white.at(x, y ~/ 4) > .8) v += 1;
+            if (e < .2) v -= 1.2;
+            c = _pick(ramp, v + dither);
+          case 5 || 6: // Water: deep, then shallow, then foam.
+            final d = depth[i];
+            var v = 3.7 - d * 1.35 + (mid - .5) * 1.1;
+            if (sin(y * .7 + mid * 11) > .93 && fine > .5) v += 1;
+            c = _pick(ramp, v + dither);
+            if (!_wet(lone)) {
+              if (e < .13) {
+                c = k == 5 ? _foam : ramp[4];
+              } else if (e < .3 && k == 5) {
+                c = _shallow;
+              }
+            }
+          case 7: // The floor of the sea.
+            var v = .9 + broad * 1.7 + mid * 1.2;
+            if (sin(y * .6 + mid * 8) > .8) v += .7;
+            if (white > .985) v = 4.4;
+            c = _pick(ramp, v + dither);
+            if (_wet(lone) && e < .4) c = _shade(c, .8);
+          default: // Rock: a lit top, and a face where it drops away.
+            if (toFoot[col] < 40) toFoot[col]++;
+            final up = toFoot[col];
+            final cut = tallness + (fine * 3).toInt();
+            final open = y == th * 16 - 1 || up > 30;
+            if (!open && up <= cut) {
+              final streak = _white.at(x ~/ 3, 5);
+              var v = up / cut * 3.4 - .3 + (streak - .5) * 1.8;
+              if ((up + (mid * 4).toInt()) % 5 == 0) v -= 1.2;
+              c = up == cut
+                  ? _lip
+                  : _face[max(0, min(4, (v + dither).round()))];
+            } else {
+              var v = 1 + broad * 1.5 + mid * 1.3;
+              final layer = (y + (mid * 13).toInt()) % 9;
+              if (layer == 0) v -= 1.5;
+              if (layer == 1) v += .9;
+              if (white > .96) v -= .9;
+              c = _pick(ramp, v + dither);
+              if (e < .14) c = _lip;
+            }
+        }
+        out[i] = c;
+      }
+    }
+
+    // High ground throws its shadow down and to the right, five pixels long.
+    final reach = Uint8List(w * h);
+    for (var y = 0; y < h; y++) {
+      for (var x = 0; x < w; x++) {
+        final i = y * w + x;
+        if (what[i] == rock) {
+          reach[i] = 5;
+        } else if (x > 0 && y > 0 && reach[i - w - 1] > 0) {
+          reach[i] = reach[i - w - 1] - 1;
+          out[i] = _shade(out[i], .74);
+        }
+      }
+    }
+
+    final part = document.createElement('canvas') as HTMLCanvasElement
+      ..width = w
+      ..height = h;
+    (part.getContext('2d')! as CanvasRenderingContext2D).putImageData(
+      ImageData(Uint8ClampedList.view(out.buffer).toJS, w, h.toJS),
+      0,
+      0,
+    );
+    String look(List<String> from, int x, int y) =>
+        x < 0 || y < 0 || x >= tw || y >= th ? ' ' : from[y * tw + x];
+    _ctx
+      ..save()
+      ..beginPath()
+      ..rect(x0 * 16, y0 * 16, (x1 - x0) * 16, (y1 - y0) * 16)
+      ..clip()
+      ..drawImage(part, left, top);
+    _dress(
+      _ctx,
+      (max(0, x0 - 2), max(0, y0 - 2), min(tw, x1 + 2), min(th, y1 + 2)),
+      (x, y) => look(_real, x, y),
+      (x, y) => look(_bare, x, y),
+    );
+    _ctx.restore();
+  }
 }
 
 /// Buildings, floors, shadows and small things lying about.
 void _dress(
   CanvasRenderingContext2D ctx,
-  int tw,
-  int th,
+  (int, int, int, int) area,
   String Function(int, int) at,
   String Function(int, int) bare,
 ) {
@@ -326,8 +424,9 @@ void _dress(
   }
 
   const ink = '#1a1020';
-  for (var y = 0; y < th; y++) {
-    for (var x = 0; x < tw; x++) {
+  final (x0, y0, x1, y1) = area;
+  for (var y = y0; y < y1; y++) {
+    for (var x = x0; x < x1; x++) {
       final t = at(x, y), sx = x * 16, sy = y * 16;
       final v = ((x * 3747 + y * 6682 + x * y * 97) >> 3) & 15;
       // Floors first, then shadows, so that whatever comes next covers them.
@@ -388,10 +487,10 @@ void _dress(
     }
   }
   // Walls indoors stand up from the floor.
-  for (var y = 0; y < th; y++) {
-    for (var x = 0; x < tw; x++) {
+  for (var y = y0; y < y1; y++) {
+    for (var x = x0; x < x1; x++) {
       if (!'in'.contains(at(x, y))) continue;
-      if ('in '.contains(at(x, y + 1)) || y + 1 >= th) continue;
+      if ('in '.contains(at(x, y + 1))) continue;
       box(ink, x * 16, y * 16 + 16, 16, 4, .3);
       box(ink, x * 16, y * 16 + 13, 16, 3, .35);
     }
