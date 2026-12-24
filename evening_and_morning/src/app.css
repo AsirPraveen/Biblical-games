@@ -1,0 +1,23 @@
+:root { --serif: Alegreya, Georgia, serif; --sans: "Alegreya Sans", "Segoe UI", system-ui, sans-serif; --ink: #17203c; --ivory: #fbf4e6; --gold: #f2cf8d; --size: 1; color-scheme: dark; }
+* { -webkit-tap-highlight-color: transparent; }
+html { background: #17203c; }
+body { margin: 0; color: var(--ivory); font: 400 1.13rem/1.5 var(--sans); }
+canvas { position: fixed; inset: 0; width: 100vw; height: 100%; display: block; }
+/* Keeps words readable over any sky, and lifts for Selah. */
+.veil { position: fixed; inset: 0; background: linear-gradient(#0b122b85, #0b122b54 26%, #0b122b54 68%, #0b122b99); transition: opacity 2.5s, background-color 1s; pointer-events: none; }
+.veil.deep { background-color: #0b122ba8; } .veil.quiet { opacity: .3; }
+main { position: relative; box-sizing: border-box; min-height: 100dvh; padding: max(.7rem, env(safe-area-inset-top)) max(1.4rem, env(safe-area-inset-right)) max(.8rem, env(safe-area-inset-bottom)) max(1.4rem, env(safe-area-inset-left)); text-shadow: 0 0 3px #0b122b59, 0 1px 16px #0b122bb3; }
+main:not(.home) > header:has(h1) { display: flex; align-items: center; gap: .4rem; margin: 0 auto 1.2rem; max-width: 52rem; }
+header h1 { font: 400 1.7rem/1.2 var(--serif); margin: 0; } h2 { font: 400 1.5rem/1.2 var(--serif); margin: 0 0 .6rem; } p { margin: 0 0 1rem; }
+.round { width: 48px; height: 48px; display: grid; place-items: center; color: inherit; background: none; border: 0; border-radius: 50%; cursor: pointer; flex: none; margin-left: -11px; }
+header > .round:last-child, header span .round { margin: 0 -8px 0 0; }
+.round:hover { background: #fbf4e624; } .round[aria-pressed=true] { color: var(--gold); }
+.main { display: inline-flex; align-items: center; min-height: 52px; padding: 0 1.7rem; border: 0; border-radius: 26px; background: var(--ivory); color: var(--ink); font: 500 1.18rem var(--sans); text-decoration: none; text-shadow: none; cursor: pointer; }
+.main:hover { background: #fff; } .main:disabled { opacity: .55; cursor: default; }
+.chip { display: inline-flex; align-items: center; min-height: 46px; padding: 0 1.1rem; border-radius: 23px; border: 0; background: #fbf4e626; color: inherit; font: 400 1.1rem var(--sans); text-decoration: none; cursor: pointer; } .chip:hover:not(.on) { background: #fbf4e640; }
+.link { background: none; border: 0; padding: .5rem 0; color: var(--gold); font: inherit; text-decoration: underline; text-underline-offset: .3em; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+input[role=switch] { appearance: none; width: 54px; height: 30px; border-radius: 15px; background: #fbf4e64d; position: relative; cursor: pointer; margin: 0; flex: none; transition: background .2s; }
+input[role=switch]::after { content: ""; position: absolute; left: 4px; top: 4px; width: 22px; height: 22px; border-radius: 50%; background: #fff; transition: transform .2s; }
+input[role=switch]:checked { background: var(--gold); } input[role=switch]:checked::after { transform: translateX(24px); background: var(--ink); }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; } }
