@@ -1,0 +1,5 @@
+import { LANDS } from './lands';
+const KEY = 'seven_and_seven_v1'; export interface Kept { stars: number[]; fed: number[]; sound: boolean; day: string; dayFed: number } export function read(t: string | null): Kept { const k: Kept = { stars: LANDS.map(() => 0), fed: LANDS.map(() => 0), sound: true, day: '', dayFed: 0 }, ok = (x: unknown, m: number) => Number.isInteger(x) && (x as number) >= 0 && (x as number) <= m; try { const v = JSON.parse(t ?? '{}'); k.stars = k.stars.map((_, i) => (ok(v?.stars?.[i], 3) ? v.stars[i] : 0)); k.fed = k.fed.map((_, i) => (ok(v?.fed?.[i], 99999) ? v.fed[i] : 0)); if (typeof v?.sound === 'boolean') k.sound = v.sound; if (typeof v?.day === 'string' && ok(v?.dayFed, 99999)) { k.day = v.day.slice(0, 10); k.dayFed = v.dayFed; } } catch { /* start again */ } return k; }
+export const kept = read((() => { try { return localStorage.getItem(KEY); } catch { return null; } })()); export const store = () => { try { localStorage.setItem(KEY, JSON.stringify(kept)); } catch { /* private window */ } };
+/** Three for losing no city, two for losing one, one for losing two. */
+export const stars = (lost: number) => Math.max(0, 3 - lost);

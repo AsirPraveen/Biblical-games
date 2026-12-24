@@ -1,0 +1,25 @@
+{
+  "name": "seven-and-seven",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Joseph in Egypt: seven years of gathering grain, seven of giving it out.",
+  "scripts": {
+    "dev": "vite --port 8814",
+    "build": "tsc --noEmit && vite build",
+    "test": "vitest run",
+    "balance": "vite-node tools/balance.ts"
+  },
+  "dependencies": {
+    "@fontsource/federo": "^5.3.1",
+    "@fontsource/mirza": "^5.3.1",
+    "pixi.js": "^8.24.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "sharp": "^0.35.6",
+    "typescript": "^5.9.3",
+    "vite": "^5.4.21",
+    "vitest": "^2.1.9"
+  }
+}
