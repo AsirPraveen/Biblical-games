@@ -424,6 +424,8 @@ class WorldScreen {
     'Caleb': 'caleb', 'Miriam': 'miriam', 'Moses': 'moses', 'Meri': 'meri',
     'Officer': 'man', 'Taskmaster': 'taskmaster', 'Trader': 'trader',
     'Pharaoh': 'taskmaster', 'Old woman': 'woman', 'Aaron': 'aaron',
+    'Joshua': 'joshua', 'Hur': 'hur', 'Jethro': 'jethro', //
+    'Young mother': 'mother', 'Neighbour': 'man', 'Small boy': 'child',
   };
 
   String? _faceOf(String? speaker, Entity? from) {
@@ -439,6 +441,7 @@ class WorldScreen {
     'road' || 'farshore' => 'road',
     'elim' || 'wilds' => world.light == 'night' ? 'night' : 'oasis',
     'marah' => 'marah',
+    'sin' || 'rephidim' || 'mount' => 'desert',
     _ => 'cliffs',
   };
 
@@ -919,10 +922,28 @@ class WorldScreen {
     }
     walker(state.look, _me, 0);
 
+    if (map.id == 'mount') {
+      final peak = mountain();
+      // Sky behind it, fading into the ridge.
+      final c = light == 'storm' ? '28,18,52' : '150,196,206';
+      final sky = ctx.createLinearGradient(0, -cy, 0, 142 - cy)
+        ..addColorStop(0, 'rgba($c,1)')
+        ..addColorStop(.55, 'rgba($c,.8)')
+        ..addColorStop(1, 'rgba($c,0)');
+      ctx
+        ..fillStyle = sky
+        ..fillRect(0, min(0, -cy), vw, 142 - cy - min(0, -cy));
+      // Its foot rests on the ridge north of the camp.
+      stand(10.4, peak, 25 * 16 + 8 - peak.width / 2 - cx, 40 - cy);
+    }
     if (world.pillar case (final px, final py)) {
       standing.add((
-        py + .5,
-        () => _pillar(px * 16 + 8 - cx, py * 16 + 14 - cy, light == 'night'),
+        map.id == 'mount' ? 10.5 : py + .5,
+        () => _pillar(
+          px * 16 + 8 - cx,
+          py * 16 + 14 - cy,
+          light == 'night' || light == 'storm',
+        ),
       ));
     }
     standing.sort((a, b) => a.$1.compareTo(b.$1));
@@ -1058,11 +1079,14 @@ class WorldScreen {
       }
     }
     switch (map.id) {
-      case 'shur' || 'marah' || 'road':
+      case 'mount' when light == 'storm':
+        _smoke(cx, cy);
+        motes(40, '#cfc3dc', -90, 60, 5, .35);
+      case 'shur' || 'marah' || 'road' || 'sin' || 'rephidim' || 'hill':
         motes(34, '#fbe6bd', 46, 5, 7, .4);
       case 'shore' || 'seabed':
         motes(26, '#cfe6ea', -60, 26, 4, .4);
-      case 'elim' || 'wilds' || 'goshen' when light == 'day':
+      case 'elim' || 'wilds' || 'goshen' || 'fold' when light == 'day':
         motes(14, '#fffbe6', 9, 5, 2, .6);
       case 'elim' || 'wilds':
         motes(26, '#ffe28a', 6, 3, 2, .9);
@@ -1092,6 +1116,23 @@ class WorldScreen {
     ctx
       ..fillStyle = edge
       ..fillRect(0, 0, vw, vh);
+  }
+
+  /// Exodus 19:18: the mountain altogether on a smoke.
+  void _smoke(int cx, int cy) {
+    final (px, py) = world.pillar!;
+    final t = calm ? 0.0 : _t;
+    for (var i = 0; i < 40; i++) {
+      final life = (t * .09 + i / 40) % 1;
+      final side = (i * 37 % 100) / 50 - 1;
+      final x = (px + side * (1.5 + 13 * life)) * 16 - cx + sin(t + i) * 6;
+      final y = (py + 4 - life * 6 + side.abs() * 4) * 16 - cy;
+      final img = smokePuff(life > .5 ? 1 : 0);
+      ctx.globalAlpha = .5 * sin(life * pi);
+      ctx.drawImage(img, (x - img.width / 2).round(), y.round());
+      if (i % 3 == 0) _box('#ffb45a', x, y + 8, 2, 2, sin(life * pi));
+    }
+    ctx.globalAlpha = 1;
   }
 
   /// A sign over somebody's head.
@@ -1196,6 +1237,8 @@ class WorldScreen {
       'night' => ('rgba(14,11,46,.6)', 64.0),
       'lamp' => ('rgba(28,10,30,.55)', 44.0),
       'cave' => ('rgba(8,6,28,.8)', 58.0),
+      'dusk' => ('rgba(70,24,60,.34)', 70.0),
+      'storm' => ('rgba(20,14,48,.5)', 70.0),
       _ => ('', 0.0),
     };
     if (shade.isEmpty) return;
@@ -1250,7 +1293,10 @@ class WorldScreen {
     ]) {
       warm(x * 16 + 8 - cx, y * 16 + 8 - cy, 54 + flick * 2, .3);
     }
-    if (world.pillar case (final x, final y) when light == 'night') {
+    if (world.pillar case (
+      final x,
+      final y,
+    ) when light == 'night' || light == 'storm') {
       warm(x * 16 + 8 - cx, y * 16 - 20 - cy, 130 + flick * 2, .34);
     }
     ctx.globalCompositeOperation = 'source-over';

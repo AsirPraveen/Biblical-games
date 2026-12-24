@@ -261,7 +261,9 @@ void _drawJourney(HTMLCanvasElement canvas, WorldContent content, World world) {
   }
   final places = [
     for (final m in content.maps.values)
-      if (!m.inside && m.id != 'seabed' && m.id != 'wilds') m,
+      if (!m.inside &&
+          !const {'seabed', 'wilds', 'hill', 'fold'}.contains(m.id))
+        m,
   ];
   (int, int)? last;
   for (final m in places) {
@@ -295,7 +297,7 @@ void _drawJourney(HTMLCanvasElement canvas, WorldContent content, World world) {
     box(here ? '#f0913f' : '#f3e7cd', x - 2, y - 2, 4, 4);
     final bare = m.name.replaceFirst('The ', '');
     final name = bare[0].toUpperCase() + bare.substring(1);
-    final above = const {'shore', 'marah'}.contains(m.id);
+    final above = const {'shore', 'farshore', 'marah'}.contains(m.id);
     final wide = ctx.measureText(name).width;
     ctx
       ..fillStyle = '#33202c'.toJS

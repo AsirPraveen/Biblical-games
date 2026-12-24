@@ -1,9 +1,10 @@
 # The Long Way (working title)
 
-An Exodus RPG where Scripture is the moveset. This is Phase 1: Goshen, the
-Passover, the Red Sea, Marah and Elim. Always landscape and full screen: 14 maps,
-9 battles, 13 verses, 10 animals to befriend, 3 shops, 5 hidden stones, a bag and
-settings. No Firebase, no accounts, works offline.
+An Exodus RPG where Scripture is the moveset. Part one: Goshen, the Passover,
+the Red Sea, Marah and Elim. Part two: manna, the rock, the hill and Mount Sinai
+(Exodus 5 to 24). Always landscape and full screen: 19 maps, 17 battles, 23
+verses, 13 animals to befriend, 4 shops, 5 hidden stones, 3 shepherd's marks, a
+bag and settings. No Firebase, no accounts, works offline.
 
 ## Run
 ```

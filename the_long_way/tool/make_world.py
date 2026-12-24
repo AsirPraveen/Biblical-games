@@ -509,7 +509,7 @@ mp("elim","Elim",".",["".join(r) for r in g],[{"if":["done"],"is":"day"},{"if":[
        "The glow goes out like a lamp. The west is dark, and the smell is only woodsmoke.",
        "Somebody at the next fire starts to hum Miriam's song.",
        "!gaze 31,4","!wait 900","Ahead of the camp, the pillar of fire has begun to move.","!gaze me","!set done",
-       "!end"]),
+       "Nobody gives an order. People just start to fold their tents."]),
      ("Not yet",[]))])]),
 ],pillar=[31,2])
 
@@ -694,17 +694,414 @@ put_at("wilds",8,1,"5",'"')
 also("wilds",stone(5,"5","Genesis 50:24","God will surely visit you, and bring you out of this land unto the land which he sware to Abraham, to Isaac, and to Jacob."))
 for i,at in(("road","G"),("road","B"),("elim","F"),("goshen","1"),("goshen","2"),("shur","V"),("elim","L")): ent(i,at)["wander"]=True
 
+
+# =================================================== part two: Elim to Sinai
+class Ground:
+    """A map drawn by placing things on open ground inside a ragged ridge."""
+    def __init__(g,w,h,seed,fill=".",top=2):
+        r=random.Random(seed); g.w,g.h,g.fill=w,h,fill
+        g.c=[[fill]*w for _ in range(h)]
+        for x in range(w):
+            for y in range(top+r.randrange(2)): g.c[y][x]="^"
+            for y in range(1+r.randrange(2)): g.c[h-1-y][x]="^"
+        for y in range(h):
+            for x in range(1+r.randrange(2)): g.c[y][x]="^"; g.c[y][w-1-x]="^"
+    def box(g,x,y,w,h,c):
+        for j in range(y,y+h):
+            for i in range(x,x+w): g.c[j][i]=c
+    def put(g,*things):
+        for x,y,text in things:
+            for i,c in enumerate(text):
+                assert g.c[y][x+i]==g.fill,(x+i,y,text,g.c[y][x+i])
+                g.c[y][x+i]=c
+    def rows(g): return ["".join(r) for r in g.c]
+WORD="The word of the LORD"
+def mark(n,at,where):
+    return e(at,"prop","cairn",script=[
+      v(["Three flat stones and a round one. You have already copied the mark."],f"mark{n}"),
+      v([f"Three flat stones, with a round one on top. {where}",
+         "Scratched on the round one is a shepherd's crook. It is an old mark, worn soft by the wind. Somebody used to bring a flock this way.",
+         "You draw the crook on your scrap of linen.","!give mark 1",f"!set mark{n}",
+         {"if":["mark>=3"],"do":["Three marks now. Whoever made them was always walking towards the mountain."]}])])
+
+# ------------------------------------------------------------------ sin
+g=Ground(42,21,31)
+g.box(0,9,3,4,"."); g.box(39,9,2,4,"."); g.box(41,9,1,4,"x")
+g.put((1,10,"@"),(9,14,"("),(18,9,"M"),(20,9,"N"),(11,13,"B"),(13,15,"F"),(12,15,"&"),(8,7,"I"),(27,14,"G"),(15,6,"H"),
+ (31,6,"7"),(24,7,"Y"),(35,3,"5"),(9,12,"Tu"),(22,13,"Tu"),(27,12,"Tu"),(15,16,"Tu"),(6,16,"Tu"),(13,3,"o"),(33,15,"o"),(21,4,"o"),(36,14,"K"),(34,8,"J"),
+ (6,9,"*"),(16,12,"*"),(20,15,"*"),(25,9,"*"),(12,9,"*"),(29,9,"*"),(18,6,"*"),(24,16,"*"),
+ (14,11,"["),(19,12,"["),(8,10,"["),(23,10,"["),(29,16,"["),(16,8,"["),(4,4,"$"),(37,17,"$"))
+mp("sin","The wilderness of Sin",".",g.rows(),[{"if":["quails","!dew"],"is":"dusk"},{"is":"day"}],[
+ spot("@"),spot("("),bead(),
+ e("&","prop","fire",script=[v(["The fire is lit, out of habit. There is nothing to put on it."],"!quails"),v(["Fat drips and spits in the fire. Nobody in the family is talking."],"!dew"),v(["Flat white cakes are baking on the stones."])]),
+ e("M","npc","moses","Moses",[
+  v(["@Exodus 16:32|Moses|Fill an omer of it to be kept for your generations; that they may see the bread wherewith I have fed you in the wilderness"],"measured"),
+  v(["@Exodus 16:15|Moses|This is the bread which the LORD hath given you to eat.","@Exodus 16:16|Moses|Gather of it every man according to his eating"],"dew"),
+  v(["@Exodus 16:8|Moses|the LORD shall give you in the evening flesh to eat, and in the morning bread to the full"],"quails"),
+  v(["@Exodus 16:3|The people|ye have brought us forth into this wilderness, to kill this whole assembly with hunger.",
+     "!emote H !","!emote G !","!effect shake","They are not whispering any more. Your own stomach is shouting with them.",
+     "@Exodus 16:8|Moses|your murmurings are not against us, but against the LORD.",
+     "!battle sin_hunger",
+     "The noise drains away. One after another, people are turning round to look at the empty desert.",
+     "!gaze 37,3","!effect glow","!wait 900","!gaze me",
+     "@Exodus 16:10||they looked toward the wilderness, and, behold, the glory of the LORD appeared in the cloud.",
+     f"@Exodus 16:12|{WORD}|At even ye shall eat flesh, and in the morning ye shall be filled with bread; and ye shall know that I am the LORD your God.",
+     "The sun goes down. Then you hear wings, more wings than you have ever heard.",
+     "!set quails","@Exodus 16:13||at even the quails came up, and covered the camp"])]),
+ e("N","npc","aaron","Aaron",[
+  v(["Aaron has a small clay pot under his arm, and is carrying it as if it held gold."],"measured"),
+  v(["Aaron is standing perfectly still, because a quail is sitting on his foot."],"quails","!dew"),
+  v(["Aaron has gone hoarse from asking people to come nearer and be quiet."])]),
+ e("B","npc","mother","Mother",[
+  v(["Mother: Twice as much on the sixth day, and none on the seventh. I have not planned a week so easily in my life."],"rested"),
+  v(["Mother: Go and see that officer. He is sitting on his own tent flap, and he will not let anybody look inside."],"measured"),
+  v(["You tip out your cloth. Mother tips out hers. Tirzah has gathered eleven pieces, and one beetle.",
+     "Mother fills the measure, and fills it again, and it comes out exactly even.",
+     "@Exodus 16:18||he that gathered much had nothing over, and he that gathered little had no lack; they gathered every man according to his eating.",
+     "!learn ex16_18","!take manna 20",
+     "@Exodus 16:19|Moses|Let no man leave of it till the morning.",
+     ask("There are a few cakes left at bedtime.",
+      ("Eat them, and trust tomorrow",["You eat the last one lying on your back. It tastes of honey.","!heart 2","Your courage grows. Everyone in your party gains 2 heart."]),
+      ("Hide them under your mat",["You wake because of the smell.","@Exodus 16:20||it bred worms, and stank","Mother does not say a word. She holds the tent flap open while you carry it out."])),
+     "In the morning the ground is white again. Mother packs a few fresh cakes for you.","!give wafer 3","!set measured"],"dew","manna>=4"),
+  v(["Mother: An omer for each of us, Moses says. Bring me four good handfuls, and do be quick. It melts when the sun is hot."],"dew"),
+  v(["You eat until you cannot eat any more. You had forgotten what that was like.","Mother: Now lie down. He said there would be bread in the morning. I should like to see where from.",
+     "!set dew","!card In the morning|The dew lay round about the host","!warp sin (",
+     "!emote F !","@Exodus 16:14||upon the face of the wilderness there lay a small round thing, as small as the hoar frost on the ground.",
+     "Tirzah: What is it? {name}, what is it?","@Exodus 16:15|The people|It is manna: for they wist not what it was."],"quails"),
+  v(["Mother: That was the last of the dough. I scraped the bowl twice.","She says it quietly, so that Tirzah will not hear. Tirzah heard."])]),
+ e("F","npc","sister","Tirzah",[
+  v(["Tirzah: It means \"what is it\". We are having what-is-it for breakfast. Again."],"dew"),
+  v(["Tirzah: There is one asleep in my hood. Nobody is to eat that one."],"quails"),
+  v(["Tirzah: I am not hungry. I am only thinking about cucumbers."])]),
+ e("I","npc","elder","Zadok",[
+  v(["Zadok: Seven days. A whole day with nothing to count. I hardly knew what to do with my hands."],"rested"),
+  v(["Zadok: You came looking for a grumble. I have one ready. But I also have this, and it is better.","!learn ps34_10","!set zadok_sin"],"!zadok_sin"),
+  v(["Zadok: Bread on the ground, every morning. My father would have walked out of Egypt on his knees for that."],"dew"),
+  v(["Zadok: Lions go hungry. I find that a comfort, on a day like this."])]),
+ e("G","npc","man","Officer",[
+  v(["Officer: One day's worth. That is all I took. I counted it twice, and then I made myself stop counting."],"hoard_done"),
+  v(["The officer is sitting in front of his tent with his arms folded. There is a smell.",
+     "Officer: You do not know what it was like. They counted everything. If you were short, they beat you. I am never going to be short again.",
+     "Behind him are jars, and baskets, and a sandal, all packed with yesterday's manna. Some of it is moving.",
+     "!emote G ...","Something is crouching over the jars with its arms wrapped round them.",
+     "!battle sin_hoard",
+     "He looks at the jars for a long time. Then he starts to laugh, and then he is not laughing, and Caleb sits down beside him.",
+     "The three of you bury the lot. In the morning he goes out with one small bowl.","!set hoard_done",
+     "!card The seventh day|Nobody gathers. Nobody works.",
+     "@Exodus 16:29|Moses|abide ye every man in his place, let no man go out of his place on the seventh day.",
+     "In Egypt there was never a day like this. Not one, in your whole life.",
+     "You lie on your back and watch a cloud. Nobody comes to tell you to get up.",
+     "!heart 3","!set rested","Rest does you good. Everyone in your party gains 3 heart."],"measured"),
+  v(["Officer: Is there more? Is that all there is? What if there is none tomorrow?"],"dew"),
+  v(["Officer: Say what you like about Egypt, there was a pot, and there was something in it."])]),
+ e("H","npc","woman","Hungry woman",[v(["Hungry woman: I made mine into a sort of dumpling. Come and try it!"],"dew"),v(["Hungry woman: I have boiled a belt. Do not ask me how it was."],"!quails"),v(["Hungry woman: They just sat there and let us pick them up!"])]),
+ e("Y","npc","meri","Meri",[v(["Meri: Tirzah showed me how to catch the flakes on a cloth. We raced. I won, but I let her say she did."],"dew"),v(["Meri: In my old street there would be bread now. I would rather be here. I am quite surprised about that."])],["meri"]),
+ e("7","npc","trader","Trader",[v(["Trader: You are eating what? Off the ground? Let me see. No, I cannot sell that. It would not last the day.","!shop caravan"],"dew"),v(["Trader: I am down to my last figs, and there are a great many of you.","!shop caravan"])]),
+ e("*","pickup","manna",cond=["dew","!measured"],script=[v(["!give manna 1","!gone",{"if":["manna>=4"],"do":["That is a full measure. Take it to Mother before the sun gets hot."],"else":["Small, round and white, like seed. You sweep it into your cloth."]}])]),
+ e("[","npc","quail","Quail",[v(["It blinks at you. It has flown all the way across the sea, and it is not going one step further."])],["quails","!dew"],wander=True),
+ e("K","wisp","grumbling",battle="shur_grumble",returns=True),
+ e("J","wisp","hoarding",battle="sin_clutch",cond=["dew"],returns=True),
+ mark(1,"5","It stands where you can see the whole valley."),
+ e("x","trigger",under=".",script=[
+  v(["!card Chapter 7|The Rock in Horeb","@Exodus 17:1||and pitched in Rephidim: and there was no water for the people to drink.","!warp rephidim @"],"rested"),
+  v(["The pillar has not moved on yet, and nor should you.","!back"])]),
+],pillar=[37,3],onEnter=[v(["!set sin_seen","A month out of Egypt. Every bag in the camp has been turned inside out and shaken.",
+  "@Exodus 16:2||And the whole congregation of the children of Israel murmured against Moses and Aaron in the wilderness"],"!sin_seen")])
+brush("sin",(4,3,6,3),(24,3,6,3),(32,16,5,3),(17,17,5,2))
+
+# ------------------------------------------------------------------ rephidim
+g=Ground(46,23,32)
+g.box(0,11,3,4,"."); g.box(43,12,2,4,"."); g.box(45,12,1,4,"x")
+g.box(29,2,11,5,"^"); g.box(33,7,3,2,"q"); g.box(32,9,6,3,"q"); g.box(33,12,4,1,"q")
+g.box(15,1,2,3,"."); g.c[0][15]=g.c[0][16]="^"; g.box(15,1,2,1,"<")
+g.put((1,12,"@"),(15,4,"("),(17,10,"M"),(19,10,"N"),(30,8,"&"),(7,7,"1"),(22,18,"2"),(11,18,"3"),(28,7,"4"),(28,9,"5"),(27,8,"6"),
+ (12,12,"B"),(13,13,"F"),(20,13,"G"),(23,12,"J"),(24,8,"+"),(25,8,"/"),(38,17,"7"),(9,14,"Y"),(41,5,"8"),(8,12,"Tu"),(14,16,"Tu"),(5,17,"Tu"),(25,16,"Tu"),(18,19,"o"),
+ (30,18,"U"),(36,14,"K"),(24,5,"o"),(5,4,"$"),(42,18,"$"))
+def elder(at,n,look,name,before,called):
+    return e(at,"npc",look,name,[v(called+[f"!set e{n}",{"if":["e1","e2","e3"],"do":["!set rock_go","That is all three. Moses has already started walking, with the rod in his hand."]}],"massah"),v([before])],[f"!e{n}"])
+mp("rephidim","Rephidim",".",g.rows(),DAY,[
+ spot("@"),spot("("),bead(),
+ e("M","npc","moses","Moses",[
+  v(["Moses is waiting, looking towards the cliff in the east. He needs the elders with him."],"massah"),
+  v(["@Exodus 17:2|The people|Give us water that we may drink.",
+     "@Exodus 17:2|Moses|Why chide ye with me? wherefore do ye tempt the LORD?",
+     "!emote G !","!effect shake","Somebody bends down and picks up a stone. Then the officer says it, very quietly, and that is worse than all the shouting.",
+     "@Exodus 17:7|The people|Is the LORD among us, or not?",
+     "It is a cold question. It gets in under your ribs, and starts to grow.",
+     "!battle massah",
+     "You breathe again. There was bread on the ground this morning. The pillar is still there. You had stopped looking.",
+     "@Exodus 17:4|Moses|What shall I do unto this people? they be almost ready to stone me.",
+     f"@Exodus 17:5|{WORD}|Go on before the people, and take with thee of the elders of Israel",
+     "Moses looks round for the elders. They have all gone to find shade.","!set massah"])],["!rock_go"]),
+ e("N","npc","aaron","Aaron",[v(["Aaron is letting everyone else drink first."],"rock_open"),v(["Aaron has put himself between his brother and the people holding stones."])],["!amalek"]),
+ elder("1",1,"elder","Zadok","Zadok: Dry again. I have stopped counting the days. That is how you know it is serious.",["Zadok: The elders? I suppose that is me. I thought he meant somebody old."]),
+ elder("2",2,"hur","Hur","A broad, quiet man is carrying another family's bundles as well as his own.",["He puts down three bundles, none of them his.","Hur: I am Hur. If you are fetching people, I will come. I would sooner go together than sit alone.","Hur: My grandmother used to say this one while she worked.","!learn ec4_9"]),
+ elder("3",3,"shepherd","Old elder","The old elder is asleep with a cloth over his face.",["You lift the corner of the cloth.","Old elder: Is it water? No? Then it had better be important.","He is already reaching for his staff."]),
+ e("4","npc","elder","Zadok",[v(["Zadok: Out of a rock! I put my whole head in it. I am sixty-eight years old."],"rock_open"),v(["Zadok: It is a cliff. I do not see a well. Do you see a well?"])],["e1"]),
+ e("5","npc","hur","Hur",[v(["Hur is filling other people's waterskins."],"rock_open"),v(["Hur folds his arms and waits. He looks like someone who could wait all day."])],["e2","!amalek"]),
+ e("6","npc","shepherd","Old elder",[v(["Old elder: All right. It was important."],"rock_open"),v(["Old elder: I gave up a very good patch of shade for this."])],["e3"]),
+ e("&","npc","moses","Moses",[
+  v([f"@Exodus 17:6|{WORD}|Behold, I will stand before thee there upon the rock in Horeb; and thou shalt smite the rock, and there shall come water out of it, that the people may drink.",
+     "Moses walks up to the bare cliff, and lifts the rod that struck the river.","!wait 500","!effect shake","!gaze 34,8","!wait 400","!set rock_open","!effect flash","!wait 900","!gaze me",
+     "It does not trickle. It roars. It comes out of solid rock and goes looking for the lowest ground, and people are running to meet it.",
+     "Miriam: There will be a song about this one too.","!learn ps105_41",
+     "You drink until you have to stop and breathe.",
+     "!wait 500","!effect shake","!emote 5 !","!emote me !","Then, from the far end of the camp, where the slow and the tired are still coming in, somebody screams.",
+     "@Exodus 17:8||Then came Amalek, and fought with Israel in Rephidim.",
+     "@Exodus 17:9|Moses|to morrow I will stand on the top of the hill with the rod of God in mine hand.",
+     "!set amalek","!card Chapter 8|Steady Hands","!warp rephidim ("])],["rock_go","!amalek"]),
+ e("J","npc","joshua","Joshua",[
+  v(["Joshua has not sat down since it ended. He is going from tent to tent, asking after people by name."],"hill_done"),
+  v(["A young man called Joshua is choosing people to go with him. He looks at your face, and shakes his head, but not unkindly.","Joshua: Not you. He will need somebody up there. Go with them."])],["amalek"]),
+ e("+","npc","moses","Moses",[v(["Moses has built an altar here, stone upon stone, and given it a name.","@Exodus 17:15||And Moses built an altar, and called the name of it Jehovah-nissi","Zadok leans over and tells you what it means. \"The LORD is my banner.\""])],["hill_done"]),
+ e("/","prop","altar",cond=["hill_done"],script=[v(["An altar of rough stones. None of them has been cut."])]),
+ e("B","npc","mother","Mother",[v(["Mother: You were up there all day. Sit. No, sit. Drink something."],"hill_done"),v(["Mother: Tirzah is under the cart, and she is staying there. Go up with Moses. Go."],"amalek"),v(["Mother: Look at that. Look at it run."],"rock_open"),v(["Mother: We have half a skin. I have hidden it from your sister, and from myself."])]),
+ e("F","npc","sister","Tirzah",[v(["Tirzah: It got dark, and then it was over, and everybody came back. I counted them."],"hill_done"),v(["Tirzah: I am not scared. I am looking after the goat."],"amalek"),v(["Tirzah: The rock is crying. It is happy crying."],"rock_open"),v(["Tirzah: My tongue has gone furry."])]),
+ e("G","npc","man","Officer",[v(["Officer: They came for the ones at the back. The slow ones. I went and stood at the back."],"amalek"),v(["Officer: I had a stone in my hand. I want you to know I put it down before the water came. Just before."],"rock_open"),v(["The officer is turning a stone over and over in his hand."])]),
+ e("Y","npc","meri","Meri",[v(["Meri: Moses hit the river with that stick once, and it was blood. Now he hits a rock with it, and it is water. I like this one better."],"rock_open"),v(["Meri: There is a crack in the ground shaped like a crocodile. I have been keeping it company."])],["meri"]),
+ e("7","npc","trader","Trader",[v(["Trader: I keep telling them, Rephidim is dry. Everybody knows Rephidim is dry. Then I look round and there is a river.","!shop caravan"],"rock_open"),v(["Trader: I have sold every skin of water I had. I did not charge for the last three. Do not tell anyone.","!shop caravan"])]),
+ e("K","wisp","doubt",battle="reph_doubt",returns=True),
+ e("U","wisp","weariness",battle="reph_weary",returns=True),
+ mark(2,"8","It is tucked into the foot of the cliff, out of the wind."),
+ e("<","trigger",under=".",script=[
+  v(["!warp hill @"],"amalek"),
+  v(["A goat path climbs the hill. There is nothing for you up there today.","!back"])]),
+ e("x","trigger",under=".",script=[
+  v(["!card Chapter 9|The Mountain","@Exodus 19:2||For they were departed from Rephidim, and were come to the desert of Sinai, and had pitched in the wilderness; and there Israel camped before the mount.","!warp mount @"],"hill_done"),
+  v(["You cannot leave yet. Look behind you: the whole camp is still here.","!back"])]),
+],pillar=[42,4],changing={"q":{"flag":"rock_open","on":"~","off":"."}},
+onEnter=[v(["!set reph_seen","The stream bed is dry. People are digging in it with their hands."],"!reph_seen")])
+brush("rephidim",(3,5,6,3),(18,3,5,3),(38,8,5,3),(32,18,6,3))
+
+# ------------------------------------------------------------------ hill
+g=Ground(28,18,33,top=3)
+g.box(12,15,4,3,"."); g.box(12,17,4,1,"x")
+g.put((13,15,"@"),(13,7,"M"),(11,8,"N"),(16,8,"O"),(4,11,"1"),(19,5,"2"),(23,12,"3"),(8,5,"o"),(21,8,"o"),(6,13,"$"),(18,13,"o"),(9,11,"o"))
+mp("hill","The top of the hill",".",g.rows(),[{"if":["held"],"is":"dusk"},{"is":"day"}],[
+ spot("@"),bead(),
+ e("M","npc","moses","Moses",[
+  v(["Moses is asleep where he sits. Nobody is going to wake him."],"hill_done"),
+  v(["You and Caleb set the stone down behind him. Moses sits, and shuts his eyes for one breath.",
+     "@Exodus 17:12||they took a stone, and put it under him, and he sat thereon; and Aaron and Hur stayed up his hands, the one on the one side, and the other on the other side",
+     "!take flatstone 1","!move N R","!face N U","!move O LL","!face O U","!set held",
+     "The sun crawls. You fetch water. You hold an elbow. You shift a foot, and put it back. Nobody down there can see any of this.",
+     "Your eyes close by themselves. It would be so easy to let go for a moment. Only for a moment.",
+     "Miriam: Not on your own strength. Here. Borrow this.","!learn is40_31",
+     "!battle amalek",
+     "The heaviness lifts off you like a wet cloak. You look up. The rod has not moved.",
+     "@Exodus 17:12||and his hands were steady until the going down of the sun.",
+     "The dust in the valley thins and settles. Amalek has gone. Joshua's people are walking home, slowly, holding one another up.",
+     "!heart 3","!set hill_done","Everyone in your party gains 3 heart."],"flatstone>=1"),
+  v(["Both his arms are in the air, and both of them are trembling. The rod dips. Far below, a cry goes up. He lifts it again.","He cannot stand like this until dark. He needs something to sit on, wide and flat."])]),
+ e("N","npc","aaron","Aaron",[v(["Aaron cannot straighten his arms. He seems pleased about it."],"hill_done"),v(["Aaron: He has been standing since sunrise. Find him a seat. We will see to his hands."])]),
+ e("O","npc","hur","Hur",[v(["Hur: Two are better than one. Three was better still."],"hill_done"),v(["Hur is watching the rod. Every time it dips, so does his face."])]),
+ e("1","prop","roundstone",script=[v(["It is a good size, but round. He would roll straight off the hill."])]),
+ e("2","prop","roundstone",script=[v(["You could lift this one by yourself, which means it is too small."])]),
+ e("3","prop","flatstone",cond=["!stone_moved"],script=[v(["Wide, flat and very heavy. This one.","You get your fingers under one edge, and Caleb takes the other.","!give flatstone 1","!set stone_moved"])]),
+ e("x","trigger",under=".",script=[
+  v(["!warp rephidim ("],"hill_done"),
+  v(["You cannot go down. They need you up here.","!back"])]),
+],onEnter=[v(["!set hill_seen","From up here you can see the whole valley. It is full of dust and shouting, and you cannot tell who is who.",
+  "@Exodus 17:11||And it came to pass, when Moses held up his hand, that Israel prevailed: and when he let down his hand, Amalek prevailed."],"!hill_seen")])
+
+# ------------------------------------------------------------------ mount
+g=Ground(50,31,34)
+for y in range(11):
+    half=8+y*1.7
+    for x in range(50):
+        if abs(x-25)<half: g.c[y][x]="^"
+g.box(0,20,3,4,".")
+g.box(5,25,5,3,"~")
+g.box(45,9,3,2,"."); g.box(48,9,1,2,"<"); g.box(49,9,1,2,"^")
+for y in range(9,11):
+    for x in range(44,48): g.c[y][x]="."
+g.put((1,21,"@"),(20,24,"("),(26,20,"M"),(24,21,"J"),(25,14,"&"),(11,13,"1"),(20,13,"2"),(30,13,"3"),(39,13,"4"),
+ (11,26,"U"),(19,25,"B"),(21,26,"F"),(20,26,"{"),(15,19,"I"),(32,22,"H"),(33,22,"?"),(34,22,"+"),(38,18,"Q"),(39,18,"/"),(30,27,"L"),(31,27,"["),(36,26,"7"),(28,20,"G"),(14,23,"Y"),
+ (16,24,"Tu"),(23,27,"Tu"),(34,19,"Tu"),(40,23,"Tu"),(9,18,"Tu"),(28,24,"Tu"),(44,14,"5"),(46,12,"!"),(42,27,"K"),(6,15,"X"),(12,16,"o"),(36,15,"o"),(44,25,"$"),(4,17,"$"),
+ (18,16,"0"),(22,15,"0"),(28,16,"0"),(32,16,"0"),(24,17,"9"),(30,15,"9"),(21,18,"9"))
+matter=lambda n,done: [f"!set m{n}",*done,{"if":["m1","m2","m3"],"do":["That is all three. Go and tell Jethro."]}]
+def bound(at,n):
+    return e(at,"prop","rubble",cond=[f"!b{n}"],script=[
+     v(["You heave the stones up into a pillar as high as your chest. Nobody can say they did not see it.",f"!set b{n}",
+        {"if":["b1","b2","b3","b4"],"do":["That is the last of the four."]}],"prepare"),
+     v(["A heap of loose stones, near the foot of the mountain."])])
+mp("mount","The camp before the mountain",".",g.rows(),[{"if":["third","!covenant"],"is":"storm"},{"is":"day"}],[
+ spot("@"),spot("("),bead(),
+ e("J","npc","jethro","Jethro",[
+  v(["Jethro is packing. He has a long road home, and he looks like a man with one thing less to worry about.","Jethro: He was always the same. He would carry the whole flock if you let him."],"judged"),
+  v(["You tell him about the goat, and the pot, and the jar. He laughs out loud at the goat.",
+     "@Exodus 18:23|Jethro|then thou shalt be able to endure, and all this people shall also go to their place in peace.",
+     "Moses has gone. While you were settling small matters, he has had time to climb the mountain.",
+     "Then you see him, coming down between the rocks, very small, and in no hurry.",
+     "!heart 3","!set judged","Everyone in your party gains 3 heart."],"m1","m2","m3"),
+  v(["@Exodus 18:22|Jethro|every small matter they shall judge: so shall it be easier for thyself, and they shall bear the burden with thee."],"matters"),
+  v(["An old man in the clothes of Midian has ridden in with a woman and two boys. Moses ran to meet them. You have never seen Moses run.",
+     "@Exodus 18:10|Jethro|Blessed be the LORD, who hath delivered you out of the hand of the Egyptians",
+     "That was last night. This morning Moses sat down to settle people's quarrels. It is nearly evening, and the line still goes out of sight.",
+     "!emote J ...",
+     "@Exodus 18:14|Jethro|why sittest thou thyself alone, and all the people stand by thee from morning unto even?",
+     "@Exodus 18:18|Jethro|for this thing is too heavy for thee; thou art not able to perform it thyself alone.",
+     "Moses, who has argued with Pharaoh, does not argue with this.",
+     "@Exodus 18:24||So Moses hearkened to the voice of his father in law, and did all that he had said.",
+     "He chooses people he can trust to take the small matters. Caleb is one. Caleb looks at the length of the line, and then at you.",
+     "Caleb: Three each?","!set matters"])],["!third"]),
+ e("M","npc","moses","Moses",[
+  v(["Moses is telling everyone the same thing.","@Exodus 19:15|Moses|Be ready against the third day"],"prepare"),
+  v([f"@Exodus 19:4|{WORD}|Ye have seen what I did unto the Egyptians, and how I bare you on eagles' wings, and brought you unto myself.",
+     f"@Exodus 19:5|{WORD}|ye shall be a peculiar treasure unto me above all people: for all the earth is mine",
+     "A treasure. They used to count you with the bricks.","!learn ex19_4",
+     "!emote H !","!emote Q !",
+     "@Exodus 19:8|The people|All that the LORD hath spoken we will do.",
+     f"@Exodus 19:10|{WORD}|sanctify them to day and to morrow, and let them wash their clothes",
+     f"@Exodus 19:12|{WORD}|And thou shalt set bounds unto the people round about, saying, Take heed to yourselves, that ye go not up into the mount",
+     "There is a pool in the west for the washing. There are four heaps of stones along the foot of the mountain.","!set prepare"],"judged"),
+  v(["Two people are explaining something to Moses, both at once. He is nodding at each of them in turn."],"!judged")],["!third"]),
+ e("G","npc","woman","Zipporah",[v(["Zipporah: He told me about the sea. I said, start again, and leave nothing out."])],["!third"]),
+ e("H","npc","man","Herdsman",[
+  v(["Herdsman: She walked straight past me. Well. I suppose that is an answer."],"m1"),
+  v(["Herdsman: That is my goat!","Neighbour: That is my goat!","The goat is eating the herdsman's sleeve.",
+     ask("Whose goat is it?",
+      ("Let the goat decide",["You ask them both to step back, and let go of the rope. The goat yawns. Then she trots over to the neighbour, and leans on his knees.",*matter(1,["Herdsman: They do all look alike."])]),
+      ("Cut it in half",["Both men stare at you. So does the goat. Caleb coughs. Perhaps think again."]))],"matters"),
+  v(["Herdsman: We have been in this line since breakfast. So has the goat."])],["!third"]),
+ e("+","npc","man","Neighbour",[v(["Neighbour: I knew her by the ear."],"m1"),v(["Neighbour: Speak to him. I am not speaking to him."])],["!third"]),
+ e("?","npc","goat","Goat",[v(["The goat has no opinion."])],["!third"]),
+ e("Q","npc","woman","Woman with a pot",[
+  v(["Woman with a pot: It leaks a little. So do I, in the mornings."],"m2"),
+  v(["Woman with a pot: I lent her a good pot, and she gave me back a cracked one!","Young mother: It was cracked already! Nearly.",
+     ask("The pot is cracked. Now what?",
+      ("Mend it together",["You find pitch, and a strip of linen. One holds and the other winds. By the time it is dry they are talking about their children.",*matter(2,[])]),
+      ("She must buy a new one",["She turns out her purse. There is one bead in it. Now there are two unhappy women and one cracked pot. Perhaps think again."]))],"matters"),
+  v(["Woman with a pot: Some of us have been waiting since dawn."])],["!third"]),
+ e("/","npc","mother","Young mother",[v(["Young mother: It was a very old pot."])],["!third"]),
+ e("L","npc","child","Boy with a stick",[
+  v(["Boy with a stick: We made the pieces into a road for ants."],"m3"),
+  v(["There is a broken jar on the ground, and two boys looking at the sky.","Boy with a stick: He did it.","Small boy: He did it.",
+     ask("Who broke the jar?",
+      ("Ask who will help clear it up",["Both hands go up at once. It seems they were both rather hoping to be asked.",*matter(3,[])]),
+      ("Shout until somebody owns up",["Now there are two boys crying, and the jar is still broken. Perhaps think again."]))],"matters"),
+  v(["Boy with a stick: We are not doing anything."])],["!third"]),
+ e("[","npc","child","Small boy",[v(["Small boy: It was like that when we got here."])],["!third"]),
+ e("U","prop","basket",script=[
+  v(["Everyone's robes are spread out on the rocks to dry. The whole hillside is the colour of a market."],"washed"),
+  v(["You wade in up to your knees and scrub. The water goes brown, and then red. That is brick dust. It is still coming out, after all this time.",
+     "You wring out your robe, and hold it up. You had no idea it was that colour.","!set washed"],"prepare"),
+  v(["Somebody's washing. Beside it there is a pool, clear and cold."])]),
+ bound("1",1),bound("2",2),bound("3",3),bound("4",4),
+ e("B","npc","mother","Mother",[
+  v(["Mother: I told your father, before you were born, that we would see something one day. I had no idea what I was talking about."],"covenant"),
+  v(["Mother: Hold my hand. Never mind how old you are."],"third"),
+  v(["Mother has laid out clean clothes for everyone. Nobody is hungry tonight, but nobody can sleep.",
+     "!card The third day|In the morning","!set third","!warp mount (",
+     "!effect flash","!effect shake","!emote B !","!emote F !",
+     "@Exodus 19:16||there were thunders and lightnings, and a thick cloud upon the mount, and the voice of the trumpet exceeding loud; so that all the people that was in the camp trembled.",
+     "The ground is moving. It is coming up through the soles of your feet.",
+     "Miriam: {name}. Look at me. Say this with me, and then walk.","!learn ps46_2"],"washed","b1","b2","b3","b4"),
+  v(["Mother: The day after tomorrow. Clean clothes, he said, and nobody is to cross the stones."],"prepare"),
+  v(["Mother: Three months since we left. I keep waking up to go to the brick field."])]),
+ e("F","npc","sister","Tirzah",[v(["Tirzah: I stood still the whole time. The whole time, {name}."],"covenant"),v(["Tirzah has both hands over her ears, and is staring at the mountain with her mouth open."],"third"),v(["Tirzah: It is only a mountain. Why is everybody whispering?"])]),
+ e("{","prop","fire",script=[v(["The fire has burned low."])]),
+ e("I","npc","elder","Zadok",[
+  v(["Zadok takes off his sandals, then and there, and says nothing for some time.","Zadok: Four hundred and thirty years of asking whether anyone had heard us. And somebody had. He was keeping sheep."],"holy"),
+  v(["Zadok: You have been copying the shepherd's marks! I passed two of those on the way, and drew them. Here, have mine.",
+     {"if":["!mark1"],"do":["!give mark 1","!set mark1"]},{"if":["!mark2"],"do":["!give mark 1","!set mark2"]},
+     "Zadok: Moses kept sheep in these hills for forty years, before he ever came back for us. I think they are his.",
+     "Zadok: Look for a third one, over in the east. And then look for a path.","!set zadok_marks"],"!zadok_marks"),
+  v(["Zadok: He came home to this mountain with a flock. Only a rather larger one."])]),
+ e("Y","npc","meri","Meri",[v(["Meri: They said \"all the people\". I asked your mother, does that mean me? She said, who do you think is standing here?"],"covenant"),v(["Meri: In Egypt the gods all have faces. Jackals, and hawks. Here there is only the mountain, and it is looking at me."])],["meri"]),
+ e("7","npc","trader","Trader",[v(["Trader: Even I have washed. Do not look so surprised. Buy something, before my hands start shaking.","!shop sinai"],"prepare"),v(["Trader: The whole camp in one place, and nobody going anywhere. This is the best day of my working life.","!shop sinai"])]),
+ mark(3,"5","The round stone has been set down very carefully."),
+ e("!","npc","man","Officer",[
+  v(["Officer: \"Out of the house of bondage.\" He said it first. Before any of the rules. We were already out."],"covenant"),
+  v(["Officer: I looked back. Then I looked at you, and you had not gone. So."],"third"),
+  v(["Officer: They have asked me to be a ruler of ten. Ten people! I said, what do I count? They said, nothing. You just look after them."],"judged"),
+  v(["Officer: I came over here to be alone. It turns out I do not like it any more."])]),
+ e("0","npc","man","Man of Israel",[v(["He cannot take his eyes off the mountain."])],["third"]),
+ e("9","npc","woman","Woman of Israel",[v(["Her lips are moving. You cannot hear a word over the thunder."],"!covenant"),v(["She is saying the words over, one at a time, so as not to lose any."])],["third"]),
+ e("&","npc","moses","Moses",[
+  v(["Under the hill stand twelve pillars of stone, one for every tribe. Moses is resting his hand on the last of them."],"covenant"),
+  v(["@Exodus 19:17||And Moses brought forth the people out of the camp to meet with God; and they stood at the nether part of the mount.",
+     "!gaze 25,4","!effect shake","!wait 500",
+     "@Exodus 19:18||And mount Sinai was altogether on a smoke, because the LORD descended upon it in fire",
+     "!effect flash","!wait 500","!gaze me","The trumpet goes on, louder and louder, and no one is blowing it. Then everything stops.","!wait 900",
+     "@Exodus 20:1||And God spake all these words, saying,",
+     "@Exodus 20:2||I am the LORD thy God, which have brought thee out of the land of Egypt, out of the house of bondage.",
+     "!learn ex20_2",
+     "@Exodus 20:3||Thou shalt have no other gods before me.",
+     "@Exodus 20:4||Thou shalt not make unto thee any graven image",
+     "@Exodus 20:7||Thou shalt not take the name of the LORD thy God in vain",
+     "@Exodus 20:8||Remember the sabbath day, to keep it holy.",
+     "@Exodus 20:12||Honour thy father and thy mother",
+     "@Exodus 20:13||Thou shalt not kill.",
+     "@Exodus 20:14||Thou shalt not commit adultery.",
+     "@Exodus 20:15||Thou shalt not steal.",
+     "@Exodus 20:16||Thou shalt not bear false witness against thy neighbour.",
+     "@Exodus 20:17||Thou shalt not covet",
+     "!effect shake","!effect flash",
+     "@Exodus 20:18||and when the people saw it, they removed, and stood afar off.",
+     "All round you they are backing away. Every part of you wants to go with them, and cover your face, and not be seen.",
+     "@Exodus 20:20|Moses|Fear not: for God is come to prove you, and that his fear may be before your faces, that ye sin not.",
+     "!learn ex20_20",
+     "!battle hiding",
+     "You take your hands away from your face. You are still here. You were seen the whole time, and you are still here.",
+     "@Exodus 20:21||And the people stood afar off, and Moses drew near unto the thick darkness where God was.",
+     "Days later he comes down, and builds an altar under the hill, and round it he sets up twelve pillars, one for every tribe. Then he reads it all aloud.",
+     "@Exodus 24:7|The people|All that the LORD hath said will we do, and be obedient.",
+     "The officer says it. Meri says it. Zadok says it twice.","!set covenant",
+     "!end"])],["third"]),
+ e("K","wisp","weariness",battle="reph_weary",returns=True,cond=["!third"]),
+ e("X","wisp","doubt",battle="reph_doubt",returns=True,cond=["!third"]),
+ e("<","trigger",under=".",script=[
+  v(["!warp fold @"],"mark>=3"),
+  v(["The rocks close in, and the path divides, and divides again. A shepherd would know the way. A shepherd might have marked it.","!back"])]),
+],pillar=[25,2],changing={str(n):{"flag":f"b{n}","on":"o","off":"."} for n in (1,2,3,4)},
+onEnter=[v(["!set mount_seen","!gaze 25,4","!wait 1200","!gaze me","Nobody told you to stop. The whole camp just did, all together, and looked up."],"!mount_seen")])
+brush("mount",(3,12,5,3),(40,15,3,3),(30,28,6,2),(42,20,5,4))
+
+# ------------------------------------------------------------------ fold
+g=Ground(19,14,35,fill='"',top=3)
+g.box(8,12,3,2,'"'); g.box(8,13,3,1,"x")
+g.put((9,11,"@"),(9,5,"1"),(4,6,"2"),(14,8,"o"),(5,10,"$"),(13,4,"$"),(6,4,"o"),(15,10,"o"))
+mp("fold","The shepherd's hollow",'"',g.rows(),[{"if":["third","!covenant"],"is":"storm"},{"is":"day"}],[
+ spot("@"),bead(),
+ e("1","prop","bush",script=[
+  v(["A thorn bush, and quiet, and grass under your bare feet."],"holy"),
+  v(["A thorn bush. It is green all over. There is nothing strange about it, except that the birds have gone quiet, and so have you.",
+     "Without quite deciding to, you take off your sandals.",
+     f"@Exodus 3:5|{WORD}|put off thy shoes from off thy feet, for the place whereon thou standest is holy ground.",
+     "It was here. One shepherd, with somebody else's sheep, and nobody watching. And this was said to him:",
+     f"@Exodus 3:12|{WORD}|When thou hast brought forth the people out of Egypt, ye shall serve God upon this mountain.",
+     "!wait 500","You turn round. Between the rocks you can see the tents, right to the edge of the desert. All of them. All of you.",
+     "!learn ps121_2","!heart 4","!set holy","Your courage grows. Everyone in your party gains 4 heart."])]),
+ e("2","prop","basket",script=[v(["An old wool basket, bleached white, with a bird's nest in it. It has been here a very long time."])]),
+ e("x","trigger",under='"',script=[v(["!warp mount ]"])]),
+],onEnter=[v(["!set fold","The path squeezes between two rocks, and opens. Grass. You can hear bees."],"!fold")])
+m=M("mount"); put_at("mount",46,10,"]","."); m["entities"].append(spot("]"))
+# out of Elim, once the night by the fire is over
+for y in (13,14):
+    assert M("elim")["rows"][y][34] in '."v'
+    put_at("elim",35,y,">","^")
+also("elim",e(">","trigger",under=".",script=[
+ v(["!card Chapter 6|What Is It?","@Exodus 16:1||And they took their journey from Elim","!warp sin @"],"done"),
+ v(["The pillar is still standing over Elim. There is no hurry.","!back"])]))
+
 place={"home":("home",12,30,[]),"store":("home",12,30,[]),"oldhouse":("cave",12,30,[]),"vault":("cave",12,30,[]),
  "goshen":("goshen",12,30,[["dove",4],["stork",3],["fox",2]]),
  "road":("road",27,46,[["ass",3],["fox",3],["dove",1]]),
  "shore":("night",42,40,[["raven",3],["coney",2]]),
  "seabed":("sea",50,46,[]),
- "farshore":("song",57,52,[["stork",3],["raven",2],["coney",2]]),
- "shur":("desert",66,68,[["ostrich",3],["ass",2],["ibex",3],["raven",1]]),
- "hollow":("cave",66,68,[]),
- "marah":("desert",77,58,[["ibex",2],["coney",3],["hind",3]]),
- "elim":("elim",89,74,[["hind",2],["dove",2],["stork",2]]),
- "wilds":("elim",89,74,[["eagle",1],["hind",2],["ibex",2],["ostrich",2],["ass",2],["fox",2],["raven",2],["coney",2],["stork",2],["dove",2]])}
+ "farshore":("song",57,30,[["stork",3],["raven",2],["coney",2]]),
+ "shur":("desert",69,18,[["ostrich",3],["ass",2],["ibex",3],["raven",1]]),
+ "hollow":("cave",69,18,[]),
+ "marah":("desert",87,26,[["ibex",2],["coney",3],["hind",3]]),
+ "elim":("elim",73,41,[["hind",2],["dove",2],["stork",2]]),
+ "wilds":("elim",73,41,[["eagle",1],["hind",2],["ibex",2],["ostrich",2],["ass",2],["fox",2],["raven",2],["coney",2],["stork",2],["dove",2]]),
+ "sin":("desert",88,54,[["quail",4],["ostrich",1],["fox",2],["raven",1]]),
+ "rephidim":("desert",68,63,[["camel",3],["coney",2],["ibex",2],["quail",1]]),
+ "hill":("night",68,63,[]),
+ "mount":("mount",84,80,[["lion",1],["eagle",1],["ibex",2],["hind",2],["camel",1]]),
+ "fold":("cave",84,80,[])}
 for m in maps:
     m["music"],x,y,w=place[m["id"]]; m["at"]=[x,y]
     if w: m["wild"]=w
@@ -717,6 +1114,10 @@ items={
  "hyssop":it("Hyssop","A good bunch, tied with a reed."),"bread":it("Unleavened bread","Baked flat, in haste."),
  "goat":it("Lost goat","She is following you, for now."),"tree":it("The tree","Caleb has the thick end."),
  "water":it("Full waterskin","Somebody will be glad of it."),
+ "manna":it("Manna","White, like coriander seed. An omer for each of you."),
+ "mark":it("Shepherd's marks","A crook, copied from old heaps of stones. They seem to lead somewhere."),
+ "flatstone":it("The flat stone","Caleb has the other end."),
+ "wafer":it("Manna cakes","Like wafers made with honey. Everyone gets back 14 heart.","remedy",remedy={"heart":14,"everyone":True}),
  "figcake":it("Fig cake","Restores 16 heart to whoever eats it.","remedy",price=3,remedy={"heart":16}),
  "honey":it("Honeycomb","Shared round. Everyone gets back 10 heart.","remedy",price=6,remedy={"heart":10,"everyone":True}),
  "mint":it("Mint water","Restores 5 Spirit.","remedy",price=4,remedy={"spirit":5}),
@@ -727,12 +1128,15 @@ items={
  "fish":it("Dried fish","For birds with long beaks or sharp ones.","food",price=2),
  "sandals":it("Good sandals","You start each battle with 2 more Spirit.","gear",price=14,spirit=2),
  "cloak":it("Thick cloaks","Everyone in your party has 4 more heart.","gear",price=14,heart=4),
+ "belt":it("Woven belts","Everyone in your party has 6 more heart.","gear",price=22,heart=6),
+ "lamp":it("Oil lamp","You start each battle with 2 more Spirit.","gear",price=22,spirit=2),
  "staff":it("Almond staff","Every verse you speak lands a little harder.","gear",price=20,force=1.1),
 }
 shops={
  "goshen":{"name":"The potter's store","hello":"Everything on the shelves is for sale. The shelves are not.","goods":["figcake","mint","barley","greens","fish"]},
  "caravan":{"name":"The caravan trader","hello":"Look with your eyes. Then pay with your beads.","goods":["figcake","honey","mint","balm","barley","greens","figs","fish","sandals"]},
  "elim":{"name":"The trader at Elim","hello":"Shade, water and good prices. Well, shade and water.","goods":["figcake","honey","mint","balm","barley","greens","figs","fish","sandals","cloak","staff"]},
+ "sinai":{"name":"The trader at the mountain","hello":"Everything must go. I have a feeling about tomorrow.","goods":["figcake","honey","mint","balm","barley","greens","figs","fish","sandals","cloak","belt","lamp","staff"]},
 }
 def cr(id,name,home,likes,shy,help,ref,words,about):
     return {"id":id,"name":name,"home":home,"likes":likes,"shy":shy,"help":help,"ref":ref,"words":words,"about":about}
@@ -747,10 +1151,34 @@ creatures=[
  cr("ibex","Wild goat","High hills","greens",.6,["High refuge","ward",4,3],"Psalm 104:18","The high hills are a refuge for the wild goats","An ibex. It stands on ledges no wider than your hand, and seems to enjoy it."),
  cr("hind","Hind","Marah and Elim","greens",.8,["Sure feet","heal",8,3],"Psalm 18:33","He maketh my feet like hinds' feet, and setteth me upon my high places.","A female deer. She places each back foot exactly where the front foot stood."),
  cr("eagle","Eagle","The wild palms","fish",1,["On the wing","grip",22,6],"Exodus 19:4","how I bare you on eagles' wings, and brought you unto myself.","Hardly anyone has ever stood near one. It lets very few people try."),
+ cr("quail","Quail","The wilderness of Sin","barley",.3,["Bread at evening","heal",10,3],"Psalm 105:40","The people asked, and he brought quails","Quails cross the whole sea in one flight, and land so tired that you can walk right up to them."),
+ cr("camel","Camel","Rephidim","greens",.5,["Long patience","ward",4,3],"Genesis 24:19","I will draw water for thy camels also, until they have done drinking.","It can go for days without water, and then drink a whole trough. It never hurries for anybody."),
+ cr("lion","Young lion","The mountain","fish",1,["Roar","grip",26,7],"Psalm 104:21","The young lions roar after their prey, and seek their meat from God.","There were lions in these lands once. Very few people have sat down beside one, and got up again."),
 ]
 
 goals=[
- (["done"],"The Wilderness of Sin lies ahead"),
+ (["covenant"],"Rest by the mountain. The next part of the road is still ahead"),
+ (["third"],"Go to Moses at the foot of the mountain"),
+ (["washed","b1","b2","b3","b4"],"Everything is ready: go to Mother, and sleep"),
+ (["prepare"],"Wash your clothes, and raise the four stones"),
+ (["judged"],"Hear what Moses has brought down"),
+ (["m1","m2","m3"],"Tell Jethro how it went"),
+ (["matters"],"Settle three small matters around the camp"),
+ (["mount_seen"],"Meet the visitor sitting near Moses"),
+ (["hill_done"],"Follow the pillar east to the mountain"),
+ (["flatstone>=1"],"Bring the flat stone to Moses"),
+ (["hill_seen"],"Find Moses a stone to sit on"),
+ (["amalek"],"Climb the hill to Moses"),
+ (["rock_go"],"Go with the elders to the rock in the east"),
+ (["massah"],"Fetch three elders from around the camp"),
+ (["reph_seen"],"Get to Moses through the angry crowd"),
+ (["rested"],"Follow the pillar east out of the wilderness of Sin"),
+ (["measured"],"See what the officer is hiding"),
+ (["dew","manna>=4"],"Take the manna to Mother"),
+ (["dew"],"Gather four handfuls of manna"),
+ (["quails"],"Eat with Mother by the fire"),
+ (["sin_seen"],"Go to Moses: the whole camp is shouting"),
+ (["done"],"Follow the pillar east, out of Elim"),
  (["looked_back"],"Stand against the glow in the west: go to the fire"),
  (["sweet","promise"],"Help around the camp, then rest by the fire"),
  (["elim_seen"],"Look around Elim, and speak with Moses"),
@@ -781,10 +1209,31 @@ for m in maps:
     if m["id"]=="shore": m["onEnter"][0]["do"].insert(0,"!set shore_seen")
     if m["id"]=="marah": m["onEnter"]=[v(["!set marah_seen","The first people to reach the water spit it out. The word goes back through the crowd: bitter. Marah."],"!marah_seen")]
     if m["id"]=="elim": m["onEnter"]=[v(["!set elim_seen","Green. You had almost forgotten the colour."],"!elim_seen")]
-goals=[g for g in goals if g[0]!=["sweet","!promise"]]; goals.insert(4,(["sweet"],"Follow the pillar east to Elim"))
+goals=[g for g in goals if g[0]!=["sweet","!promise"]]; goals.insert(next(i for i,g in enumerate(goals) if g[0]==["elim_seen"])+1,(["sweet"],"Follow the pillar east to Elim"))
 # spots named s are called @ on some maps
 # Where each goal points: "map marker", then any flags it depends on.
 TO={
+ "Go to Moses at the foot of the mountain":["mount &"],
+ "Everything is ready: go to Mother, and sleep":["mount B"],
+ "Wash your clothes, and raise the four stones":["mount U !washed"]+["mount %d !b%d"%(n,n) for n in (1,2,3,4)],
+ "Hear what Moses has brought down":["mount M"],
+ "Tell Jethro how it went":["mount J"],
+ "Settle three small matters around the camp":["mount H !m1","mount Q !m2","mount L !m3"],
+ "Meet the visitor sitting near Moses":["mount J"],
+ "Follow the pillar east to the mountain":["mount J"],
+ "Bring the flat stone to Moses":["hill M"],
+ "Find Moses a stone to sit on":["hill 3"],
+ "Climb the hill to Moses":["hill M"],
+ "Go with the elders to the rock in the east":["rephidim &"],
+ "Fetch three elders from around the camp":["rephidim 1 !e1","rephidim 2 !e2","rephidim 3 !e3"],
+ "Get to Moses through the angry crowd":["rephidim M"],
+ "Follow the pillar east out of the wilderness of Sin":["rephidim M"],
+ "See what the officer is hiding":["sin G"],
+ "Take the manna to Mother":["sin B"],
+ "Gather four handfuls of manna":["sin *"],
+ "Eat with Mother by the fire":["sin B"],
+ "Go to Moses: the whole camp is shouting":["sin M"],
+ "Follow the pillar east, out of Elim":["sin M"],
  "Stand against the glow in the west: go to the fire":["elim f"],
  "Help around the camp, then rest by the fire":["elim %d !cup%d water>=1"%(n,n) for n in (1,2,3,4)]+["elim S !cup%d !water>=1"%n for n in (1,2,3,4)]+["elim f cup1 cup2 cup3 cup4"],
  "Look around Elim, and speak with Moses":["elim M"],

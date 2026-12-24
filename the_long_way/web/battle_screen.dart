@@ -62,7 +62,9 @@ class BattleScreen {
   String light = '#ffd98a';
 
   void open() {
-    sound.tune(encounter.trials.contains('longing') ? 'boss' : 'battle');
+    sound.tune(
+      encounter.trials.any((t) => content.trials[t]!.boss) ? 'boss' : 'battle',
+    );
     show(
       el('main', 'battle', [
         canvas,

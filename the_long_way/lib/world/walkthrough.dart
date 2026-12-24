@@ -23,7 +23,15 @@ const walkthrough = [
   'marah G', 'marah N', 'marah 3', 'marah M', 'marah x', //
   'elim M', 'elim Q', 'elim Z', 'elim w', 'wilds 5', 'wilds x', 'elim I', //
   'elim S', 'elim 1', 'elim S', 'elim 2', 'elim S', 'elim 3', 'elim S',
-  'elim 4', 'elim f',
+  'elim 4', 'elim f', 'elim >', //
+  'sin M', 'sin I', 'sin 5', 'sin B', 'sin * 0', 'sin * 1', 'sin * 2',
+  'sin * 3', 'sin B', 'sin G', 'sin x', //
+  'rephidim M', 'rephidim 1', 'rephidim 2', 'rephidim 3', 'rephidim 8',
+  'rephidim &', 'rephidim J', 'rephidim <', //
+  'hill M', 'hill 3', 'hill M', 'hill x', 'rephidim +', 'rephidim x', //
+  'mount J', 'mount H', 'mount Q', 'mount L', 'mount J', 'mount M',
+  'mount U', 'mount 1', 'mount 2', 'mount 3', 'mount 4', 'mount 5',
+  'mount <', 'fold 1', 'fold x', 'mount I', 'mount 7', 'mount B', 'mount &',
 ];
 
 const walkthroughAnswers = {
@@ -33,6 +41,10 @@ const walkthroughAnswers = {
   'Come and sit with us tonight',
   'Give it to them',
   'Rest here',
+  'Eat them, and trust tomorrow',
+  'Let the goat decide',
+  'Mend it together',
+  'Ask who will help clear it up',
 };
 
 /// The next direction to walk to reach or face [marker], or null when there.

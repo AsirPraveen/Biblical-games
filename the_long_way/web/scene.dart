@@ -60,10 +60,11 @@ class Backdrop {
     this.indoors = false,
     this.palms = false,
     this.reeds = false,
+    this.mount = false,
   });
   final List<String> sky;
   final String far, near, sand, sandDark;
-  final bool night, water, pool, camp, pillar, indoors, palms, reeds;
+  final bool night, water, pool, camp, pillar, indoors, palms, reeds, mount;
 }
 
 const backdrops = {
@@ -141,6 +142,23 @@ const backdrops = {
     '#e3b877',
     '#c9985c',
     pool: true,
+  ),
+  'desert': Backdrop(
+    ['#5fa3c4', '#86bccb', '#aed0cc', '#d6dfc2', '#f3e3b4'],
+    '#c07f58',
+    '#a0664a',
+    '#e0b074',
+    '#c4905a',
+  ),
+  'mount': Backdrop(
+    ['#1a1430', '#2c1f42', '#452b54', '#683a5a', '#94505a'],
+    '#2f2140',
+    '#241a34',
+    '#8a6660',
+    '#6b4c50',
+    night: true,
+    pillar: false,
+    mount: true,
   ),
   'dusk': Backdrop(
     ['#3a2a63', '#6b3a70', '#a34d6b', '#d56d5a', '#f2a65a'],
@@ -480,7 +498,7 @@ class Scene {
     for (final (i, a) in trials.indexed) {
       a
         ..x = w * (trials.length == 1 ? .73 : .6 + i * .23)
-        ..y = trials.length == 1 ? 91 : 86 + i * 5;
+        ..y = trials.length == 1 ? 81 : 78 + i * 4;
     }
     _pen = pen(_still);
     _paint();
@@ -501,7 +519,10 @@ class Scene {
   (double, double) trialHead(int i) =>
       (trials[i].x / sceneW, (trials[i].y - _height(i)) / sceneH);
   double _height(int i) => switch (trialIds[i]) {
-    'longing' => 74,
+    'longing' || 'hiding' => 74,
+    'hoarding' => 46,
+    'doubt' => 54,
+    'weariness' => 42,
     'fear' => 56,
     'craving' => 44,
     'hopelessness' => 50,
@@ -588,7 +609,7 @@ class Scene {
         }
       }
     }
-    if (look.night) {
+    if (look.night && !look.mount) {
       // A thin moon.
       final mx = sceneW * .93;
       for (var y = -8; y <= 8; y++) {
@@ -596,7 +617,7 @@ class Scene {
         final cut = sqrt(max(0, 60 - (y - 1) * (y - 1))) - 4;
         _r('#f3e7cd', mx + cut, 20 + y, max(0, w - cut), 1);
       }
-    } else if (!look.indoors) {
+    } else if (!look.indoors && !look.mount) {
       final sx = sceneW * .84;
       for (final (r, a) in [(26, .1), (18, .16), (11, .9)]) {
         _pen.globalAlpha = a;
@@ -644,6 +665,29 @@ class Scene {
         _r(slope(look.near, cos(x / 38 + 4) * .3), x, b, 1, 3 + x % 2);
         if (b < _ground) {
           _r(mix(look.near, '#fff0c8', look.night ? .14 : .28), x, b, 1, 1);
+        }
+      }
+      if (look.mount) {
+        // The mountain, filling half the sky.
+        final mid = sceneW * .2;
+        for (var y = 6; y < _ground; y++) {
+          final half = 12 + (y - 6) * 2.1;
+          for (var x = -half; x < half; x++) {
+            final rough = sin(x * .23 + y * .31) + sin(x * .11 - y * .17);
+            final edge = half - x.abs() + rough * 2;
+            if (edge < 0) continue;
+            _r(
+              edge < 2 && x < 0
+                  ? '#c06a4a'
+                  : rough > .9
+                  ? '#5a3a4c'
+                  : (x < rough * 9 ? '#3c2740' : '#1c1228'),
+              mid + x,
+              y,
+              1,
+              1,
+            );
+          }
         }
       }
       if (look.camp) {
@@ -724,13 +768,13 @@ class Scene {
 
   void _backdrop() {
     ctx.drawImage(_still, 0, 0);
-    if (look.night) {
+    if (look.night && !look.mount) {
       for (var i = 0; i < 70; i++) {
         if (sin(_t * 1.5 + i * 2.4) < -.7) continue;
         final x = (i * 97 + i * i * 13) % sceneW, y = (i * i * 7 + i * 3) % 58;
         _r(i % 9 == 0 ? '#ffd98a' : '#e9dff0', x, y, i % 11 == 0 ? 2 : 1, 1);
       }
-    } else if (!look.indoors) {
+    } else if (!look.indoors && !look.mount) {
       for (var i = 0; i < 4; i++) {
         final x = (_t * (2 + i) + i * 131) % (sceneW + 90) - 60;
         final y = 8 + i * 11;
@@ -742,6 +786,7 @@ class Scene {
       }
     }
     if (look.pillar) _pillar();
+    if (look.mount) _mountain();
     if (look.indoors) {
       _lamp();
     } else if (look.water) {
@@ -799,6 +844,36 @@ class Scene {
       (x - 20 + shiver).round(),
       (y - hop).round(),
     );
+    ctx.globalAlpha = 1;
+  }
+
+  /// Exodus 19:18: fire on the mountain, and smoke like a furnace.
+  void _mountain() {
+    final mid = sceneW * .2;
+    for (var y = 0; y < 16; y++) {
+      final w = 6 + y * 2.2 + sin(_t * 7 + y) * 3;
+      ctx.globalAlpha = .8;
+      _r('#c9533f', mid - w / 2 + sin(_t * 3 + y / 3) * 2, y, w.round(), 1);
+      _r('#ffb45a', mid - w / 4 + sin(_t * 3 + y / 3) * 2, y, w ~/ 2, 1);
+    }
+    for (var i = 0; i < 30; i++) {
+      final life = (_t * .12 + i / 30) % 1, side = (i * 37 % 100) / 50 - 1;
+      final x = mid + side * (14 + life * 120) + sin(_t + i) * 3;
+      final w = (14 + life * 40).round();
+      ctx.globalAlpha = .34 * sin(life * pi);
+      _r('#54465f', x - w / 2, 22 - life * 16, w, 6);
+      _r('#6d5b74', x - w / 3, 19 - life * 16, w ~/ 2, 4);
+    }
+    // A far fork of lightning, now and then. It never fills the sky.
+    final beat = _t % 5;
+    if (beat < .22 && !_quiet) {
+      var x = mid + ((_t ~/ 5) * 71 % 160) - 80;
+      ctx.globalAlpha = .9;
+      for (var y = 0; y < _ground - 14; y += 3) {
+        x += ((y * 7 + (_t ~/ 5) * 13) % 7) - 3;
+        _r('#f2eaff', x, y, 2, 3);
+      }
+    }
     ctx.globalAlpha = 1;
   }
 
@@ -966,7 +1041,10 @@ class Scene {
     final id = trialIds[i];
     final h = _height(i);
     final halfW = switch (id) {
-      'longing' => 34.0,
+      'longing' || 'hiding' => 34.0,
+      'hoarding' => 27.0,
+      'doubt' => 15.0,
+      'weariness' => 32.0,
       'craving' => 24.0,
       'fear' => 17.0,
       'hopelessness' => 28.0,
@@ -977,6 +1055,14 @@ class Scene {
       'grumbling' => ('#a3b07a', '#64744f', '#3b4838'),
       'craving' => ('#f0a45c', '#b8483a', '#6e2436'),
       'hopelessness' => ('#8ea3ad', '#546874', '#2c3844'),
+      'hoarding' => ('#ecc95a', '#9a6f28', '#4f3417'),
+      'doubt' => ('#a9d6d6', '#3f7580', '#173640'),
+      'weariness' => ('#cfa8bc', '#7f5a72', '#432c42'),
+      'hiding' => switch (mask) {
+        0 => ('#e0b0a0', '#8a4a58', '#3d1f36'),
+        1 => ('#a9a0cf', '#554a86', '#241d45'),
+        _ => ('#b8a48c', '#6b5242', '#33241f'),
+      },
       _ => switch (mask) {
         0 => ('#ffe2a0', '#e0a040', '#9c5a30'),
         1 => ('#c8b0a8', '#7a5a68', '#3d2a40'),
@@ -996,6 +1082,8 @@ class Scene {
       final wave = sin(y / 4 + _t * 4 + i) * 1.6;
       var w = sqrt(max(0, 1 - pow(v, id == 'fear' ? 4 : 2))) * halfW;
       if (id == 'fear') w *= 0.62 + 0.38 * v.abs();
+      if (id == 'doubt') w *= .75 + .4 * sin(v * 2.6 + _t).abs();
+      if (id == 'weariness') w *= .72 + .5 * max(0, v);
       if (id == 'grumbling') w += sin(y * .9 + _t * 2) * 1.5;
       for (var x = -w; x < w; x += 1) {
         if (v > .45 && sin(x * .9 + _t * 5) > 1.5 - v * 1.4) {
@@ -1066,6 +1154,88 @@ class Scene {
         for (var k = 0; k < 7; k++) {
           _r('#ffe9c8', x - 14 + k * 4, y - 5, 2, 3);
           _r('#ffe9c8', x - 12 + k * 4, y - 8 + gape, 2, 3);
+        }
+      case 'hoarding':
+        // Arms wrapped round more jars than it can hold.
+        eye(-11, -13, 5, 5, '#fff0b8', '#3a2410');
+        eye(4, -13, 5, 5, '#fff0b8', '#3a2410');
+        _r('#2a1a0e', x - 6, y - 4, 10, 2);
+        for (final (dx, dy) in [
+          (-17, 4),
+          (-6, 1),
+          (6, 4),
+          (-11, 11),
+          (1, 11),
+        ]) {
+          _r('#c9784a', x + dx, y + dy, 9, 9);
+          _r('#e8a06a', x + dx, y + dy, 3, 8);
+          _r('#8a4a30', x + dx + 1, y + dy - 2, 7, 2);
+          _r('#fffdf2', x + dx + 2, y + dy - 3, 5, 1);
+        }
+        final hug = sin(_t * 2) * 1.5;
+        _r('#ecc95a', x - 24 + hug, y + 8, 14, 4);
+        _r('#ecc95a', x + 10 - hug, y + 8, 14, 4);
+      case 'doubt':
+        // One eye open, one eye half shut, and a mark that is never finished.
+        eye(-8, -15, 6, 7, '#eafcff', '#123038');
+        eye(3, -12, 6, 3, '#eafcff', '#123038');
+        final sway = sin(_t * 1.6) * 2;
+        for (final (dx, dy, w, h) in [
+          (-4, 0, 8, 2), (3, 1, 3, 5), (-1, 5, 5, 2), (-1, 6, 3, 4), //
+        ]) {
+          _r('#bfeaf0', x + dx + sway, y + dy, w, h);
+        }
+        if (sin(_t * 2.2) > -.4) _r('#bfeaf0', x - 1 + sway, y + 13, 3, 3);
+      case 'weariness':
+        // Folded over itself, with lids it cannot lift.
+        for (final dx in [-14, 5]) {
+          _r('#f0dbe6', x + dx, y - 6, 9, 4);
+          _r('#7f5a72', x + dx - 1, y - 7, 11, 3);
+          _r('#432c42', x + dx, y - 2, 9, 1);
+        }
+        _r('#2a1a2a', x - 4, y + 4, 8 + sin(_t * 1.2) * 2, 3);
+        for (final (i, side) in [-1, 1].indexed) {
+          for (var k = 0; k < 14; k++) {
+            _r('#cfa8bc', x + side * (20 + k * .3), y - 4 + k + i, 4, 1);
+          }
+        }
+      case 'hiding':
+        if (mask == 0) {
+          // Broken ground, and wide eyes over it.
+          eye(-14, -20, 9, 9, '#fff4ea', '#3d1f36');
+          eye(4, -20, 9, 9, '#fff4ea', '#3d1f36');
+          _r('#1f0f1c', x - 5, y - 6, 8, 5 + sin(_t * 6) * 2);
+          for (var k = 0; k < 5; k++) {
+            final jump = sin(_t * 9 + k * 2) * 2;
+            _r('#b98a78', x - 26 + k * 11, y + 8 + jump, 9, 7);
+            _r('#6b4448', x - 26 + k * 11, y + 14 + jump, 9, 3);
+          }
+        } else if (mask == 1) {
+          // A cloak held up in both hands, one eye at the gap.
+          for (var k = 0; k < 9; k++) {
+            _r(
+              k.isEven ? '#7a6cb4' : '#5f5398',
+              x - 27 + k * 6 + sin(_t * 2 + k),
+              y - 22,
+              5,
+              44,
+            );
+          }
+          _r('#14102a', x - 2, y - 18, 8, 13);
+          eye(-1, -14, 6, 5, '#f4efff', '#241d45');
+          _r('#d9b8c8', x - 7, y - 12, 5, 7);
+          _r('#d9b8c8', x + 6, y - 12, 5, 7);
+        } else {
+          // A shut door, with light coming in underneath.
+          _r('#8a6a4c', x - 17, y - 27, 34, 52);
+          for (var k = 0; k < 4; k++) {
+            _r('#6b4f38', x - 16 + k * 8, y - 25, 7, 49);
+          }
+          _r('#3a2a20', x - 17, y - 14, 34, 3);
+          _r('#3a2a20', x - 17, y + 10, 34, 3);
+          _r('#d9a441', x + 9, y - 3, 4, 5);
+          ctx.globalAlpha *= .7 + sin(_t * 3) * .3;
+          _r('#ffe9a8', x - 16, y + 24, 32, 2);
         }
       case _:
         if (mask == 0) {

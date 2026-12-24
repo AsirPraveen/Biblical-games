@@ -248,6 +248,31 @@ const looks = {
     beard: '#2f2028',
     cloth: '#d2603f',
   ),
+  'joshua': Look(
+    robe: '#a8643a',
+    fold: '#7f4830',
+    head: 'band',
+    trim: '#3f6f8f',
+    beard: '#2f1f26',
+    long: false,
+    staff: true,
+  ),
+  'hur': Look(
+    robe: '#5f6f4a',
+    fold: '#465437',
+    head: 'wrap',
+    beard: '#7a6a62',
+    cloth: '#c9a45e',
+  ),
+  'jethro': Look(
+    robe: '#3f5f7a',
+    fold: '#2d465e',
+    head: 'wrap',
+    beard: '#f3efe8',
+    hair: '#f3efe8',
+    cloth: '#b5533c',
+    staff: true,
+  ),
   'taskmaster': Look(
     robe: '#f0e8d8',
     fold: '#cfc3ab',
@@ -726,6 +751,44 @@ const beasts = {
     beak: '#e8b84f',
     wing: '#6b4229',
   ),
+  'quail': Beast(
+    '#b08a5a',
+    '#7f6040',
+    '#ead6ae', //
+    bird: true,
+    legs: 1.6,
+    neck: .6,
+    body: 3.8,
+    deep: 3,
+    tail: 1,
+    leg: '#c98a5a',
+    beak: '#4a3a38',
+    wing: '#8f6c45',
+  ),
+  'camel': Beast(
+    '#d0a066',
+    '#a5784a',
+    '#e6c492', //
+    legs: 7,
+    neck: 4.4,
+    body: 5.2,
+    deep: 2.8,
+    ears: 1,
+    tail: 2,
+    horns: 'hump',
+  ),
+  'lion': Beast(
+    '#d9a04e',
+    '#a8743a',
+    '#f0cf94', //
+    legs: 4.6,
+    neck: 1.4,
+    body: 5.4,
+    deep: 2.8,
+    ears: 1,
+    tail: 5,
+    horns: 'mane',
+  ),
   'fox': Beast(
     '#e0a864',
     '#b57c42',
@@ -835,6 +898,11 @@ Pix _beast(Beast b, double size, int f) {
       ..blob(cx - k * .8, cy - k * .3, b.body * .72 * k, b.deep * .6 * k, wing)
       ..blob(cx - k * 3, cy + k * .3, b.body * .4 * k, b.deep * .35 * k, wing);
   }
+  if (b.horns == 'hump') {
+    p
+      ..blob(cx - k * .6, cy - b.deep * k * .9, 2.6 * k, 2.6 * k, b.coat)
+      ..blob(cx - k * .9, cy - b.deep * k * 1.2, 1.6 * k, 1.4 * k, b.belly);
+  }
   // Neck and head.
   final hx = cx + (b.body - .4 + b.neck * (b.bird ? .15 : .5)) * k;
   final hy = cy - (b.deep * .5 + b.neck) * k;
@@ -848,6 +916,11 @@ Pix _beast(Beast b, double size, int f) {
       thick * k,
       b.bird && b.neck > 6 ? b.beak : b.coat,
     );
+  }
+  if (b.horns == 'mane') {
+    p
+      ..blob(hx - k * .9, hy + k * .5, 3.5 * k, 3.7 * k, '#7a4426')
+      ..blob(hx - k * .6, hy + k * .3, 2.8 * k, 3 * k, '#9c5c30');
   }
   final face = b.bird && b.neck > 6 ? b.beak : b.coat;
   p.blob(hx, hy, (b.bird ? 1.7 : 2) * k, (b.bird ? 1.6 : 1.7) * k, face);
@@ -1018,6 +1091,70 @@ Pix? _thing(String look, int f) {
           ..box(6, 14, 1, 2, cut)
           ..box(9, 14, 1, 2, cut)
           ..box(11, 9, 1, 7, cut);
+      }
+    case 'manna':
+      for (final (x, y) in [
+        (4, 14), (7, 16), (9, 13), (12, 15), (14, 13), (6, 12), (11, 17), //
+      ]) {
+        p
+          ..dot(x + 1, y + 1, '#a58f78')
+          ..box(x, y, 2, 1, '#fffdf2')
+          ..dot(x, y + 1, '#e8e2d0');
+      }
+      return p;
+    case 'cairn':
+      p
+        ..blob(9, 16, 6, 2, '#9c826c')
+        ..blob(9, 13, 5, 1.6, '#b59a82')
+        ..blob(9, 10, 4, 1.4, '#a38a74')
+        ..blob(9, 6, 2.6, 2.6, '#cdb79c')
+        ..box(8, 5, 1, 4, '#5e4a44')
+        ..box(9, 4, 2, 1, '#5e4a44')
+        ..dot(10, 5, '#5e4a44');
+    case 'rubble':
+      p
+        ..blob(5, 16, 3, 2, '#9c826c')
+        ..blob(11, 16, 4, 2.4, '#8a705c')
+        ..blob(8, 13, 3, 2, '#bda28a');
+    case 'roundstone':
+      p
+        ..blob(9, 12, 5.5, 5, '#9c826c')
+        ..blob(8, 10, 3.4, 2.6, '#bda28a');
+    case 'flatstone':
+      p
+        ..box(2, 11, 14, 5, '#a38a74')
+        ..box(2, 10, 14, 2, '#d1b99c')
+        ..box(3, 16, 12, 1, '#75604f');
+    case 'altar':
+      for (final (x, y, w) in [
+        (2, 14, 7),
+        (9, 14, 7),
+        (3, 10, 5),
+        (8, 10, 7),
+        (4, 6, 6),
+        (10, 6, 4), //
+      ]) {
+        p
+          ..box(x, y, w, 4, '#8f7868')
+          ..box(x, y, w - 1, 3, '#b59c86')
+          ..box(x, y, w - 1, 1, '#d1b99c');
+      }
+    case 'basket':
+      p
+        ..blob(9, 14, 6.5, 4, '#b98f4e')
+        ..box(4, 13, 11, 1, '#8a6434')
+        ..box(4, 16, 10, 1, '#8a6434')
+        ..blob(9, 10, 6, 2, '#ecdcb9')
+        ..box(5, 9, 4, 1, '#b5533c')
+        ..box(10, 10, 3, 1, '#4a6fa5');
+    case 'bush':
+      p
+        ..box(8, 13, 2, 5, '#6b4530')
+        ..blob(9, 9, 7, 5, '#3f6a3c')
+        ..blob(7, 7, 5, 3.4, '#5d8a4a')
+        ..blob(12, 8, 3, 2.6, '#6d9a4c');
+      for (final (x, y) in [(5, 6), (9, 5), (13, 8), (7, 10), (11, 11)]) {
+        p.dot(x, y, '#f7ecc8');
       }
     case 'hatch':
       p
@@ -1388,6 +1525,79 @@ final _tall = <String, (HTMLCanvasElement, int)>{};
   return null;
 }
 
+final _great = <String, HTMLCanvasElement>{};
+
+/// Mount Sinai, seen from the camp: bare red rock, lit from the left.
+HTMLCanvasElement mountain() => _great.putIfAbsent('mountain', () {
+  const w = 470, h = 134;
+  final canvas = _canvas(w, h), ctx = pen(canvas);
+  double ridge(double x) {
+    final d = (x - w / 2).abs() / (w / 2);
+    final crag = sin(x * .19) * 3 + sin(x * .083 + 2) * 6 + sin(x * .41) * 1.6;
+    // A steep crown, then two broad shoulders.
+    final up = d < .12
+        ? 1 - d * 1.6
+        : d < .42
+        ? .81 - (d - .12) * 1.3
+        : .42 - (d - .42) * .72;
+    return h - up * h + crag * min(1, d * 7) + 3;
+  }
+
+  const lit = ['#e0a878', '#cf9264', '#bd7f56', '#a96c4b'];
+  const dim = ['#94593f', '#7f4a38', '#6b3d33', '#58322f'];
+  for (var x = 0; x < w; x++) {
+    final top = ridge(x + 0.0);
+    for (var y = top.ceil(); y < h; y++) {
+      final deep = y - top;
+      // Gullies run down from the crown and spread apart.
+      final fan = (x - w / 2) / (18 + y * .95);
+      final fold =
+          sin(fan * 9 + sin(y * .07) * .8) + sin(fan * 23 + y * .03) * .5;
+      final slope = ridge(x + 3.0) - ridge(x - 3.0);
+      final light = fold * .9 - slope * .13 - (x > w / 2 ? .5 : -.4);
+      final grain = ((x * 7 + y * 13) ^ (x * y)) % 11 / 11 - .5;
+      final band = (y + (sin(x * .05) * 4).round()) % 17 < 2 ? .5 : 0;
+      final level = light + grain * .55 - band;
+      final ramp = level > .1 ? lit : dim;
+      final at = level > .1
+          ? 3 - (level * 2.2).floor()
+          : (-level * 2.2).floor();
+      ctx.fillStyle = (deep < 1.5 ? '#f3cf9e' : ramp[at.clamp(0, 3)]).toJS;
+      ctx.fillRect(x, y, 1, 1);
+    }
+    ctx.fillStyle = '#2a1b2e'.toJS;
+    ctx.fillRect(x, top.ceil() - 1, 1, 1);
+  }
+  return canvas;
+});
+
+/// A soft, ragged puff of smoke, small or large.
+HTMLCanvasElement smokePuff(int big) => _great.putIfAbsent('puff$big', () {
+  final w = 58 + big * 44, h = 30 + big * 16;
+  final canvas = _canvas(w, h), ctx = pen(canvas);
+  for (var y = 0; y < h; y++) {
+    for (var x = 0; x < w; x++) {
+      var best = 0.0;
+      for (final (px, py, r) in const [
+        (.28, .62, .3), (.5, .42, .38), (.72, .6, .3), (.42, .7, .28), //
+      ]) {
+        final dx = (x / w - px) / r, dy = (y / h - py) / r * .8;
+        best = max(best, 1 - sqrt(dx * dx + dy * dy));
+      }
+      final grain = ((x * 5 + y * 11) ^ (x + y * 3)) % 8 / 8;
+      if (best * 2.6 < grain + .08) continue;
+      final c = best > .5 - y / h * .2 + .1
+          ? '#7a6880'
+          : y < h * .5
+          ? '#5d4c68'
+          : '#3a2d4c';
+      ctx.fillStyle = c.toJS;
+      ctx.fillRect(x, y, 1, 1);
+    }
+  }
+  return canvas;
+});
+
 final _wisps = <String, HTMLCanvasElement>{};
 
 /// A Trial roaming the map.
@@ -1398,6 +1608,9 @@ HTMLCanvasElement wisp(String look, int frame) {
       'fear' => ('#8f7fc9', '#372a66'),
       'grumbling' => ('#a3b07a', '#4c5b40'),
       'craving' => ('#f0a45c', '#8f2f34'),
+      'hoarding' => ('#d9b84a', '#6a4a1c'),
+      'doubt' => ('#8fc4c9', '#24505a'),
+      'weariness' => ('#c49ab0', '#5a3a52'),
       _ => ('#8ea3ad', '#3b4b58'),
     };
     final p = Pix(18, 22);
@@ -1511,6 +1724,38 @@ HTMLCanvasElement itemIcon(String id) => _icons.putIfAbsent(id, () {
         ..blob(8, 9, 6, 3, '#e3c08a')
         ..box(5, 8, 2, 1, '#a87c4a')
         ..box(9, 9, 2, 1, '#a87c4a');
+    case 'manna':
+      for (final (x, y) in [(4, 9), (7, 6), (10, 10), (11, 6), (7, 11)]) {
+        p.blob(x, y, 1.4, 1.2, '#fffdf2');
+      }
+    case 'wafer':
+      p
+        ..blob(8, 10, 6, 2.6, '#d9b98a')
+        ..blob(8, 8, 6, 2.4, '#fbeccb')
+        ..box(6, 7, 1, 1, '#d9a86c')
+        ..box(10, 8, 1, 1, '#d9a86c');
+    case 'mark':
+      p
+        ..blob(8, 8, 6, 6, '#cdb79c')
+        ..box(7, 5, 1, 7, '#5e4a44')
+        ..box(8, 4, 2, 1, '#5e4a44')
+        ..box(10, 5, 1, 2, '#5e4a44');
+    case 'flatstone':
+      p
+        ..box(1, 7, 14, 5, '#a38a74')
+        ..box(1, 6, 14, 2, '#d1b99c');
+    case 'belt':
+      p
+        ..box(2, 6, 12, 4, '#b5533c')
+        ..box(2, 7, 12, 1, '#e8c15a')
+        ..box(6, 5, 4, 6, '#d9a441')
+        ..box(7, 7, 2, 2, '#8c3b33');
+    case 'lamp':
+      p
+        ..blob(7, 11, 5.5, 2.6, '#b5653f')
+        ..box(11, 9, 3, 2, '#b5653f')
+        ..blob(13, 6, 1.4, 2.4, '#f0913f')
+        ..dot(13, 7, '#ffe9a8');
     case 'lamb' || 'goat':
       return _thing(id, 0)!.image();
     case _:

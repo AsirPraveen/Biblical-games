@@ -146,7 +146,7 @@ void main() {
     play((steps: ['!warp home s'], entity: null));
     for (var visits = 0; !ended; visits++) {
       final where = 'on ${state.map}, goal: ${world.goal}';
-      expect(visits, lessThan(150), reason: where);
+      expect(visits, lessThan(320), reason: where);
       final to = guide(world);
       expect(to, isNotNull, reason: where);
       final map = state.map;
@@ -162,7 +162,7 @@ void main() {
         if (ended || state.map != map || guide(world) != to) break;
       }
     }
-    expect(state.flags, contains('done'));
+    expect(state.flags, contains('covenant'));
   });
 
   test('the whole chapter can be finished, and every fight is winnable', () {
@@ -247,7 +247,7 @@ void main() {
     expect(ended, isTrue);
     expect(shops, content.shops.keys.toSet());
     expect(state.count('stone'), 5);
-    expect(state.flags, contains('promise_whole'));
+    expect(state.flags, containsAll(['promise_whole', 'holy']));
     expect(state.flock, contains('dove'));
     expect({
       for (final m in content.maps.keys) 'seen:$m',
@@ -255,7 +255,10 @@ void main() {
     expect(state.party, ['you', 'caleb', 'miriam']);
     expect(
       fights,
-      containsAllInOrder(['bricks', 'midnight', 'sea', 'marah', 'longing']),
+      containsAllInOrder([
+        'bricks', 'midnight', 'sea', 'marah', 'longing', 'sin_hunger', //
+        'sin_hoard', 'massah', 'amalek', 'hiding',
+      ]),
     );
     printOnFailure('$lines lines, fights: $fights');
   });

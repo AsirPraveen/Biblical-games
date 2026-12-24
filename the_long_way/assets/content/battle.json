@@ -494,6 +494,400 @@
      ]
     }
    ]
+  },
+  {
+   "id": "ps34_10",
+   "ref": "Psalm 34:10",
+   "excerpt": true,
+   "virtue": "contentment",
+   "power": 9,
+   "cost": 2,
+   "text": "they that seek the LORD shall not want any good thing",
+   "blanks": [
+    {
+     "word": "seek",
+     "decoys": [
+      "fear",
+      "praise",
+      "follow"
+     ]
+    },
+    {
+     "word": "want",
+     "decoys": [
+      "lose",
+      "forget",
+      "need"
+     ]
+    },
+    {
+     "word": "good",
+     "decoys": [
+      "great",
+      "holy",
+      "new"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ex16_18",
+   "ref": "Exodus 16:18",
+   "excerpt": true,
+   "virtue": "contentment",
+   "power": 12,
+   "cost": 3,
+   "text": "he that gathered much had nothing over, and he that gathered little had no lack",
+   "blanks": [
+    {
+     "word": "lack",
+     "decoys": [
+      "fear",
+      "bread",
+      "burden"
+     ]
+    },
+    {
+     "word": "little",
+     "decoys": [
+      "none",
+      "late",
+      "alone"
+     ]
+    },
+    {
+     "word": "nothing",
+     "decoys": [
+      "plenty",
+      "something",
+      "enough"
+     ]
+    },
+    {
+     "word": "over",
+     "decoys": [
+      "hidden",
+      "left",
+      "spoiled"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ec4_9",
+   "ref": "Ecclesiastes 4:9",
+   "virtue": "thanks",
+   "power": 9,
+   "cost": 2,
+   "text": "Two are better than one; because they have a good reward for their labour.",
+   "blanks": [
+    {
+     "word": "Two",
+     "decoys": [
+      "Three",
+      "Many",
+      "Friends"
+     ]
+    },
+    {
+     "word": "labour",
+     "decoys": [
+      "journey",
+      "faith",
+      "patience"
+     ]
+    },
+    {
+     "word": "reward",
+     "decoys": [
+      "shelter",
+      "answer",
+      "harvest"
+     ]
+    },
+    {
+     "word": "better",
+     "decoys": [
+      "braver",
+      "older",
+      "wiser"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ps105_41",
+   "ref": "Psalm 105:41",
+   "virtue": "thanks",
+   "power": 11,
+   "cost": 3,
+   "text": "He opened the rock, and the waters gushed out; they ran in the dry places like a river.",
+   "blanks": [
+    {
+     "word": "rock",
+     "decoys": [
+      "sea",
+      "door",
+      "sky"
+     ]
+    },
+    {
+     "word": "waters",
+     "decoys": [
+      "flocks",
+      "people",
+      "winds"
+     ]
+    },
+    {
+     "word": "river",
+     "decoys": [
+      "song",
+      "storm",
+      "flame"
+     ]
+    },
+    {
+     "word": "dry",
+     "decoys": [
+      "high",
+      "dark",
+      "green"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "is40_31",
+   "ref": "Isaiah 40:31",
+   "excerpt": true,
+   "virtue": "hope",
+   "power": 12,
+   "cost": 3,
+   "text": "they that wait upon the LORD shall renew their strength; they shall mount up with wings as eagles",
+   "blanks": [
+    {
+     "word": "strength",
+     "decoys": [
+      "youth",
+      "songs",
+      "garments"
+     ]
+    },
+    {
+     "word": "eagles",
+     "decoys": [
+      "doves",
+      "angels",
+      "storks"
+     ]
+    },
+    {
+     "word": "wait",
+     "decoys": [
+      "call",
+      "lean",
+      "look"
+     ]
+    },
+    {
+     "word": "renew",
+     "decoys": [
+      "find",
+      "keep",
+      "spend"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ps46_2",
+   "ref": "Psalm 46:2",
+   "excerpt": true,
+   "virtue": "trust",
+   "power": 12,
+   "cost": 3,
+   "text": "Therefore will not we fear, though the earth be removed, and though the mountains be carried into the midst of the sea",
+   "blanks": [
+    {
+     "word": "fear",
+     "decoys": [
+      "fall",
+      "flee",
+      "weep"
+     ]
+    },
+    {
+     "word": "mountains",
+     "decoys": [
+      "rivers",
+      "islands",
+      "cities"
+     ]
+    },
+    {
+     "word": "earth",
+     "decoys": [
+      "sun",
+      "camp",
+      "temple"
+     ]
+    },
+    {
+     "word": "midst",
+     "decoys": [
+      "edge",
+      "bottom",
+      "arms"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ex19_4",
+   "ref": "Exodus 19:4",
+   "excerpt": true,
+   "virtue": "thanks",
+   "power": 12,
+   "cost": 3,
+   "text": "I bare you on eagles' wings, and brought you unto myself",
+   "blanks": [
+    {
+     "word": "wings",
+     "decoys": [
+      "backs",
+      "feathers",
+      "shoulders"
+     ]
+    },
+    {
+     "word": "brought",
+     "decoys": [
+      "called",
+      "led",
+      "gathered"
+     ]
+    },
+    {
+     "word": "myself",
+     "decoys": [
+      "freedom",
+      "Canaan",
+      "safety"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ex20_2",
+   "ref": "Exodus 20:2",
+   "virtue": "hope",
+   "power": 11,
+   "cost": 3,
+   "text": "I am the LORD thy God, which have brought thee out of the land of Egypt, out of the house of bondage.",
+   "blanks": [
+    {
+     "word": "bondage",
+     "decoys": [
+      "bricks",
+      "sorrow",
+      "Pharaoh"
+     ]
+    },
+    {
+     "word": "brought",
+     "decoys": [
+      "called",
+      "sent",
+      "followed"
+     ]
+    },
+    {
+     "word": "house",
+     "decoys": [
+      "sea",
+      "night",
+      "valley"
+     ]
+    },
+    {
+     "word": "God",
+     "decoys": [
+      "King",
+      "Father",
+      "Judge"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ex20_20",
+   "ref": "Exodus 20:20",
+   "excerpt": true,
+   "virtue": "trust",
+   "power": 11,
+   "cost": 3,
+   "text": "Fear not: for God is come to prove you",
+   "blanks": [
+    {
+     "word": "prove",
+     "decoys": [
+      "punish",
+      "leave",
+      "hide"
+     ]
+    },
+    {
+     "word": "Fear",
+     "decoys": [
+      "Hope",
+      "Speak",
+      "Rest"
+     ]
+    },
+    {
+     "word": "come",
+     "decoys": [
+      "gone",
+      "near",
+      "ready"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ps121_2",
+   "ref": "Psalm 121:2",
+   "virtue": "trust",
+   "power": 10,
+   "cost": 2,
+   "text": "My help cometh from the LORD, which made heaven and earth.",
+   "blanks": [
+    {
+     "word": "help",
+     "decoys": [
+      "hope",
+      "song",
+      "bread"
+     ]
+    },
+    {
+     "word": "heaven",
+     "decoys": [
+      "mountain",
+      "sea",
+      "morning"
+     ]
+    },
+    {
+     "word": "made",
+     "decoys": [
+      "filled",
+      "holds",
+      "rules"
+     ]
+    }
+   ]
   }
  ],
  "members": [
@@ -506,7 +900,7 @@
     "kind": "guard",
     "name": "Stand still",
     "cost": 1,
-    "hint": "Everyone takes half harm this round"
+    "hint": "Halves all harm this round"
    }
   },
   {
@@ -733,6 +1127,170 @@
      "amount": 12
     }
    }
+  },
+  {
+   "id": "hoarding",
+   "name": "Hoarding",
+   "grip": 96,
+   "phases": [
+    {
+     "above": 0,
+     "weak": "contentment",
+     "resist": "hope"
+    }
+   ],
+   "pattern": [
+    "clutch",
+    "count",
+    "snatch"
+   ],
+   "moves": {
+    "clutch": {
+     "name": "Clutch",
+     "kind": "strike",
+     "amount": 12
+    },
+    "count": {
+     "name": "Count it again",
+     "kind": "drain",
+     "amount": 3
+    },
+    "snatch": {
+     "name": "Snatch",
+     "kind": "strike",
+     "amount": 20,
+     "heavy": true
+    }
+   }
+  },
+  {
+   "id": "doubt",
+   "name": "Doubt",
+   "grip": 84,
+   "phases": [
+    {
+     "above": 0,
+     "weak": "trust",
+     "resist": "thanks"
+    }
+   ],
+   "pattern": [
+    "whisper",
+    "question",
+    "hollow"
+   ],
+   "moves": {
+    "whisper": {
+     "name": "Whisper",
+     "kind": "shake",
+     "amount": 8
+    },
+    "question": {
+     "name": "Cold question",
+     "kind": "drain",
+     "amount": 2
+    },
+    "hollow": {
+     "name": "Hollow",
+     "kind": "strike",
+     "amount": 17,
+     "heavy": true
+    }
+   }
+  },
+  {
+   "id": "weariness",
+   "name": "Weariness",
+   "grip": 90,
+   "growth": 1,
+   "phases": [
+    {
+     "above": 0,
+     "weak": "hope",
+     "resist": "contentment"
+    }
+   ],
+   "pattern": [
+    "drag",
+    "sap",
+    "sink"
+   ],
+   "moves": {
+    "drag": {
+     "name": "Drag",
+     "kind": "all",
+     "amount": 5
+    },
+    "sap": {
+     "name": "Sap",
+     "kind": "drain",
+     "amount": 2
+    },
+    "sink": {
+     "name": "Sink down",
+     "kind": "strike",
+     "amount": 18,
+     "heavy": true
+    }
+   }
+  },
+  {
+   "id": "hiding",
+   "name": "Hiding",
+   "grip": 360,
+   "boss": true,
+   "phases": [
+    {
+     "above": 0.66,
+     "weak": "trust",
+     "resist": "contentment",
+     "mask": "The shaking ground",
+     "line": "Everything moves. \"Run,\" it says. \"Run, before you are seen.\""
+    },
+    {
+     "above": 0.33,
+     "weak": "hope",
+     "resist": "trust",
+     "mask": "The covered face",
+     "line": "It pulls a cloak over its face, and holds out the other half to you. \"You are only a brickmaker.\""
+    },
+    {
+     "above": 0,
+     "weak": "thanks",
+     "resist": "hope",
+     "mask": "The shut door",
+     "line": "The cloak becomes a door, shut tight. But you remember who opened the last one."
+    }
+   ],
+   "pattern": [
+    "quake",
+    "shrink",
+    "slam",
+    "cover"
+   ],
+   "moves": {
+    "quake": {
+     "name": "Quake",
+     "kind": "all",
+     "amount": 10
+    },
+    "shrink": {
+     "name": "Shrink back",
+     "kind": "shake",
+     "amount": 13
+    },
+    "slam": {
+     "name": "Slam shut",
+     "kind": "strike",
+     "amount": 27,
+     "heavy": true
+    },
+    "cover": {
+     "name": "Cover up",
+     "kind": "drain",
+     "amount": 3
+    }
+   }
   }
  ],
  "encounters": [
@@ -831,6 +1389,94 @@
    "harm": 0.92,
    "line": "It looks like home. It changes its face, so watch what it yields to.",
    "beads": 20
+  },
+  {
+   "id": "sin_hunger",
+   "scene": "desert",
+   "trials": [
+    "craving",
+    "grumbling"
+   ],
+   "grip": 1,
+   "harm": 1,
+   "line": "An empty belly, and a camp full of voices. They feed each other.",
+   "beads": 8
+  },
+  {
+   "id": "sin_hoard",
+   "scene": "desert",
+   "trials": [
+    "hoarding"
+   ],
+   "grip": 1.3,
+   "harm": 1.1,
+   "line": "It has more than it can ever eat, and it is starving.",
+   "beads": 10
+  },
+  {
+   "id": "sin_clutch",
+   "scene": "desert",
+   "trials": [
+    "hoarding"
+   ],
+   "grip": 1,
+   "harm": 1,
+   "beads": 6
+  },
+  {
+   "id": "reph_doubt",
+   "scene": "desert",
+   "trials": [
+    "doubt"
+   ],
+   "grip": 1.1,
+   "harm": 1,
+   "beads": 6
+  },
+  {
+   "id": "reph_weary",
+   "scene": "desert",
+   "trials": [
+    "weariness"
+   ],
+   "grip": 1.1,
+   "harm": 1,
+   "beads": 6
+  },
+  {
+   "id": "massah",
+   "scene": "desert",
+   "trials": [
+    "doubt",
+    "grumbling"
+   ],
+   "grip": 1.1,
+   "harm": 1.1,
+   "line": "Doubt does not shout. It waits until you are thirsty.",
+   "beads": 10
+  },
+  {
+   "id": "amalek",
+   "scene": "dusk",
+   "trials": [
+    "weariness",
+    "weariness"
+   ],
+   "grip": 0.95,
+   "harm": 1,
+   "line": "The battle is down in the valley. Yours is up here, and it is very, very heavy.",
+   "beads": 12
+  },
+  {
+   "id": "hiding",
+   "scene": "mount",
+   "trials": [
+    "hiding"
+   ],
+   "grip": 0.95,
+   "harm": 0.92,
+   "line": "It stands between you and the mountain, with its face covered.",
+   "beads": 30
   }
  ]
 }

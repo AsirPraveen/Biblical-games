@@ -49,6 +49,30 @@
    "hint": "Somebody will be glad of it.",
    "kind": "key"
   },
+  "manna": {
+   "name": "Manna",
+   "hint": "White, like coriander seed. An omer for each of you.",
+   "kind": "key"
+  },
+  "mark": {
+   "name": "Shepherd's marks",
+   "hint": "A crook, copied from old heaps of stones. They seem to lead somewhere.",
+   "kind": "key"
+  },
+  "flatstone": {
+   "name": "The flat stone",
+   "hint": "Caleb has the other end.",
+   "kind": "key"
+  },
+  "wafer": {
+   "name": "Manna cakes",
+   "hint": "Like wafers made with honey. Everyone gets back 14 heart.",
+   "kind": "remedy",
+   "remedy": {
+    "heart": 14,
+    "everyone": true
+   }
+  },
   "figcake": {
    "name": "Fig cake",
    "hint": "Restores 16 heart to whoever eats it.",
@@ -125,6 +149,20 @@
    "price": 14,
    "heart": 4
   },
+  "belt": {
+   "name": "Woven belts",
+   "hint": "Everyone in your party has 6 more heart.",
+   "kind": "gear",
+   "price": 22,
+   "heart": 6
+  },
+  "lamp": {
+   "name": "Oil lamp",
+   "hint": "You start each battle with 2 more Spirit.",
+   "kind": "gear",
+   "price": 22,
+   "spirit": 2
+  },
   "staff": {
    "name": "Almond staff",
    "hint": "Every verse you speak lands a little harder.",
@@ -174,6 +212,25 @@
     "fish",
     "sandals",
     "cloak",
+    "staff"
+   ]
+  },
+  "sinai": {
+   "name": "The trader at the mountain",
+   "hello": "Everything must go. I have a feeling about tomorrow.",
+   "goods": [
+    "figcake",
+    "honey",
+    "mint",
+    "balm",
+    "barley",
+    "greens",
+    "figs",
+    "fish",
+    "sandals",
+    "cloak",
+    "belt",
+    "lamp",
     "staff"
    ]
   }
@@ -338,14 +395,266 @@
    "ref": "Exodus 19:4",
    "words": "how I bare you on eagles' wings, and brought you unto myself.",
    "about": "Hardly anyone has ever stood near one. It lets very few people try."
+  },
+  {
+   "id": "quail",
+   "name": "Quail",
+   "home": "The wilderness of Sin",
+   "likes": "barley",
+   "shy": 0.3,
+   "help": [
+    "Bread at evening",
+    "heal",
+    10,
+    3
+   ],
+   "ref": "Psalm 105:40",
+   "words": "The people asked, and he brought quails",
+   "about": "Quails cross the whole sea in one flight, and land so tired that you can walk right up to them."
+  },
+  {
+   "id": "camel",
+   "name": "Camel",
+   "home": "Rephidim",
+   "likes": "greens",
+   "shy": 0.5,
+   "help": [
+    "Long patience",
+    "ward",
+    4,
+    3
+   ],
+   "ref": "Genesis 24:19",
+   "words": "I will draw water for thy camels also, until they have done drinking.",
+   "about": "It can go for days without water, and then drink a whole trough. It never hurries for anybody."
+  },
+  {
+   "id": "lion",
+   "name": "Young lion",
+   "home": "The mountain",
+   "likes": "fish",
+   "shy": 1,
+   "help": [
+    "Roar",
+    "grip",
+    26,
+    7
+   ],
+   "ref": "Psalm 104:21",
+   "words": "The young lions roar after their prey, and seek their meat from God.",
+   "about": "There were lions in these lands once. Very few people have sat down beside one, and got up again."
   }
  ],
  "goals": [
   {
    "if": [
+    "covenant"
+   ],
+   "text": "Rest by the mountain. The next part of the road is still ahead"
+  },
+  {
+   "if": [
+    "third"
+   ],
+   "text": "Go to Moses at the foot of the mountain",
+   "to": [
+    "mount &"
+   ]
+  },
+  {
+   "if": [
+    "washed",
+    "b1",
+    "b2",
+    "b3",
+    "b4"
+   ],
+   "text": "Everything is ready: go to Mother, and sleep",
+   "to": [
+    "mount B"
+   ]
+  },
+  {
+   "if": [
+    "prepare"
+   ],
+   "text": "Wash your clothes, and raise the four stones",
+   "to": [
+    "mount U !washed",
+    "mount 1 !b1",
+    "mount 2 !b2",
+    "mount 3 !b3",
+    "mount 4 !b4"
+   ]
+  },
+  {
+   "if": [
+    "judged"
+   ],
+   "text": "Hear what Moses has brought down",
+   "to": [
+    "mount M"
+   ]
+  },
+  {
+   "if": [
+    "m1",
+    "m2",
+    "m3"
+   ],
+   "text": "Tell Jethro how it went",
+   "to": [
+    "mount J"
+   ]
+  },
+  {
+   "if": [
+    "matters"
+   ],
+   "text": "Settle three small matters around the camp",
+   "to": [
+    "mount H !m1",
+    "mount Q !m2",
+    "mount L !m3"
+   ]
+  },
+  {
+   "if": [
+    "mount_seen"
+   ],
+   "text": "Meet the visitor sitting near Moses",
+   "to": [
+    "mount J"
+   ]
+  },
+  {
+   "if": [
+    "hill_done"
+   ],
+   "text": "Follow the pillar east to the mountain",
+   "to": [
+    "mount J"
+   ]
+  },
+  {
+   "if": [
+    "flatstone>=1"
+   ],
+   "text": "Bring the flat stone to Moses",
+   "to": [
+    "hill M"
+   ]
+  },
+  {
+   "if": [
+    "hill_seen"
+   ],
+   "text": "Find Moses a stone to sit on",
+   "to": [
+    "hill 3"
+   ]
+  },
+  {
+   "if": [
+    "amalek"
+   ],
+   "text": "Climb the hill to Moses",
+   "to": [
+    "hill M"
+   ]
+  },
+  {
+   "if": [
+    "rock_go"
+   ],
+   "text": "Go with the elders to the rock in the east",
+   "to": [
+    "rephidim &"
+   ]
+  },
+  {
+   "if": [
+    "massah"
+   ],
+   "text": "Fetch three elders from around the camp",
+   "to": [
+    "rephidim 1 !e1",
+    "rephidim 2 !e2",
+    "rephidim 3 !e3"
+   ]
+  },
+  {
+   "if": [
+    "reph_seen"
+   ],
+   "text": "Get to Moses through the angry crowd",
+   "to": [
+    "rephidim M"
+   ]
+  },
+  {
+   "if": [
+    "rested"
+   ],
+   "text": "Follow the pillar east out of the wilderness of Sin",
+   "to": [
+    "rephidim M"
+   ]
+  },
+  {
+   "if": [
+    "measured"
+   ],
+   "text": "See what the officer is hiding",
+   "to": [
+    "sin G"
+   ]
+  },
+  {
+   "if": [
+    "dew",
+    "manna>=4"
+   ],
+   "text": "Take the manna to Mother",
+   "to": [
+    "sin B"
+   ]
+  },
+  {
+   "if": [
+    "dew"
+   ],
+   "text": "Gather four handfuls of manna",
+   "to": [
+    "sin *"
+   ]
+  },
+  {
+   "if": [
+    "quails"
+   ],
+   "text": "Eat with Mother by the fire",
+   "to": [
+    "sin B"
+   ]
+  },
+  {
+   "if": [
+    "sin_seen"
+   ],
+   "text": "Go to Moses: the whole camp is shouting",
+   "to": [
+    "sin M"
+   ]
+  },
+  {
+   "if": [
     "done"
    ],
-   "text": "The Wilderness of Sin lies ahead"
+   "text": "Follow the pillar east, out of Elim",
+   "to": [
+    "sin M"
+   ]
   },
   {
    "if": [
@@ -2693,7 +3002,7 @@
    "music": "song",
    "at": [
     57,
-    52
+    30
    ],
    "wild": [
     [
@@ -2894,8 +3203,8 @@
    ],
    "music": "desert",
    "at": [
-    66,
-    68
+    69,
+    18
    ],
    "wild": [
     [
@@ -3281,8 +3590,8 @@
    },
    "music": "desert",
    "at": [
-    77,
-    58
+    87,
+    26
    ],
    "wild": [
     [
@@ -3345,8 +3654,8 @@
     "^...P\"\"\"\"\"................\"\"\"S\"\"\"P.^",
     "^...\"\"\"S\"P\"..............P.\"\"\"\"\"P..^",
     "w....\"\"\"\"\".....M...C........\"\"\"....^",
-    "w@(...P\"\"........f.....Tu....\".2.P.^",
-    "w......\"..Tu..B.....I.....Tu.P\"....^",
+    "w@(...P\"\"........f.....Tu....\".2.P.>",
+    "w......\"..Tu..B.....I.....Tu.P\"....>",
     "w.....\"........F.............\"\"\"..P^",
     "^....\"\"\"P...................\"\"\"\"\"..^",
     "^...\"\"\"\"\"............Tu.Y..P\"\"S\"P\"P^",
@@ -3830,7 +4139,7 @@
             "Ahead of the camp, the pillar of fire has begun to move.",
             "!gaze me",
             "!set done",
-            "!end"
+            "Nobody gives an order. People just start to fold their tents."
            ]
           },
           {
@@ -3858,12 +4167,35 @@
        ]
       }
      ]
+    },
+    {
+     "at": ">",
+     "kind": "trigger",
+     "under": ".",
+     "script": [
+      {
+       "if": [
+        "done"
+       ],
+       "do": [
+        "!card Chapter 6|What Is It?",
+        "@Exodus 16:1||And they took their journey from Elim",
+        "!warp sin @"
+       ]
+      },
+      {
+       "do": [
+        "The pillar is still standing over Elim. There is no hurry.",
+        "!back"
+       ]
+      }
+     ]
     }
    ],
    "music": "elim",
    "at": [
-    89,
-    74
+    73,
+    41
    ],
    "wild": [
     [
@@ -4345,8 +4677,8 @@
    ],
    "music": "cave",
    "at": [
-    66,
-    68
+    69,
+    18
    ]
   },
   {
@@ -4487,8 +4819,8 @@
    ],
    "music": "elim",
    "at": [
-    89,
-    74
+    73,
+    41
    ],
    "wild": [
     [
@@ -4531,6 +4863,2767 @@
      "dove",
      2
     ]
+   ]
+  },
+  {
+   "id": "sin",
+   "name": "The wilderness of Sin",
+   "fill": ".",
+   "light": [
+    {
+     "if": [
+      "quails",
+      "!dew"
+     ],
+     "is": "dusk"
+    },
+    {
+     "is": "day"
+    }
+   ],
+   "rows": [
+    "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+    "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+    "^.......^..^.^.......^.^^^^^^^....^^^..^.^",
+    "^^..vvvvvv...o..........vvvvvv.....5....^^",
+    "^...$vvvvv...........o..vvvvvv...........^",
+    "^...vvvvvv..............vvvvvv...........^",
+    "^^.............H..*............7........^^",
+    "^.......I...............Y................^",
+    "^^..............[.................J.....^^",
+    "......*.....*.....M.N....*...*...........x",
+    ".@......[..............[.................x",
+    "..............[..........................x",
+    ".........Tu.....*..[.......Tu............x",
+    "^..........B..........Tu.................^",
+    "^^.......(.................G........K...^^",
+    "^...........&F......*............o.......^",
+    "^^....Tu.......Tu.......*....[..vvvvv...^^",
+    "^................vvvvv..........vvvvv$...^",
+    "^^...............vvvvv..........vvvvv...^^",
+    "^^.....^..^.^^.^.^.^..^...^^^.^^...^.^^^^^",
+    "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^"
+   ],
+   "pillar": [
+    37,
+    3
+   ],
+   "onEnter": [
+    {
+     "if": [
+      "!sin_seen"
+     ],
+     "do": [
+      "!set sin_seen",
+      "A month out of Egypt. Every bag in the camp has been turned inside out and shaken.",
+      "@Exodus 16:2||And the whole congregation of the children of Israel murmured against Moses and Aaron in the wilderness"
+     ]
+    }
+   ],
+   "entities": [
+    {
+     "at": "@",
+     "kind": "spot"
+    },
+    {
+     "at": "(",
+     "kind": "spot"
+    },
+    {
+     "at": "$",
+     "kind": "pickup",
+     "look": "bead",
+     "script": [
+      {
+       "do": [
+        "!give bead 3",
+        "!gone",
+        "You find three small carnelian beads in the dust."
+       ]
+      }
+     ]
+    },
+    {
+     "at": "&",
+     "kind": "prop",
+     "look": "fire",
+     "script": [
+      {
+       "if": [
+        "!quails"
+       ],
+       "do": [
+        "The fire is lit, out of habit. There is nothing to put on it."
+       ]
+      },
+      {
+       "if": [
+        "!dew"
+       ],
+       "do": [
+        "Fat drips and spits in the fire. Nobody in the family is talking."
+       ]
+      },
+      {
+       "do": [
+        "Flat white cakes are baking on the stones."
+       ]
+      }
+     ]
+    },
+    {
+     "at": "M",
+     "kind": "npc",
+     "look": "moses",
+     "name": "Moses",
+     "script": [
+      {
+       "if": [
+        "measured"
+       ],
+       "do": [
+        "@Exodus 16:32|Moses|Fill an omer of it to be kept for your generations; that they may see the bread wherewith I have fed you in the wilderness"
+       ]
+      },
+      {
+       "if": [
+        "dew"
+       ],
+       "do": [
+        "@Exodus 16:15|Moses|This is the bread which the LORD hath given you to eat.",
+        "@Exodus 16:16|Moses|Gather of it every man according to his eating"
+       ]
+      },
+      {
+       "if": [
+        "quails"
+       ],
+       "do": [
+        "@Exodus 16:8|Moses|the LORD shall give you in the evening flesh to eat, and in the morning bread to the full"
+       ]
+      },
+      {
+       "do": [
+        "@Exodus 16:3|The people|ye have brought us forth into this wilderness, to kill this whole assembly with hunger.",
+        "!emote H !",
+        "!emote G !",
+        "!effect shake",
+        "They are not whispering any more. Your own stomach is shouting with them.",
+        "@Exodus 16:8|Moses|your murmurings are not against us, but against the LORD.",
+        "!battle sin_hunger",
+        "The noise drains away. One after another, people are turning round to look at the empty desert.",
+        "!gaze 37,3",
+        "!effect glow",
+        "!wait 900",
+        "!gaze me",
+        "@Exodus 16:10||they looked toward the wilderness, and, behold, the glory of the LORD appeared in the cloud.",
+        "@Exodus 16:12|The word of the LORD|At even ye shall eat flesh, and in the morning ye shall be filled with bread; and ye shall know that I am the LORD your God.",
+        "The sun goes down. Then you hear wings, more wings than you have ever heard.",
+        "!set quails",
+        "@Exodus 16:13||at even the quails came up, and covered the camp"
+       ]
+      }
+     ]
+    },
+    {
+     "at": "N",
+     "kind": "npc",
+     "look": "aaron",
+     "name": "Aaron",
+     "script": [
+      {
+       "if": [
+        "measured"
+       ],
+       "do": [
+        "Aaron has a small clay pot under his arm, and is carrying it as if it held gold."
+       ]
+      },
+      {
+       "if": [
+        "quails",
+        "!dew"
+       ],
+       "do": [
+        "Aaron is standing perfectly still, because a quail is sitting on his foot."
+       ]
+      },
+      {
+       "do": [
+        "Aaron has gone hoarse from asking people to come nearer and be quiet."
+       ]
+      }
+     ]
+    },
+    {
+     "at": "B",
+     "kind": "npc",
+     "look": "mother",
+     "name": "Mother",
+     "script": [
+      {
+       "if": [
+        "rested"
+       ],
+       "do": [
+        "Mother: Twice as much on the sixth day, and none on the seventh. I have not planned a week so easily in my life."
+       ]
+      },
+      {
+       "if": [
+        "measured"
+       ],
+       "do": [
+        "Mother: Go and see that officer. He is sitting on his own tent flap, and he will not let anybody look inside."
+       ]
+      },
+      {
+       "if": [
+        "dew",
+        "manna>=4"
+       ],
+       "do": [
+        "You tip out your cloth. Mother tips out hers. Tirzah has gathered eleven pieces, and one beetle.",
+        "Mother fills the measure, and fills it again, and it comes out exactly even.",
+        "@Exodus 16:18||he that gathered much had nothing over, and he that gathered little had no lack; they gathered every man according to his eating.",
+        "!learn ex16_18",
+        "!take manna 20",
+        "@Exodus 16:19|Moses|Let no man leave of it till the morning.",
+        {
+         "ask": "There are a few cakes left at bedtime.",
+         "options": [
+          {
+           "text": "Eat them, and trust tomorrow",
+           "do": [
+            "You eat the last one lying on your back. It tastes of honey.",
+            "!heart 2",
+            "Your courage grows. Everyone in your party gains 2 heart."
+           ]
+          },
+          {
+           "text": "Hide them under your mat",
+           "do": [
+            "You wake because of the smell.",
+            "@Exodus 16:20||it bred worms, and stank",
+            "Mother does not say a word. She holds the tent flap open while you carry it out."
+           ]
+          }
+         ]
+        },
+        "In the morning the ground is white again. Mother packs a few fresh cakes for you.",
+        "!give wafer 3",
+        "!set measured"
+       ]
+      },
+      {
+       "if": [
+        "dew"
+       ],
+       "do": [
+        "Mother: An omer for each of us, Moses says. Bring me four good handfuls, and do be quick. It melts when the sun is hot."
+       ]
+      },
+      {
+       "if": [
+        "quails"
+       ],
+       "do": [
+        "You eat until you cannot eat any more. You had forgotten what that was like.",
+        "Mother: Now lie down. He said there would be bread in the morning. I should like to see where from.",
+        "!set dew",
+        "!card In the morning|The dew lay round about the host",
+        "!warp sin (",
+        "!emote F !",
+        "@Exodus 16:14||upon the face of the wilderness there lay a small round thing, as small as the hoar frost on the ground.",
+        "Tirzah: What is it? {name}, what is it?",
+        "@Exodus 16:15|The people|It is manna: for they wist not what it was."
+       ]
+      },
+      {
+       "do": [
+        "Mother: That was the last of the dough. I scraped the bowl twice.",
+        "She says it quietly, so that Tirzah will not hear. Tirzah heard."
+       ]
+      }
+     ]
+    },
+    {
+     "at": "F",
+     "kind": "npc",
+     "look": "sister",
+     "name": "Tirzah",
+     "script": [
+      {
+       "if": [
+        "dew"
+       ],
+       "do": [
+        "Tirzah: It means \"what is it\". We are having what-is-it for breakfast. Again."
+       ]
+      },
+      {
+       "if": [
+        "quails"
+       ],
+       "do": [
+        "Tirzah: There is one asleep in my hood. Nobody is to eat that one."
+       ]
+      },
+      {
+       "do": [
+        "Tirzah: I am not hungry. I am only thinking about cucumbers."
+       ]
+      }
+     ]
+    },
+    {
+     "at": "I",
+     "kind": "npc",
+     "look": "elder",
+     "name": "Zadok",
+     "script": [
+      {
+       "if": [
+        "rested"
+       ],
+       "do": [
+        "Zadok: Seven days. A whole day with nothing to count. I hardly knew what to do with my hands."
+       ]
+      },
+      {
+       "if": [
+        "!zadok_sin"
+       ],
+       "do": [
+        "Zadok: You came looking for a grumble. I have one ready. But I also have this, and it is better.",
+        "!learn ps34_10",
+        "!set zadok_sin"
+       ]
+      },
+      {
+       "if": [
+        "dew"
+       ],
+       "do": [
+        "Zadok: Bread on the ground, every morning. My father would have walked out of Egypt on his knees for that."
+       ]
+      },
+      {
+       "do": [
+        "Zadok: Lions go hungry. I find that a comfort, on a day like this."
+       ]
+      }
+     ]
+    },
+    {
+     "at": "G",
+     "kind": "npc",
+     "look": "man",
+     "name": "Officer",
+     "script": [
+      {
+       "if": [
+        "hoard_done"
+       ],
+       "do": [
+        "Officer: One day's worth. That is all I took. I counted it twice, and then I made myself stop counting."
+       ]
+      },
+      {
+       "if": [
+        "measured"
+       ],
+       "do": [
+        "The officer is sitting in front of his tent with his arms folded. There is a smell.",
+        "Officer: You do not know what it was like. They counted everything. If you were short, they beat you. I am never going to be short again.",
+        "Behind him are jars, and baskets, and a sandal, all packed with yesterday's manna. Some of it is moving.",
+        "!emote G ...",
+        "Something is crouching over the jars with its arms wrapped round them.",
+        "!battle sin_hoard",
+        "He looks at the jars for a long time. Then he starts to laugh, and then he is not laughing, and Caleb sits down beside him.",
+        "The three of you bury the lot. In the morning he goes out with one small bowl.",
+        "!set hoard_done",
+        "!card The seventh day|Nobody gathers. Nobody works.",
+        "@Exodus 16:29|Moses|abide ye every man in his place, let no man go out of his place on the seventh day.",
+        "In Egypt there was never a day like this. Not one, in your whole life.",
+        "You lie on your back and watch a cloud. Nobody comes to tell you to get up.",
+        "!heart 3",
+        "!set rested",
+        "Rest does you good. Everyone in your party gains 3 heart."
+       ]
+      },
+      {
+       "if": [
+        "dew"
+       ],
+       "do": [
+        "Officer: Is there more? Is that all there is? What if there is none tomorrow?"
+       ]
+      },
+      {
+       "do": [
+        "Officer: Say what you like about Egypt, there was a pot, and there was something in it."
+       ]
+      }
+     ]
+    },
+    {
+     "at": "H",
+     "kind": "npc",
+     "look": "woman",
+     "name": "Hungry woman",
+     "script": [
+      {
+       "if": [
+        "dew"
+       ],
+       "do": [
+        "Hungry woman: I made mine into a sort of dumpling. Come and try it!"
+       ]
+      },
+      {
+       "if": [
+        "!quails"
+       ],
+       "do": [
+        "Hungry woman: I have boiled a belt. Do not ask me how it was."
+       ]
+      },
+      {
+       "do": [
+        "Hungry woman: They just sat there and let us pick them up!"
+       ]
+      }
+     ]
+    },
+    {
+     "at": "Y",
+     "kind": "npc",
+     "look": "meri",
+     "name": "Meri",
+     "if": [
+      "meri"
+     ],
+     "script": [
+      {
+       "if": [
+        "dew"
+       ],
+       "do": [
+        "Meri: Tirzah showed me how to catch the flakes on a cloth. We raced. I won, but I let her say she did."
+       ]
+      },
+      {
+       "do": [
+        "Meri: In my old street there would be bread now. I would rather be here. I am quite surprised about that."
+       ]
+      }
+     ]
+    },
+    {
+     "at": "7",
+     "kind": "npc",
+     "look": "trader",
+     "name": "Trader",
+     "script": [
+      {
+       "if": [
+        "dew"
+       ],
+       "do": [
+        "Trader: You are eating what? Off the ground? Let me see. No, I cannot sell that. It would not last the day.",
+        "!shop caravan"
+       ]
+      },
+      {
+       "do": [
+        "Trader: I am down to my last figs, and there are a great many of you.",
+        "!shop caravan"
+       ]
+      }
+     ]
+    },
+    {
+     "at": "*",
+     "kind": "pickup",
+     "look": "manna",
+     "if": [
+      "dew",
+      "!measured"
+     ],
+     "script": [
+      {
+       "do": [
+        "!give manna 1",
+        "!gone",
+        {
+         "if": [
+          "manna>=4"
+         ],
+         "do": [
+          "That is a full measure. Take it to Mother before the sun gets hot."
+         ],
+         "else": [
+          "Small, round and white, like seed. You sweep it into your cloth."
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "at": "[",
+     "kind": "npc",
+     "look": "quail",
+     "name": "Quail",
+     "if": [
+      "quails",
+      "!dew"
+     ],
+     "script": [
+      {
+       "do": [
+        "It blinks at you. It has flown all the way across the sea, and it is not going one step further."
+       ]
+      }
+     ],
+     "wander": true
+    },
+    {
+     "at": "K",
+     "kind": "wisp",
+     "look": "grumbling",
+     "battle": "shur_grumble",
+     "returns": true
+    },
+    {
+     "at": "J",
+     "kind": "wisp",
+     "look": "hoarding",
+     "battle": "sin_clutch",
+     "if": [
+      "dew"
+     ],
+     "returns": true
+    },
+    {
+     "at": "5",
+     "kind": "prop",
+     "look": "cairn",
+     "script": [
+      {
+       "if": [
+        "mark1"
+       ],
+       "do": [
+        "Three flat stones and a round one. You have already copied the mark."
+       ]
+      },
+      {
+       "do": [
+        "Three flat stones, with a round one on top. It stands where you can see the whole valley.",
+        "Scratched on the round one is a shepherd's crook. It is an old mark, worn soft by the wind. Somebody used to bring a flock this way.",
+        "You draw the crook on your scrap of linen.",
+        "!give mark 1",
+        "!set mark1",
+        {
+         "if": [
+          "mark>=3"
+         ],
+         "do": [
+          "Three marks now. Whoever made them was always walking towards the mountain."
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "at": "x",
+     "kind": "trigger",
+     "under": ".",
+     "script": [
+      {
+       "if": [
+        "rested"
+       ],
+       "do": [
+        "!card Chapter 7|The Rock in Horeb",
+        "@Exodus 17:1||and pitched in Rephidim: and there was no water for the people to drink.",
+        "!warp rephidim @"
+       ]
+      },
+      {
+       "do": [
+        "The pillar has not moved on yet, and nor should you.",
+        "!back"
+       ]
+      }
+     ]
+    }
+   ],
+   "music": "desert",
+   "at": [
+    88,
+    54
+   ],
+   "wild": [
+    [
+     "quail",
+     4
+    ],
+    [
+     "ostrich",
+     1
+    ],
+    [
+     "fox",
+     2
+    ],
+    [
+     "raven",
+     1
+    ]
+   ]
+  },
+  {
+   "id": "rephidim",
+   "name": "Rephidim",
+   "fill": ".",
+   "light": [
+    {
+     "is": "day"
+    }
+   ],
+   "rows": [
+    "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+    "^^^^^^^^^^^^^^^<<^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+    "^^...^^.......^...^^^..^.^..^^^^^^^^^^^^^.^.^^",
+    "^^................vvvvv......^^^^^^^^^^^....^^",
+    "^....$.........(..vvvvv......^^^^^^^^^^^.....^",
+    "^^.vvvvvv.........vvvvv.o....^^^^^^^^^^^.8..^^",
+    "^^.vvvvvv....................^^^^^^^^^^^....^^",
+    "^..vvvv1v...................4....qqq.........^",
+    "^^......................+/.6..&..qqq..vvvvv.^^",
+    "^^..........................5...qqqqqqvvvvv.^^",
+    "^................M.N............qqqqqqvvvvv..^",
+    "................................qqqqqq......^^",
+    ".@......Tu..B..........J.........qqqq........x",
+    ".............F......G........................x",
+    ".........Y..........................K........x",
+    "^............................................x",
+    "^^............Tu.........Tu.................^^",
+    "^^...Tu...............................7.....^^",
+    "^^.........3..........2.......U.vvvvvv....$.^^",
+    "^^................o.............vvvvvv......^^",
+    "^...............................vvvvvv.......^",
+    "^^^.^.^.^^^^....^.^..^^.^^^...^^^.^^^..^^.^.^^",
+    "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^"
+   ],
+   "pillar": [
+    42,
+    4
+   ],
+   "changing": {
+    "q": {
+     "flag": "rock_open",
+     "on": "~",
+     "off": "."
+    }
+   },
+   "onEnter": [
+    {
+     "if": [
+      "!reph_seen"
+     ],
+     "do": [
+      "!set reph_seen",
+      "The stream bed is dry. People are digging in it with their hands."
+     ]
+    }
+   ],
+   "entities": [
+    {
+     "at": "@",
+     "kind": "spot"
+    },
+    {
+     "at": "(",
+     "kind": "spot"
+    },
+    {
+     "at": "$",
+     "kind": "pickup",
+     "look": "bead",
+     "script": [
+      {
+       "do": [
+        "!give bead 3",
+        "!gone",
+        "You find three small carnelian beads in the dust."
+       ]
+      }
+     ]
+    },
+    {
+     "at": "M",
+     "kind": "npc",
+     "look": "moses",
+     "name": "Moses",
+     "if": [
+      "!rock_go"
+     ],
+     "script": [
+      {
+       "if": [
+        "massah"
+       ],
+       "do": [
+        "Moses is waiting, looking towards the cliff in the east. He needs the elders with him."
+       ]
+      },
+      {
+       "do": [
+        "@Exodus 17:2|The people|Give us water that we may drink.",
+        "@Exodus 17:2|Moses|Why chide ye with me? wherefore do ye tempt the LORD?",
+        "!emote G !",
+        "!effect shake",
+        "Somebody bends down and picks up a stone. Then the officer says it, very quietly, and that is worse than all the shouting.",
+        "@Exodus 17:7|The people|Is the LORD among us, or not?",
+        "It is a cold question. It gets in under your ribs, and starts to grow.",
+        "!battle massah",
+        "You breathe again. There was bread on the ground this morning. The pillar is still there. You had stopped looking.",
+        "@Exodus 17:4|Moses|What shall I do unto this people? they be almost ready to stone me.",
+        "@Exodus 17:5|The word of the LORD|Go on before the people, and take with thee of the elders of Israel",
+        "Moses looks round for the elders. They have all gone to find shade.",
+        "!set massah"
+       ]
+      }
+     ]
+    },
+    {
+     "at": "N",
+     "kind": "npc",
+     "look": "aaron",
+     "name": "Aaron",
+     "if": [
+      "!amalek"
+     ],
+     "script": [
+      {
+       "if": [
+        "rock_open"
+       ],
+       "do": [
+        "Aaron is letting everyone else drink first."
+       ]
+      },
+      {
+       "do": [
+        "Aaron has put himself between his brother and the people holding stones."
+       ]
+      }
+     ]
+    },
+    {
+     "at": "1",
+     "kind": "npc",
+     "look": "elder",
+     "name": "Zadok",
+     "if": [
+      "!e1"
+     ],
+     "script": [
+      {
+       "if": [
+        "massah"
+       ],
+       "do": [
+        "Zadok: The elders? I suppose that is me. I thought he meant somebody old.",
+        "!set e1",
+        {
+         "if": [
+          "e1",
+          "e2",
+          "e3"
+         ],
+         "do": [
+          "!set rock_go",
+          "That is all three. Moses has already started walking, with the rod in his hand."
+         ]
+        }
+       ]
+      },
+      {
+       "do": [
+        "Zadok: Dry again. I have stopped counting the days. That is how you know it is serious."
+       ]
+      }
+     ]
+    },
+    {
+     "at": "2",
+     "kind": "npc",
+     "look": "hur",
+     "name": "Hur",
+     "if": [
+      "!e2"
+     ],
+     "script": [
+      {
+       "if": [
+        "massah"
+       ],
+       "do": [
+        "He puts down three bundles, none of them his.",
+        "Hur: I am Hur. If you are fetching people, I will come. I would sooner go together than sit alone.",
+        "Hur: My grandmother used to say this one while she worked.",
+        "!learn ec4_9",
+        "!set e2",
+        {
+         "if": [
+          "e1",
+          "e2",
+          "e3"
+         ],
+         "do": [
+          "!set rock_go",
+          "That is all three. Moses has already started walking, with the rod in his hand."
+         ]
+        }
+       ]
+      },
+      {
+       "do": [
+        "A broad, quiet man is carrying another family's bundles as well as his own."
+       ]
+      }
+     ]
+    },
+    {
+     "at": "3",
+     "kind": "npc",
+     "look": "shepherd",
+     "name": "Old elder",
+     "if": [
+      "!e3"
+     ],
+     "script": [
+      {
+       "if": [
+        "massah"
+       ],
+       "do": [
+        "You lift the corner of the cloth.",
+        "Old elder: Is it water? No? Then it had better be important.",
+        "He is already reaching for his staff.",
+        "!set e3",
+        {
+         "if": [
+          "e1",
+          "e2",
+          "e3"
+         ],
+         "do": [
+          "!set rock_go",
+          "That is all three. Moses has already started walking, with the rod in his hand."
+         ]
+        }
+       ]
+      },
+      {
+       "do": [
+        "The old elder is asleep with a cloth over his face."
+       ]
+      }
+     ]
+    },
+    {
+     "at": "4",
+     "kind": "npc",
+     "look": "elder",
+     "name": "Zadok",
+     "if": [
+      "e1"
+     ],
+     "script": [
+      {
+       "if": [
+        "rock_open"
+       ],
+       "do": [
+        "Zadok: Out of a rock! I put my whole head in it. I am sixty-eight years old."
+       ]
+      },
+      {
+       "do": [
+        "Zadok: It is a cliff. I do not see a well. Do you see a well?"
+       ]
+      }
+     ]
+    },
+    {
+     "at": "5",
+     "kind": "npc",
+     "look": "hur",
+     "name": "Hur",
+     "if": [
+      "e2",
+      "!amalek"
+     ],
+     "script": [
+      {
+       "if": [
+        "rock_open"
+       ],
+       "do": [
+        "Hur is filling other people's waterskins."
+       ]
+      },
+      {
+       "do": [
+        "Hur folds his arms and waits. He looks like someone who could wait all day."
+       ]
+      }
+     ]
+    },
+    {
+     "at": "6",
+     "kind": "npc",
+     "look": "shepherd",
+     "name": "Old elder",
+     "if": [
+      "e3"
+     ],
+     "script": [
+      {
+       "if": [
+        "rock_open"
+       ],
+       "do": [
+        "Old elder: All right. It was important."
+       ]
+      },
+      {
+       "do": [
+        "Old elder: I gave up a very good patch of shade for this."
+       ]
+      }
+     ]
+    },
+    {
+     "at": "&",
+     "kind": "npc",
+     "look": "moses",
+     "name": "Moses",
+     "if": [
+      "rock_go",
+      "!amalek"
+     ],
+     "script": [
+      {
+       "do": [
+        "@Exodus 17:6|The word of the LORD|Behold, I will stand before thee there upon the rock in Horeb; and thou shalt smite the rock, and there shall come water out of it, that the people may drink.",
+        "Moses walks up to the bare cliff, and lifts the rod that struck the river.",
+        "!wait 500",
+        "!effect shake",
+        "!gaze 34,8",
+        "!wait 400",
+        "!set rock_open",
+        "!effect flash",
+        "!wait 900",
+        "!gaze me",
+        "It does not trickle. It roars. It comes out of solid rock and goes looking for the lowest ground, and people are running to meet it.",
+        "Miriam: There will be a song about this one too.",
+        "!learn ps105_41",
+        "You drink until you have to stop and breathe.",
+        "!wait 500",
+        "!effect shake",
+        "!emote 5 !",
+        "!emote me !",
+        "Then, from the far end of the camp, where the slow and the tired are still coming in, somebody screams.",
+        "@Exodus 17:8||Then came Amalek, and fought with Israel in Rephidim.",
+        "@Exodus 17:9|Moses|to morrow I will stand on the top of the hill with the rod of God in mine hand.",
+        "!set amalek",
+        "!card Chapter 8|Steady Hands",
+        "!warp rephidim ("
+       ]
+      }
+     ]
+    },
+    {
+     "at": "J",
+     "kind": "npc",
+     "look": "joshua",
+     "name": "Joshua",
+     "if": [
+      "amalek"
+     ],
+     "script": [
+      {
+       "if": [
+        "hill_done"
+       ],
+       "do": [
+        "Joshua has not sat down since it ended. He is going from tent to tent, asking after people by name."
+       ]
+      },
+      {
+       "do": [
+        "A young man called Joshua is choosing people to go with him. He looks at your face, and shakes his head, but not unkindly.",
+        "Joshua: Not you. He will need somebody up there. Go with them."
+       ]
+      }
+     ]
+    },
+    {
+     "at": "+",
+     "kind": "npc",
+     "look": "moses",
+     "name": "Moses",
+     "if": [
+      "hill_done"
+     ],
+     "script": [
+      {
+       "do": [
+        "Moses has built an altar here, stone upon stone, and given it a name.",
+        "@Exodus 17:15||And Moses built an altar, and called the name of it Jehovah-nissi",
+        "Zadok leans over and tells you what it means. \"The LORD is my banner.\""
+       ]
+      }
+     ]
+    },
+    {
+     "at": "/",
+     "kind": "prop",
+     "look": "altar",
+     "if": [
+      "hill_done"
+     ],
+     "script": [
+      {
+       "do": [
+        "An altar of rough stones. None of them has been cut."
+       ]
+      }
+     ]
+    },
+    {
+     "at": "B",
+     "kind": "npc",
+     "look": "mother",
+     "name": "Mother",
+     "script": [
+      {
+       "if": [
+        "hill_done"
+       ],
+       "do": [
+        "Mother: You were up there all day. Sit. No, sit. Drink something."
+       ]
+      },
+      {
+       "if": [
+        "amalek"
+       ],
+       "do": [
+        "Mother: Tirzah is under the cart, and she is staying there. Go up with Moses. Go."
+       ]
+      },
+      {
+       "if": [
+        "rock_open"
+       ],
+       "do": [
+        "Mother: Look at that. Look at it run."
+       ]
+      },
+      {
+       "do": [
+        "Mother: We have half a skin. I have hidden it from your sister, and from myself."
+       ]
+      }
+     ]
+    },
+    {
+     "at": "F",
+     "kind": "npc",
+     "look": "sister",
+     "name": "Tirzah",
+     "script": [
+      {
+       "if": [
+        "hill_done"
+       ],
+       "do": [
+        "Tirzah: It got dark, and then it was over, and everybody came back. I counted them."
+       ]
+      },
+      {
+       "if": [
+        "amalek"
+       ],
+       "do": [
+        "Tirzah: I am not scared. I am looking after the goat."
+       ]
+      },
+      {
+       "if": [
+        "rock_open"
+       ],
+       "do": [
+        "Tirzah: The rock is crying. It is happy crying."
+       ]
+      },
+      {
+       "do": [
+        "Tirzah: My tongue has gone furry."
+       ]
+      }
+     ]
+    },
+    {
+     "at": "G",
+     "kind": "npc",
+     "look": "man",
+     "name": "Officer",
+     "script": [
+      {
+       "if": [
+        "amalek"
+       ],
+       "do": [
+        "Officer: They came for the ones at the back. The slow ones. I went and stood at the back."
+       ]
+      },
+      {
+       "if": [
+        "rock_open"
+       ],
+       "do": [
+        "Officer: I had a stone in my hand. I want you to know I put it down before the water came. Just before."
+       ]
+      },
+      {
+       "do": [
+        "The officer is turning a stone over and over in his hand."
+       ]
+      }
+     ]
+    },
+    {
+     "at": "Y",
+     "kind": "npc",
+     "look": "meri",
+     "name": "Meri",
+     "if": [
+      "meri"
+     ],
+     "script": [
+      {
+       "if": [
+        "rock_open"
+       ],
+       "do": [
+        "Meri: Moses hit the river with that stick once, and it was blood. Now he hits a rock with it, and it is water. I like this one better."
+       ]
+      },
+      {
+       "do": [
+        "Meri: There is a crack in the ground shaped like a crocodile. I have been keeping it company."
+       ]
+      }
+     ]
+    },
+    {
+     "at": "7",
+     "kind": "npc",
+     "look": "trader",
+     "name": "Trader",
+     "script": [
+      {
+       "if": [
+        "rock_open"
+       ],
+       "do": [
+        "Trader: I keep telling them, Rephidim is dry. Everybody knows Rephidim is dry. Then I look round and there is a river.",
+        "!shop caravan"
+       ]
+      },
+      {
+       "do": [
+        "Trader: I have sold every skin of water I had. I did not charge for the last three. Do not tell anyone.",
+        "!shop caravan"
+       ]
+      }
+     ]
+    },
+    {
+     "at": "K",
+     "kind": "wisp",
+     "look": "doubt",
+     "battle": "reph_doubt",
+     "returns": true
+    },
+    {
+     "at": "U",
+     "kind": "wisp",
+     "look": "weariness",
+     "battle": "reph_weary",
+     "returns": true
+    },
+    {
+     "at": "8",
+     "kind": "prop",
+     "look": "cairn",
+     "script": [
+      {
+       "if": [
+        "mark2"
+       ],
+       "do": [
+        "Three flat stones and a round one. You have already copied the mark."
+       ]
+      },
+      {
+       "do": [
+        "Three flat stones, with a round one on top. It is tucked into the foot of the cliff, out of the wind.",
+        "Scratched on the round one is a shepherd's crook. It is an old mark, worn soft by the wind. Somebody used to bring a flock this way.",
+        "You draw the crook on your scrap of linen.",
+        "!give mark 1",
+        "!set mark2",
+        {
+         "if": [
+          "mark>=3"
+         ],
+         "do": [
+          "Three marks now. Whoever made them was always walking towards the mountain."
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "at": "<",
+     "kind": "trigger",
+     "under": ".",
+     "script": [
+      {
+       "if": [
+        "amalek"
+       ],
+       "do": [
+        "!warp hill @"
+       ]
+      },
+      {
+       "do": [
+        "A goat path climbs the hill. There is nothing for you up there today.",
+        "!back"
+       ]
+      }
+     ]
+    },
+    {
+     "at": "x",
+     "kind": "trigger",
+     "under": ".",
+     "script": [
+      {
+       "if": [
+        "hill_done"
+       ],
+       "do": [
+        "!card Chapter 9|The Mountain",
+        "@Exodus 19:2||For they were departed from Rephidim, and were come to the desert of Sinai, and had pitched in the wilderness; and there Israel camped before the mount.",
+        "!warp mount @"
+       ]
+      },
+      {
+       "do": [
+        "You cannot leave yet. Look behind you: the whole camp is still here.",
+        "!back"
+       ]
+      }
+     ]
+    }
+   ],
+   "music": "desert",
+   "at": [
+    68,
+    63
+   ],
+   "wild": [
+    [
+     "camel",
+     3
+    ],
+    [
+     "coney",
+     2
+    ],
+    [
+     "ibex",
+     2
+    ],
+    [
+     "quail",
+     1
+    ]
+   ]
+  },
+  {
+   "id": "hill",
+   "name": "The top of the hill",
+   "fill": ".",
+   "light": [
+    {
+     "if": [
+      "held"
+     ],
+     "is": "dusk"
+    },
+    {
+     "is": "day"
+    }
+   ],
+   "rows": [
+    "^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+    "^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+    "^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+    "^^.^^^^.^..^...^^^......^^^^",
+    "^..........................^",
+    "^.......o..........2.......^",
+    "^^........................^^",
+    "^^...........M............^^",
+    "^^.........N....O....o....^^",
+    "^^........................^^",
+    "^..........................^",
+    "^...1....o.................^",
+    "^......................3...^",
+    "^^....$...........o.......^^",
+    "^^........................^^",
+    "^............@.............^",
+    "^^^^.^^^^.^.....^^.^..^.^.^^",
+    "^^^^^^^^^^^^xxxx^^^^^^^^^^^^"
+   ],
+   "onEnter": [
+    {
+     "if": [
+      "!hill_seen"
+     ],
+     "do": [
+      "!set hill_seen",
+      "From up here you can see the whole valley. It is full of dust and shouting, and you cannot tell who is who.",
+      "@Exodus 17:11||And it came to pass, when Moses held up his hand, that Israel prevailed: and when he let down his hand, Amalek prevailed."
+     ]
+    }
+   ],
+   "entities": [
+    {
+     "at": "@",
+     "kind": "spot"
+    },
+    {
+     "at": "$",
+     "kind": "pickup",
+     "look": "bead",
+     "script": [
+      {
+       "do": [
+        "!give bead 3",
+        "!gone",
+        "You find three small carnelian beads in the dust."
+       ]
+      }
+     ]
+    },
+    {
+     "at": "M",
+     "kind": "npc",
+     "look": "moses",
+     "name": "Moses",
+     "script": [
+      {
+       "if": [
+        "hill_done"
+       ],
+       "do": [
+        "Moses is asleep where he sits. Nobody is going to wake him."
+       ]
+      },
+      {
+       "if": [
+        "flatstone>=1"
+       ],
+       "do": [
+        "You and Caleb set the stone down behind him. Moses sits, and shuts his eyes for one breath.",
+        "@Exodus 17:12||they took a stone, and put it under him, and he sat thereon; and Aaron and Hur stayed up his hands, the one on the one side, and the other on the other side",
+        "!take flatstone 1",
+        "!move N R",
+        "!face N U",
+        "!move O LL",
+        "!face O U",
+        "!set held",
+        "The sun crawls. You fetch water. You hold an elbow. You shift a foot, and put it back. Nobody down there can see any of this.",
+        "Your eyes close by themselves. It would be so easy to let go for a moment. Only for a moment.",
+        "Miriam: Not on your own strength. Here. Borrow this.",
+        "!learn is40_31",
+        "!battle amalek",
+        "The heaviness lifts off you like a wet cloak. You look up. The rod has not moved.",
+        "@Exodus 17:12||and his hands were steady until the going down of the sun.",
+        "The dust in the valley thins and settles. Amalek has gone. Joshua's people are walking home, slowly, holding one another up.",
+        "!heart 3",
+        "!set hill_done",
+        "Everyone in your party gains 3 heart."
+       ]
+      },
+      {
+       "do": [
+        "Both his arms are in the air, and both of them are trembling. The rod dips. Far below, a cry goes up. He lifts it again.",
+        "He cannot stand like this until dark. He needs something to sit on, wide and flat."
+       ]
+      }
+     ]
+    },
+    {
+     "at": "N",
+     "kind": "npc",
+     "look": "aaron",
+     "name": "Aaron",
+     "script": [
+      {
+       "if": [
+        "hill_done"
+       ],
+       "do": [
+        "Aaron cannot straighten his arms. He seems pleased about it."
+       ]
+      },
+      {
+       "do": [
+        "Aaron: He has been standing since sunrise. Find him a seat. We will see to his hands."
+       ]
+      }
+     ]
+    },
+    {
+     "at": "O",
+     "kind": "npc",
+     "look": "hur",
+     "name": "Hur",
+     "script": [
+      {
+       "if": [
+        "hill_done"
+       ],
+       "do": [
+        "Hur: Two are better than one. Three was better still."
+       ]
+      },
+      {
+       "do": [
+        "Hur is watching the rod. Every time it dips, so does his face."
+       ]
+      }
+     ]
+    },
+    {
+     "at": "1",
+     "kind": "prop",
+     "look": "roundstone",
+     "script": [
+      {
+       "do": [
+        "It is a good size, but round. He would roll straight off the hill."
+       ]
+      }
+     ]
+    },
+    {
+     "at": "2",
+     "kind": "prop",
+     "look": "roundstone",
+     "script": [
+      {
+       "do": [
+        "You could lift this one by yourself, which means it is too small."
+       ]
+      }
+     ]
+    },
+    {
+     "at": "3",
+     "kind": "prop",
+     "look": "flatstone",
+     "if": [
+      "!stone_moved"
+     ],
+     "script": [
+      {
+       "do": [
+        "Wide, flat and very heavy. This one.",
+        "You get your fingers under one edge, and Caleb takes the other.",
+        "!give flatstone 1",
+        "!set stone_moved"
+       ]
+      }
+     ]
+    },
+    {
+     "at": "x",
+     "kind": "trigger",
+     "under": ".",
+     "script": [
+      {
+       "if": [
+        "hill_done"
+       ],
+       "do": [
+        "!warp rephidim ("
+       ]
+      },
+      {
+       "do": [
+        "You cannot go down. They need you up here.",
+        "!back"
+       ]
+      }
+     ]
+    }
+   ],
+   "music": "night",
+   "at": [
+    68,
+    63
+   ]
+  },
+  {
+   "id": "mount",
+   "name": "The camp before the mountain",
+   "fill": ".",
+   "light": [
+    {
+     "if": [
+      "third",
+      "!covenant"
+     ],
+     "is": "storm"
+    },
+    {
+     "is": "day"
+    }
+   ],
+   "rows": [
+    "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+    "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+    "^.^.^..^..^^^^^^^^^^^^^^^^^^^^^^^^^^^.^.^^^^.....^",
+    "^^..........^^^^^^^^^^^^^^^^^^^^^^^^^^^.........^^",
+    "^^.........^^^^^^^^^^^^^^^^^^^^^^^^^^^^^........^^",
+    "^........^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^.......^",
+    "^......^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^.....^",
+    "^^....^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^...^^",
+    "^^..^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^.^^",
+    "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^....<^",
+    "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^..].<^",
+    "^^..............................................^^",
+    "^^.vvvvv......................................!.^^",
+    "^^.vvvvv...1........2.........3........4........^^",
+    "^^.vvvvv.................&..................5...^^",
+    "^.....X...............0.......9.....o...vvv......^",
+    "^...........o.....0.........0...0.......vvv......^",
+    "^...$...................9...............vvv......^",
+    "^^.......Tu..........9................Q/........^^",
+    "^^.............I..................Tu............^^",
+    "..........................M.G.............vvvvv.^^",
+    ".@......................J.................vvvvv..^",
+    "................................H?+.......vvvvv.^^",
+    "..............Y.........................Tuvvvvv.^^",
+    "^...............Tu..(.......Tu...................^",
+    "^^...~~~~~.........B........................$...^^",
+    "^^...~~~~~.U........{F..............7...........^^",
+    "^^...~~~~~.............Tu.....L[..........K.....^^",
+    "^^............................vvvvvv............^^",
+    "^.^^^.^..^..^^..^..^^^.^.^^^..^^^v^^.^^.^^..^^^^^^",
+    "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^"
+   ],
+   "pillar": [
+    25,
+    2
+   ],
+   "changing": {
+    "1": {
+     "flag": "b1",
+     "on": "o",
+     "off": "."
+    },
+    "2": {
+     "flag": "b2",
+     "on": "o",
+     "off": "."
+    },
+    "3": {
+     "flag": "b3",
+     "on": "o",
+     "off": "."
+    },
+    "4": {
+     "flag": "b4",
+     "on": "o",
+     "off": "."
+    }
+   },
+   "onEnter": [
+    {
+     "if": [
+      "!mount_seen"
+     ],
+     "do": [
+      "!set mount_seen",
+      "!gaze 25,4",
+      "!wait 1200",
+      "!gaze me",
+      "Nobody told you to stop. The whole camp just did, all together, and looked up."
+     ]
+    }
+   ],
+   "entities": [
+    {
+     "at": "@",
+     "kind": "spot"
+    },
+    {
+     "at": "(",
+     "kind": "spot"
+    },
+    {
+     "at": "$",
+     "kind": "pickup",
+     "look": "bead",
+     "script": [
+      {
+       "do": [
+        "!give bead 3",
+        "!gone",
+        "You find three small carnelian beads in the dust."
+       ]
+      }
+     ]
+    },
+    {
+     "at": "J",
+     "kind": "npc",
+     "look": "jethro",
+     "name": "Jethro",
+     "if": [
+      "!third"
+     ],
+     "script": [
+      {
+       "if": [
+        "judged"
+       ],
+       "do": [
+        "Jethro is packing. He has a long road home, and he looks like a man with one thing less to worry about.",
+        "Jethro: He was always the same. He would carry the whole flock if you let him."
+       ]
+      },
+      {
+       "if": [
+        "m1",
+        "m2",
+        "m3"
+       ],
+       "do": [
+        "You tell him about the goat, and the pot, and the jar. He laughs out loud at the goat.",
+        "@Exodus 18:23|Jethro|then thou shalt be able to endure, and all this people shall also go to their place in peace.",
+        "Moses has gone. While you were settling small matters, he has had time to climb the mountain.",
+        "Then you see him, coming down between the rocks, very small, and in no hurry.",
+        "!heart 3",
+        "!set judged",
+        "Everyone in your party gains 3 heart."
+       ]
+      },
+      {
+       "if": [
+        "matters"
+       ],
+       "do": [
+        "@Exodus 18:22|Jethro|every small matter they shall judge: so shall it be easier for thyself, and they shall bear the burden with thee."
+       ]
+      },
+      {
+       "do": [
+        "An old man in the clothes of Midian has ridden in with a woman and two boys. Moses ran to meet them. You have never seen Moses run.",
+        "@Exodus 18:10|Jethro|Blessed be the LORD, who hath delivered you out of the hand of the Egyptians",
+        "That was last night. This morning Moses sat down to settle people's quarrels. It is nearly evening, and the line still goes out of sight.",
+        "!emote J ...",
+        "@Exodus 18:14|Jethro|why sittest thou thyself alone, and all the people stand by thee from morning unto even?",
+        "@Exodus 18:18|Jethro|for this thing is too heavy for thee; thou art not able to perform it thyself alone.",
+        "Moses, who has argued with Pharaoh, does not argue with this.",
+        "@Exodus 18:24||So Moses hearkened to the voice of his father in law, and did all that he had said.",
+        "He chooses people he can trust to take the small matters. Caleb is one. Caleb looks at the length of the line, and then at you.",
+        "Caleb: Three each?",
+        "!set matters"
+       ]
+      }
+     ]
+    },
+    {
+     "at": "M",
+     "kind": "npc",
+     "look": "moses",
+     "name": "Moses",
+     "if": [
+      "!third"
+     ],
+     "script": [
+      {
+       "if": [
+        "prepare"
+       ],
+       "do": [
+        "Moses is telling everyone the same thing.",
+        "@Exodus 19:15|Moses|Be ready against the third day"
+       ]
+      },
+      {
+       "if": [
+        "judged"
+       ],
+       "do": [
+        "@Exodus 19:4|The word of the LORD|Ye have seen what I did unto the Egyptians, and how I bare you on eagles' wings, and brought you unto myself.",
+        "@Exodus 19:5|The word of the LORD|ye shall be a peculiar treasure unto me above all people: for all the earth is mine",
+        "A treasure. They used to count you with the bricks.",
+        "!learn ex19_4",
+        "!emote H !",
+        "!emote Q !",
+        "@Exodus 19:8|The people|All that the LORD hath spoken we will do.",
+        "@Exodus 19:10|The word of the LORD|sanctify them to day and to morrow, and let them wash their clothes",
+        "@Exodus 19:12|The word of the LORD|And thou shalt set bounds unto the people round about, saying, Take heed to yourselves, that ye go not up into the mount",
+        "There is a pool in the west for the washing. There are four heaps of stones along the foot of the mountain.",
+        "!set prepare"
+       ]
+      },
+      {
+       "if": [
+        "!judged"
+       ],
+       "do": [
+        "Two people are explaining something to Moses, both at once. He is nodding at each of them in turn."
+       ]
+      }
+     ]
+    },
+    {
+     "at": "G",
+     "kind": "npc",
+     "look": "woman",
+     "name": "Zipporah",
+     "if": [
+      "!third"
+     ],
+     "script": [
+      {
+       "do": [
+        "Zipporah: He told me about the sea. I said, start again, and leave nothing out."
+       ]
+      }
+     ]
+    },
+    {
+     "at": "H",
+     "kind": "npc",
+     "look": "man",
+     "name": "Herdsman",
+     "if": [
+      "!third"
+     ],
+     "script": [
+      {
+       "if": [
+        "m1"
+       ],
+       "do": [
+        "Herdsman: She walked straight past me. Well. I suppose that is an answer."
+       ]
+      },
+      {
+       "if": [
+        "matters"
+       ],
+       "do": [
+        "Herdsman: That is my goat!",
+        "Neighbour: That is my goat!",
+        "The goat is eating the herdsman's sleeve.",
+        {
+         "ask": "Whose goat is it?",
+         "options": [
+          {
+           "text": "Let the goat decide",
+           "do": [
+            "You ask them both to step back, and let go of the rope. The goat yawns. Then she trots over to the neighbour, and leans on his knees.",
+            "!set m1",
+            "Herdsman: They do all look alike.",
+            {
+             "if": [
+              "m1",
+              "m2",
+              "m3"
+             ],
+             "do": [
+              "That is all three. Go and tell Jethro."
+             ]
+            }
+           ]
+          },
+          {
+           "text": "Cut it in half",
+           "do": [
+            "Both men stare at you. So does the goat. Caleb coughs. Perhaps think again."
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "do": [
+        "Herdsman: We have been in this line since breakfast. So has the goat."
+       ]
+      }
+     ]
+    },
+    {
+     "at": "+",
+     "kind": "npc",
+     "look": "man",
+     "name": "Neighbour",
+     "if": [
+      "!third"
+     ],
+     "script": [
+      {
+       "if": [
+        "m1"
+       ],
+       "do": [
+        "Neighbour: I knew her by the ear."
+       ]
+      },
+      {
+       "do": [
+        "Neighbour: Speak to him. I am not speaking to him."
+       ]
+      }
+     ]
+    },
+    {
+     "at": "?",
+     "kind": "npc",
+     "look": "goat",
+     "name": "Goat",
+     "if": [
+      "!third"
+     ],
+     "script": [
+      {
+       "do": [
+        "The goat has no opinion."
+       ]
+      }
+     ]
+    },
+    {
+     "at": "Q",
+     "kind": "npc",
+     "look": "woman",
+     "name": "Woman with a pot",
+     "if": [
+      "!third"
+     ],
+     "script": [
+      {
+       "if": [
+        "m2"
+       ],
+       "do": [
+        "Woman with a pot: It leaks a little. So do I, in the mornings."
+       ]
+      },
+      {
+       "if": [
+        "matters"
+       ],
+       "do": [
+        "Woman with a pot: I lent her a good pot, and she gave me back a cracked one!",
+        "Young mother: It was cracked already! Nearly.",
+        {
+         "ask": "The pot is cracked. Now what?",
+         "options": [
+          {
+           "text": "Mend it together",
+           "do": [
+            "You find pitch, and a strip of linen. One holds and the other winds. By the time it is dry they are talking about their children.",
+            "!set m2",
+            {
+             "if": [
+              "m1",
+              "m2",
+              "m3"
+             ],
+             "do": [
+              "That is all three. Go and tell Jethro."
+             ]
+            }
+           ]
+          },
+          {
+           "text": "She must buy a new one",
+           "do": [
+            "She turns out her purse. There is one bead in it. Now there are two unhappy women and one cracked pot. Perhaps think again."
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "do": [
+        "Woman with a pot: Some of us have been waiting since dawn."
+       ]
+      }
+     ]
+    },
+    {
+     "at": "/",
+     "kind": "npc",
+     "look": "mother",
+     "name": "Young mother",
+     "if": [
+      "!third"
+     ],
+     "script": [
+      {
+       "do": [
+        "Young mother: It was a very old pot."
+       ]
+      }
+     ]
+    },
+    {
+     "at": "L",
+     "kind": "npc",
+     "look": "child",
+     "name": "Boy with a stick",
+     "if": [
+      "!third"
+     ],
+     "script": [
+      {
+       "if": [
+        "m3"
+       ],
+       "do": [
+        "Boy with a stick: We made the pieces into a road for ants."
+       ]
+      },
+      {
+       "if": [
+        "matters"
+       ],
+       "do": [
+        "There is a broken jar on the ground, and two boys looking at the sky.",
+        "Boy with a stick: He did it.",
+        "Small boy: He did it.",
+        {
+         "ask": "Who broke the jar?",
+         "options": [
+          {
+           "text": "Ask who will help clear it up",
+           "do": [
+            "Both hands go up at once. It seems they were both rather hoping to be asked.",
+            "!set m3",
+            {
+             "if": [
+              "m1",
+              "m2",
+              "m3"
+             ],
+             "do": [
+              "That is all three. Go and tell Jethro."
+             ]
+            }
+           ]
+          },
+          {
+           "text": "Shout until somebody owns up",
+           "do": [
+            "Now there are two boys crying, and the jar is still broken. Perhaps think again."
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "do": [
+        "Boy with a stick: We are not doing anything."
+       ]
+      }
+     ]
+    },
+    {
+     "at": "[",
+     "kind": "npc",
+     "look": "child",
+     "name": "Small boy",
+     "if": [
+      "!third"
+     ],
+     "script": [
+      {
+       "do": [
+        "Small boy: It was like that when we got here."
+       ]
+      }
+     ]
+    },
+    {
+     "at": "U",
+     "kind": "prop",
+     "look": "basket",
+     "script": [
+      {
+       "if": [
+        "washed"
+       ],
+       "do": [
+        "Everyone's robes are spread out on the rocks to dry. The whole hillside is the colour of a market."
+       ]
+      },
+      {
+       "if": [
+        "prepare"
+       ],
+       "do": [
+        "You wade in up to your knees and scrub. The water goes brown, and then red. That is brick dust. It is still coming out, after all this time.",
+        "You wring out your robe, and hold it up. You had no idea it was that colour.",
+        "!set washed"
+       ]
+      },
+      {
+       "do": [
+        "Somebody's washing. Beside it there is a pool, clear and cold."
+       ]
+      }
+     ]
+    },
+    {
+     "at": "1",
+     "kind": "prop",
+     "look": "rubble",
+     "if": [
+      "!b1"
+     ],
+     "script": [
+      {
+       "if": [
+        "prepare"
+       ],
+       "do": [
+        "You heave the stones up into a pillar as high as your chest. Nobody can say they did not see it.",
+        "!set b1",
+        {
+         "if": [
+          "b1",
+          "b2",
+          "b3",
+          "b4"
+         ],
+         "do": [
+          "That is the last of the four."
+         ]
+        }
+       ]
+      },
+      {
+       "do": [
+        "A heap of loose stones, near the foot of the mountain."
+       ]
+      }
+     ]
+    },
+    {
+     "at": "2",
+     "kind": "prop",
+     "look": "rubble",
+     "if": [
+      "!b2"
+     ],
+     "script": [
+      {
+       "if": [
+        "prepare"
+       ],
+       "do": [
+        "You heave the stones up into a pillar as high as your chest. Nobody can say they did not see it.",
+        "!set b2",
+        {
+         "if": [
+          "b1",
+          "b2",
+          "b3",
+          "b4"
+         ],
+         "do": [
+          "That is the last of the four."
+         ]
+        }
+       ]
+      },
+      {
+       "do": [
+        "A heap of loose stones, near the foot of the mountain."
+       ]
+      }
+     ]
+    },
+    {
+     "at": "3",
+     "kind": "prop",
+     "look": "rubble",
+     "if": [
+      "!b3"
+     ],
+     "script": [
+      {
+       "if": [
+        "prepare"
+       ],
+       "do": [
+        "You heave the stones up into a pillar as high as your chest. Nobody can say they did not see it.",
+        "!set b3",
+        {
+         "if": [
+          "b1",
+          "b2",
+          "b3",
+          "b4"
+         ],
+         "do": [
+          "That is the last of the four."
+         ]
+        }
+       ]
+      },
+      {
+       "do": [
+        "A heap of loose stones, near the foot of the mountain."
+       ]
+      }
+     ]
+    },
+    {
+     "at": "4",
+     "kind": "prop",
+     "look": "rubble",
+     "if": [
+      "!b4"
+     ],
+     "script": [
+      {
+       "if": [
+        "prepare"
+       ],
+       "do": [
+        "You heave the stones up into a pillar as high as your chest. Nobody can say they did not see it.",
+        "!set b4",
+        {
+         "if": [
+          "b1",
+          "b2",
+          "b3",
+          "b4"
+         ],
+         "do": [
+          "That is the last of the four."
+         ]
+        }
+       ]
+      },
+      {
+       "do": [
+        "A heap of loose stones, near the foot of the mountain."
+       ]
+      }
+     ]
+    },
+    {
+     "at": "B",
+     "kind": "npc",
+     "look": "mother",
+     "name": "Mother",
+     "script": [
+      {
+       "if": [
+        "covenant"
+       ],
+       "do": [
+        "Mother: I told your father, before you were born, that we would see something one day. I had no idea what I was talking about."
+       ]
+      },
+      {
+       "if": [
+        "third"
+       ],
+       "do": [
+        "Mother: Hold my hand. Never mind how old you are."
+       ]
+      },
+      {
+       "if": [
+        "washed",
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+       ],
+       "do": [
+        "Mother has laid out clean clothes for everyone. Nobody is hungry tonight, but nobody can sleep.",
+        "!card The third day|In the morning",
+        "!set third",
+        "!warp mount (",
+        "!effect flash",
+        "!effect shake",
+        "!emote B !",
+        "!emote F !",
+        "@Exodus 19:16||there were thunders and lightnings, and a thick cloud upon the mount, and the voice of the trumpet exceeding loud; so that all the people that was in the camp trembled.",
+        "The ground is moving. It is coming up through the soles of your feet.",
+        "Miriam: {name}. Look at me. Say this with me, and then walk.",
+        "!learn ps46_2"
+       ]
+      },
+      {
+       "if": [
+        "prepare"
+       ],
+       "do": [
+        "Mother: The day after tomorrow. Clean clothes, he said, and nobody is to cross the stones."
+       ]
+      },
+      {
+       "do": [
+        "Mother: Three months since we left. I keep waking up to go to the brick field."
+       ]
+      }
+     ]
+    },
+    {
+     "at": "F",
+     "kind": "npc",
+     "look": "sister",
+     "name": "Tirzah",
+     "script": [
+      {
+       "if": [
+        "covenant"
+       ],
+       "do": [
+        "Tirzah: I stood still the whole time. The whole time, {name}."
+       ]
+      },
+      {
+       "if": [
+        "third"
+       ],
+       "do": [
+        "Tirzah has both hands over her ears, and is staring at the mountain with her mouth open."
+       ]
+      },
+      {
+       "do": [
+        "Tirzah: It is only a mountain. Why is everybody whispering?"
+       ]
+      }
+     ]
+    },
+    {
+     "at": "{",
+     "kind": "prop",
+     "look": "fire",
+     "script": [
+      {
+       "do": [
+        "The fire has burned low."
+       ]
+      }
+     ]
+    },
+    {
+     "at": "I",
+     "kind": "npc",
+     "look": "elder",
+     "name": "Zadok",
+     "script": [
+      {
+       "if": [
+        "holy"
+       ],
+       "do": [
+        "Zadok takes off his sandals, then and there, and says nothing for some time.",
+        "Zadok: Four hundred and thirty years of asking whether anyone had heard us. And somebody had. He was keeping sheep."
+       ]
+      },
+      {
+       "if": [
+        "!zadok_marks"
+       ],
+       "do": [
+        "Zadok: You have been copying the shepherd's marks! I passed two of those on the way, and drew them. Here, have mine.",
+        {
+         "if": [
+          "!mark1"
+         ],
+         "do": [
+          "!give mark 1",
+          "!set mark1"
+         ]
+        },
+        {
+         "if": [
+          "!mark2"
+         ],
+         "do": [
+          "!give mark 1",
+          "!set mark2"
+         ]
+        },
+        "Zadok: Moses kept sheep in these hills for forty years, before he ever came back for us. I think they are his.",
+        "Zadok: Look for a third one, over in the east. And then look for a path.",
+        "!set zadok_marks"
+       ]
+      },
+      {
+       "do": [
+        "Zadok: He came home to this mountain with a flock. Only a rather larger one."
+       ]
+      }
+     ]
+    },
+    {
+     "at": "Y",
+     "kind": "npc",
+     "look": "meri",
+     "name": "Meri",
+     "if": [
+      "meri"
+     ],
+     "script": [
+      {
+       "if": [
+        "covenant"
+       ],
+       "do": [
+        "Meri: They said \"all the people\". I asked your mother, does that mean me? She said, who do you think is standing here?"
+       ]
+      },
+      {
+       "do": [
+        "Meri: In Egypt the gods all have faces. Jackals, and hawks. Here there is only the mountain, and it is looking at me."
+       ]
+      }
+     ]
+    },
+    {
+     "at": "7",
+     "kind": "npc",
+     "look": "trader",
+     "name": "Trader",
+     "script": [
+      {
+       "if": [
+        "prepare"
+       ],
+       "do": [
+        "Trader: Even I have washed. Do not look so surprised. Buy something, before my hands start shaking.",
+        "!shop sinai"
+       ]
+      },
+      {
+       "do": [
+        "Trader: The whole camp in one place, and nobody going anywhere. This is the best day of my working life.",
+        "!shop sinai"
+       ]
+      }
+     ]
+    },
+    {
+     "at": "5",
+     "kind": "prop",
+     "look": "cairn",
+     "script": [
+      {
+       "if": [
+        "mark3"
+       ],
+       "do": [
+        "Three flat stones and a round one. You have already copied the mark."
+       ]
+      },
+      {
+       "do": [
+        "Three flat stones, with a round one on top. The round stone has been set down very carefully.",
+        "Scratched on the round one is a shepherd's crook. It is an old mark, worn soft by the wind. Somebody used to bring a flock this way.",
+        "You draw the crook on your scrap of linen.",
+        "!give mark 1",
+        "!set mark3",
+        {
+         "if": [
+          "mark>=3"
+         ],
+         "do": [
+          "Three marks now. Whoever made them was always walking towards the mountain."
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "at": "!",
+     "kind": "npc",
+     "look": "man",
+     "name": "Officer",
+     "script": [
+      {
+       "if": [
+        "covenant"
+       ],
+       "do": [
+        "Officer: \"Out of the house of bondage.\" He said it first. Before any of the rules. We were already out."
+       ]
+      },
+      {
+       "if": [
+        "third"
+       ],
+       "do": [
+        "Officer: I looked back. Then I looked at you, and you had not gone. So."
+       ]
+      },
+      {
+       "if": [
+        "judged"
+       ],
+       "do": [
+        "Officer: They have asked me to be a ruler of ten. Ten people! I said, what do I count? They said, nothing. You just look after them."
+       ]
+      },
+      {
+       "do": [
+        "Officer: I came over here to be alone. It turns out I do not like it any more."
+       ]
+      }
+     ]
+    },
+    {
+     "at": "0",
+     "kind": "npc",
+     "look": "man",
+     "name": "Man of Israel",
+     "if": [
+      "third"
+     ],
+     "script": [
+      {
+       "do": [
+        "He cannot take his eyes off the mountain."
+       ]
+      }
+     ]
+    },
+    {
+     "at": "9",
+     "kind": "npc",
+     "look": "woman",
+     "name": "Woman of Israel",
+     "if": [
+      "third"
+     ],
+     "script": [
+      {
+       "if": [
+        "!covenant"
+       ],
+       "do": [
+        "Her lips are moving. You cannot hear a word over the thunder."
+       ]
+      },
+      {
+       "do": [
+        "She is saying the words over, one at a time, so as not to lose any."
+       ]
+      }
+     ]
+    },
+    {
+     "at": "&",
+     "kind": "npc",
+     "look": "moses",
+     "name": "Moses",
+     "if": [
+      "third"
+     ],
+     "script": [
+      {
+       "if": [
+        "covenant"
+       ],
+       "do": [
+        "Under the hill stand twelve pillars of stone, one for every tribe. Moses is resting his hand on the last of them."
+       ]
+      },
+      {
+       "do": [
+        "@Exodus 19:17||And Moses brought forth the people out of the camp to meet with God; and they stood at the nether part of the mount.",
+        "!gaze 25,4",
+        "!effect shake",
+        "!wait 500",
+        "@Exodus 19:18||And mount Sinai was altogether on a smoke, because the LORD descended upon it in fire",
+        "!effect flash",
+        "!wait 500",
+        "!gaze me",
+        "The trumpet goes on, louder and louder, and no one is blowing it. Then everything stops.",
+        "!wait 900",
+        "@Exodus 20:1||And God spake all these words, saying,",
+        "@Exodus 20:2||I am the LORD thy God, which have brought thee out of the land of Egypt, out of the house of bondage.",
+        "!learn ex20_2",
+        "@Exodus 20:3||Thou shalt have no other gods before me.",
+        "@Exodus 20:4||Thou shalt not make unto thee any graven image",
+        "@Exodus 20:7||Thou shalt not take the name of the LORD thy God in vain",
+        "@Exodus 20:8||Remember the sabbath day, to keep it holy.",
+        "@Exodus 20:12||Honour thy father and thy mother",
+        "@Exodus 20:13||Thou shalt not kill.",
+        "@Exodus 20:14||Thou shalt not commit adultery.",
+        "@Exodus 20:15||Thou shalt not steal.",
+        "@Exodus 20:16||Thou shalt not bear false witness against thy neighbour.",
+        "@Exodus 20:17||Thou shalt not covet",
+        "!effect shake",
+        "!effect flash",
+        "@Exodus 20:18||and when the people saw it, they removed, and stood afar off.",
+        "All round you they are backing away. Every part of you wants to go with them, and cover your face, and not be seen.",
+        "@Exodus 20:20|Moses|Fear not: for God is come to prove you, and that his fear may be before your faces, that ye sin not.",
+        "!learn ex20_20",
+        "!battle hiding",
+        "You take your hands away from your face. You are still here. You were seen the whole time, and you are still here.",
+        "@Exodus 20:21||And the people stood afar off, and Moses drew near unto the thick darkness where God was.",
+        "Days later he comes down, and builds an altar under the hill, and round it he sets up twelve pillars, one for every tribe. Then he reads it all aloud.",
+        "@Exodus 24:7|The people|All that the LORD hath said will we do, and be obedient.",
+        "The officer says it. Meri says it. Zadok says it twice.",
+        "!set covenant",
+        "!end"
+       ]
+      }
+     ]
+    },
+    {
+     "at": "K",
+     "kind": "wisp",
+     "look": "weariness",
+     "battle": "reph_weary",
+     "if": [
+      "!third"
+     ],
+     "returns": true
+    },
+    {
+     "at": "X",
+     "kind": "wisp",
+     "look": "doubt",
+     "battle": "reph_doubt",
+     "if": [
+      "!third"
+     ],
+     "returns": true
+    },
+    {
+     "at": "<",
+     "kind": "trigger",
+     "under": ".",
+     "script": [
+      {
+       "if": [
+        "mark>=3"
+       ],
+       "do": [
+        "!warp fold @"
+       ]
+      },
+      {
+       "do": [
+        "The rocks close in, and the path divides, and divides again. A shepherd would know the way. A shepherd might have marked it.",
+        "!back"
+       ]
+      }
+     ]
+    },
+    {
+     "at": "]",
+     "kind": "spot"
+    }
+   ],
+   "music": "mount",
+   "at": [
+    84,
+    80
+   ],
+   "wild": [
+    [
+     "lion",
+     1
+    ],
+    [
+     "eagle",
+     1
+    ],
+    [
+     "ibex",
+     2
+    ],
+    [
+     "hind",
+     2
+    ],
+    [
+     "camel",
+     1
+    ]
+   ]
+  },
+  {
+   "id": "fold",
+   "name": "The shepherd's hollow",
+   "fill": "\"",
+   "light": [
+    {
+     "if": [
+      "third",
+      "!covenant"
+     ],
+     "is": "storm"
+    },
+    {
+     "is": "day"
+    }
+   ],
+   "rows": [
+    "^^^^^^^^^^^^^^^^^^^",
+    "^^^^^^^^^^^^^^^^^^^",
+    "^^^^^^^^^^^^^^^^^^^",
+    "^^^^^\"\"\"^^\"\"\"^\"^^\"^",
+    "^^\"\"\"\"o\"\"\"\"\"\"$\"\"\"^^",
+    "^^\"\"\"\"\"\"\"1\"\"\"\"\"\"\"^^",
+    "^\"\"\"2\"\"\"\"\"\"\"\"\"\"\"\"\"^",
+    "^\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"^",
+    "^^\"\"\"\"\"\"\"\"\"\"\"\"o\"\"^^",
+    "^^\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"^^",
+    "^\"\"\"\"$\"\"\"\"\"\"\"\"\"o\"\"^",
+    "^\"\"\"\"\"\"\"\"@\"\"\"\"\"\"\"\"^",
+    "^^^\"^^\"^\"\"\"^\"\"^\"\"^^",
+    "^^^^^^^^xxx^^^^^^^^"
+   ],
+   "onEnter": [
+    {
+     "if": [
+      "!fold"
+     ],
+     "do": [
+      "!set fold",
+      "The path squeezes between two rocks, and opens. Grass. You can hear bees."
+     ]
+    }
+   ],
+   "entities": [
+    {
+     "at": "@",
+     "kind": "spot"
+    },
+    {
+     "at": "$",
+     "kind": "pickup",
+     "look": "bead",
+     "script": [
+      {
+       "do": [
+        "!give bead 3",
+        "!gone",
+        "You find three small carnelian beads in the dust."
+       ]
+      }
+     ]
+    },
+    {
+     "at": "1",
+     "kind": "prop",
+     "look": "bush",
+     "script": [
+      {
+       "if": [
+        "holy"
+       ],
+       "do": [
+        "A thorn bush, and quiet, and grass under your bare feet."
+       ]
+      },
+      {
+       "do": [
+        "A thorn bush. It is green all over. There is nothing strange about it, except that the birds have gone quiet, and so have you.",
+        "Without quite deciding to, you take off your sandals.",
+        "@Exodus 3:5|The word of the LORD|put off thy shoes from off thy feet, for the place whereon thou standest is holy ground.",
+        "It was here. One shepherd, with somebody else's sheep, and nobody watching. And this was said to him:",
+        "@Exodus 3:12|The word of the LORD|When thou hast brought forth the people out of Egypt, ye shall serve God upon this mountain.",
+        "!wait 500",
+        "You turn round. Between the rocks you can see the tents, right to the edge of the desert. All of them. All of you.",
+        "!learn ps121_2",
+        "!heart 4",
+        "!set holy",
+        "Your courage grows. Everyone in your party gains 4 heart."
+       ]
+      }
+     ]
+    },
+    {
+     "at": "2",
+     "kind": "prop",
+     "look": "basket",
+     "script": [
+      {
+       "do": [
+        "An old wool basket, bleached white, with a bird's nest in it. It has been here a very long time."
+       ]
+      }
+     ]
+    },
+    {
+     "at": "x",
+     "kind": "trigger",
+     "under": "\"",
+     "script": [
+      {
+       "do": [
+        "!warp mount ]"
+       ]
+      }
+     ]
+    }
+   ],
+   "music": "cave",
+   "at": [
+    84,
+    80
    ]
   }
  ]

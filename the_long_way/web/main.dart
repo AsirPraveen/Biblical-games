@@ -322,7 +322,7 @@ void showAbout() => _over('night', 'page', [
   el(
     'p',
     'story',
-    'This is a story set inside the book of Exodus, chapters 5 to 15. '
+    'This is a story set inside the book of Exodus, chapters 5 to 24. '
         'What God does, and what Moses says, is quoted from the King James '
         'Bible.',
   ),
@@ -331,9 +331,10 @@ void showAbout() => _over('night', 'page', [
     '',
     'Your family, old Zadok, Meri, the traders and the people you meet are '
         'invented. So are the five stones, though the words on them are real: '
-        'they come from Genesis 15 and 50. Caleb and Miriam are in the Bible, '
-        'but most of what they say here is not, and the Bible does not tell '
-        'us where Caleb was that night.',
+        'they come from Genesis 15 and 50. Caleb, Miriam, Joshua, Hur, Jethro '
+        'and Zipporah are in the Bible, but most of what they say here is '
+        'not, except where a verse is shown. The Bible does not tell us where '
+        'Caleb was that night, or what the bush looked like afterwards.',
   ),
   el(
     'p',
@@ -359,26 +360,26 @@ Future<void> _ending(GameState state) {
     'night',
     'page',
     [
-      el('p', 'step', 'End of the first part'),
-      el('h2', '', 'The pillar moves on'),
+      el('p', 'step', 'End of the second part'),
+      el('h2', '', 'Before the mountain'),
       el(
         'p',
         'scripture',
-        'He took not away the pillar of the cloud by day, nor the pillar of '
-            'fire by night, from before the people.',
+        'Ye have seen what I did unto the Egyptians, and how I bare you on '
+            'eagles\' wings, and brought you unto myself.',
       ),
-      el('p', 'ref', 'Exodus 13:22'),
+      el('p', 'ref', 'Exodus 19:4'),
       el(
         'p',
         'story',
-        '${state.name}, you came out of Egypt, through the sea and past the '
-            'bitter water. You carry ${state.progress.recalls.length} of '
+        '${state.name}, you came out of Egypt, through the sea and all '
+            'the way to the mountain. You carry ${state.progress.recalls.length} of '
             '${battles.verses.length} verses, $hidden of them hidden in your '
             'heart. ${state.flock.length} of ${content.creatures.length} animals '
             'trust you, and you found ${state.count('stone')} of the 5 stones.',
       ),
-      el('p', 'note', 'Read the real story: Exodus 5 to 15.'),
-      button('primary', 'Stay a while at Elim', closed.complete),
+      el('p', 'note', 'Read the real story: Exodus 5 to 24.'),
+      button('primary', 'Stay a while by the mountain', closed.complete),
     ],
     people: [state.look, 'caleb', 'miriam'],
   );

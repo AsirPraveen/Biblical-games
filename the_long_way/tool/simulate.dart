@@ -20,10 +20,20 @@ const _fights = [
   ('shur_crave', 3, 7),
   ('marah', 3, 8),
   ('longing', 3, 9),
+  ('sin_hunger', 3, 9),
+  ('sin_clutch', 3, 11),
+  ('sin_hoard', 3, 11),
+  ('massah', 3, 11),
+  ('reph_doubt', 3, 11),
+  ('reph_weary', 3, 12),
+  ('amalek', 3, 14),
+  ('hiding', 3, 18),
 ];
 const _found = [
   'ps130_5', 'ps56_3', 'ps118_6', 'ps107_1', 'ex14_13', 'ex15_2', //
-  'ps23_1', 'ps103_2', 'ex6_6',
+  'ps23_1', 'ps103_2', 'ex6_6', //
+  'ps34_10', 'ex16_18', 'ec4_9', 'ps105_41', 'is40_31', 'ex19_4', //
+  'ps46_2', 'ex20_2', 'ex20_20',
 ];
 
 void main(List<String> args) {
