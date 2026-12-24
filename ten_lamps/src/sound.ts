@@ -1,0 +1,5 @@
+let ctx: AudioContext | null = null, on = true; export const setSound = (v: boolean) => { on = v; };
+const NOTES = [196, 261.63, 293.66, 329.63, 392, 440];
+function pluck(f: number, at = 0, v = 0.12, long = 1.4) { if (!on) return; try { ctx ??= new AudioContext(); if (ctx.state === 'suspended') void ctx.resume(); const t = ctx.currentTime + at; for (const [k, a, d] of [[1, 1, 1], [3.01, 0.22, 0.35], [5.4, 0.07, 0.15]]) { const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.value = f * k; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v * a, t + 0.006); g.gain.exponentialRampToValueAtTime(0.0001, t + long * d); o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + long * d + 0.05); } } catch { /* no sound here */ } }
+export const pour = (n: number) => pluck(NOTES[n] ?? 440); export const wake = () => { pluck(155.56, 0, 0.1, 0.5); pluck(146.83, 0.07, 0.1, 0.6); };
+export const win = () => [261.63, 329.63, 392, 523.25, 659.25, 783.99].forEach((f, i) => pluck(f, i * 0.1, 0.12, 2.6)); export const tick = () => pluck(523.25, 0, 0.05, 0.25);

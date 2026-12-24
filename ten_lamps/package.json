@@ -1,0 +1,27 @@
+{
+  "name": "ten-lamps",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 8808",
+    "build": "vue-tsc --noEmit && vite build",
+    "test": "vitest run",
+    "levels": "vite-node tools/make.ts"
+  },
+  "dependencies": {
+    "@fontsource/alata": "^5.3.1",
+    "@fontsource/marcellus": "^5.3.1",
+    "vue": "^3.5.48"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "@vitejs/plugin-vue": "^5.2.4",
+    "sharp": "^0.35.6",
+    "typescript": "^5.9.3",
+    "vite": "^5.4.21",
+    "vite-node": "^2.1.9",
+    "vitest": "^2.1.9",
+    "vue-tsc": "^2.2.12"
+  }
+}

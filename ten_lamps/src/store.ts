@@ -1,0 +1,5 @@
+const KEY = 'ten_lamps_v1';
+export interface Saved { done: string[]; oil: Record<string, number[]>; sound: boolean; nights: number[] }
+export function read(raw: string | null): Saved { const o: Saved = { done: [], oil: {}, sound: true, nights: [] }; try { const v = JSON.parse(raw ?? ''); if (!v || typeof v !== 'object') return o; if (Array.isArray(v.done)) o.done = [...new Set<string>(v.done.filter((x: unknown) => typeof x === 'string' && /^\d-\d$/.test(x)))]; if (Array.isArray(v.nights)) o.nights = v.nights.filter((x: unknown) => Number.isInteger(x)); if (v.oil && typeof v.oil === 'object') for (const [k, a] of Object.entries(v.oil)) if (/^(\d-\d|n\d+)$/.test(k) && Array.isArray(a) && a.every((n) => Number.isInteger(n) && n >= 0 && n <= 5)) o.oil[k] = a as number[]; o.sound = v.sound !== false; } catch { /* first visit */ } return o; }
+export const load = () => { try { return read(localStorage.getItem(KEY)); } catch { return read(null); } };
+export const save = (s: Saved) => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch { /* private window */ } };
