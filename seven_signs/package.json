@@ -1,0 +1,26 @@
+{
+  "name": "seven-signs",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "The seven signs of John's Gospel as gold mosaics, laid by reasoning.",
+  "scripts": {
+    "dev": "vite --port 8818",
+    "build": "tsc --noEmit && vite build",
+    "test": "vitest run",
+    "make": "node tools/scenes.mjs && vite-node tools/make.ts"
+  },
+  "dependencies": {
+    "@fontsource/caudex": "^5.3.1",
+    "@fontsource/forum": "^5.3.1",
+    "regl": "^2.1.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "sharp": "^0.35.6",
+    "typescript": "^5.9.3",
+    "vite": "^5.4.21",
+    "vite-node": "^2.1.9",
+    "vitest": "^2.1.9"
+  }
+}

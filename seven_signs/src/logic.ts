@@ -1,0 +1,19 @@
+/** Coloured picture logic. A cell is -1 (not known), 0 (the panel's ground, which clues leave out) or a colour from 1. Nothing is drawn here. */
+export const N = 10; export type Clue = [count: number, colour: number]; export const KEYS = ' .bswrgnk'; export const NAMES = ['', 'gold', 'blue', 'sky', 'white', 'red', 'green', 'brown', 'black'];
+export const line = (k: number): number[] => Array.from({ length: N }, (_, i) => (k < N ? k * N + i : i * N + k - N)); export const LINES = Array.from({ length: N * 2 }, (_, k) => line(k));
+export function clues(v: number[]): Clue[] { const out: Clue[] = []; v.forEach((c, i) => { if (c > 0) { if (i && v[i - 1] === c) out[out.length - 1][0]++; else out.push([1, c]); } }); return out; } export const allClues = (pic: number[]) => LINES.map((l) => clues(l.map((i) => pic[i])));
+export const cut = (pic: string, ground: number) => [...pic].map((c) => { const k = KEYS.indexOf(c); return k === ground ? 0 : k; });
+/** What each cell of a line can still be, as bits (bit 0 the ground, bit c colour c). Null when the line cannot be. */
+export function can(known: number[], cl: Clue[]): number[] | null {
+  const n = known.length, m = cl.length, fits = (i: number, k: number) => { const [len, c] = cl[k]; if (i + len > n) return false; for (let j = i; j < i + len; j++) if (known[j] >= 0 && known[j] !== c) return false; return true; }, memo = new Map<number, boolean>(), out = Array(n).fill(0);
+  // From cell i, with clue k next; `touch` when the last run ended just before i, so the same colour may not begin here.
+  const go = (i: number, k: number, touch: number): boolean => { if (i === n) return k === m; const id = i * 64 + k * 2 + touch, old = memo.get(id); if (old != null) return old; let ok = false; if (known[i] <= 0 && go(i + 1, k, 0)) { ok = true; out[i] |= 1; } if (k < m && !(touch && k && cl[k - 1][1] === cl[k][1]) && fits(i, k) && go(i + cl[k][0], k + 1, 1)) { ok = true; for (let j = i; j < i + cl[k][0]; j++) out[j] |= 1 << cl[k][1]; } memo.set(id, ok); return ok; };
+  return go(0, 0, 0) ? out : null;
+}
+const one = (b: number) => (b && !(b & (b - 1)) ? 31 - Math.clz32(b) : -1); /** New cells a line gives away. */
+export function learn(state: number[], k: number, cl: Clue[]): [cell: number, colour: number][] { const l = LINES[k], r = can(l.map((i) => state[i]), cl); if (!r) return []; return l.flatMap((i, j) => (state[i] < 0 && one(r[j]) >= 0 ? [[i, one(r[j])] as [number, number]] : [])); }
+/** Go on line by line until nothing more follows. */
+export function reason(start: number[], cl: Clue[][]): { state: number[]; rounds: number } { const state = start.slice(); let rounds = 0; for (;;) { let any = false; for (let k = 0; k < N * 2; k++) for (const [i, c] of learn(state, k, cl[k])) { state[i] = c; any = true; } if (!any) return { state, rounds }; rounds++; } }
+export const finished = (state: number[], pic: number[]) => pic.every((c, i) => (c > 0 ? state[i] === c : state[i] <= 0)); export const wrong = (state: number[], pic: number[]) => state.flatMap((c, i) => (c >= 0 && c !== pic[i] ? [i] : [])); export const lineDone = (state: number[], k: number, cl: Clue[]) => { const a = clues(LINES[k].map((i) => Math.max(0, state[i]))); return a.length === cl.length && a.every((x, i) => x[0] === cl[i][0] && x[1] === cl[i][1]); };
+/** The best next line to think about: the one that gives most, from what is rightly known. */
+export function hint(state: number[], cl: Clue[][]): { k: number; cells: [number, number][] } | null { let best: { k: number; cells: [number, number][] } | null = null; for (let k = 0; k < N * 2; k++) { const cells = learn(state, k, cl[k]), v = cells.filter((c) => c[1]).length * 10 + cells.length, b = best ? best.cells.filter((c) => c[1]).length * 10 + best.cells.length : 0; if (v > b) best = { k, cells }; } return best; }
