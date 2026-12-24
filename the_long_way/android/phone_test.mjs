@@ -1,7 +1,7 @@
 // Plays the first minute on a running Android phone or emulator with real taps
 // and the real Back button. Run: node android/phone_test.mjs app.apk shots
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, statSync, writeFileSync } from 'node:fs';
 
 const [apk, shots] = process.argv.slice(2);
 const APP = 'com.edenstudios.thelongway.test';
@@ -74,6 +74,15 @@ async function tap(selector) {
   await sleep(500);
 }
 const shot = (name) => writeFileSync(`${shots}/${name}.png`, adb('exec-out', 'screencap', '-p'));
+// The words can be there while the screen is still black.
+async function seen(name) {
+  for (let i = 0; i < 20; i++) {
+    shot(name);
+    if (statSync(`${shots}/${name}.png`).size > 40000) return console.log(`ok   ${name} can be seen`);
+    await sleep(1000);
+  }
+  throw new Error(`Nothing to see: ${name}`);
+}
 const save = async () => JSON.parse(await ask('localStorage.long_way_v1') ?? 'null');
 const back = () => adb('shell', 'input', 'keyevent', 'KEYCODE_BACK');
 const start = () => adb('shell', 'am', 'start', '-W', '-n', `${APP}/com.edenstudios.thelongway.MainActivity`);
@@ -102,7 +111,7 @@ try {
   check('landscape', w > h && !sideways);
   const size = text('shell', 'wm', 'size').match(/(\d+)x(\d+)/).slice(1).map(Number);
   check('fills the whole screen', Math.abs(full - Math.max(...size)) < 4);
-  shot('1-title');
+  await seen('1-title');
   await speed('title');
 
   await tap('.title .primary');
@@ -145,7 +154,7 @@ try {
   await connect();
   await until('title after closing the app', has('.title .primary'), 40);
   await sleep(1000);
-  shot('5-continue');
+  await seen('5-continue');
   check('offers to continue', /Continue/.test(await ask('document.body.innerText')));
   const kept = await save();
   check('the save is kept', kept.x === after.x && kept.y === after.y && kept.map === after.map);

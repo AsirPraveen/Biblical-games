@@ -43,8 +43,13 @@ jobs:
 
   phone:
     needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        # A recent phone, and an old one whose browser was never updated.
+        android: [34, 30]
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v4
@@ -60,7 +65,7 @@ jobs:
           sudo udevadm trigger --name-match=kvm
       - uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 34
+          api-level: ${{ matrix.android }}
           arch: x86_64
           target: google_apis
           profile: pixel_6
@@ -71,5 +76,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: phone-screenshots
+          name: phone-screenshots-${{ matrix.android }}
           path: shots

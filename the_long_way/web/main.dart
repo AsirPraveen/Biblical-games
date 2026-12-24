@@ -35,6 +35,7 @@ void main() {
   content = WorldContent.fromJson(_data('world'));
   saved = _load();
   drawFrames();
+  _checkGaps();
   fitApp();
   ResizeObserver(((JSAny _, JSAny _) => fitApp()).toJS).observe(document.body!);
   document.addEventListener(
@@ -56,6 +57,16 @@ void main() {
   globalContext['longWayBack'] = _back.toJS;
   showTitle();
   Timer(const Duration(milliseconds: 600), warmLand);
+}
+
+/// Old browsers ignore gaps in flex boxes, and need margins instead.
+void _checkGaps() {
+  final box = el('div', '', [el('i', ''), el('i', '')]);
+  box.style.cssText =
+      'display:flex;flex-direction:column;row-gap:1px;position:absolute';
+  document.body!.append(box);
+  if (box.scrollHeight == 0) document.documentElement!.classList.add('no-gap');
+  box.remove();
 }
 
 GameState? _load() {
