@@ -1,0 +1,22 @@
+{
+  "name": "fifty-two-days",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 8804",
+    "build": "tsc --noEmit && vite build",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@fontsource/cabin": "^5.3.1",
+    "@fontsource/vollkorn": "^5.3.1",
+    "@types/node": "^20.19.43",
+    "@types/three": "^0.188.0",
+    "sharp": "^0.35.6",
+    "three": "^0.188.0",
+    "typescript": "^5.9.3",
+    "vite": "^5.4.21",
+    "vitest": "^2.1.9"
+  }
+}
