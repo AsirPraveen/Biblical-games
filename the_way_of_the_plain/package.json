@@ -1,0 +1,25 @@
+{
+  "name": "the-way-of-the-plain",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Ahimaaz's race with the Cushite, from the wood of Ephraim to the gate where David waits.",
+  "scripts": {
+    "dev": "vite --port 8827",
+    "build": "tsc --noEmit && vite build",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@fontsource/hind": "^5.3.1",
+    "@fontsource/league-gothic": "^5.3.1",
+    "excalibur": "^1.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "sharp": "^0.35.6",
+    "typescript": "^5.9.3",
+    "vite": "^5.4.21",
+    "vite-node": "^2.1.9",
+    "vitest": "^2.1.9"
+  }
+}

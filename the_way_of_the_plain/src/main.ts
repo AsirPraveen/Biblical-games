@@ -1,0 +1,2 @@
+import '@fontsource/league-gothic/latin-400.css'; import '@fontsource/hind/latin-400.css'; import '@fontsource/hind/latin-600.css'; import './style.css'; import { open } from './app';
+void Promise.all(['400 40px "League Gothic"', '400 20px Hind', '600 20px Hind'].map((f) => document.fonts.load(f).catch(() => []))).then(open); if (import.meta.env.PROD && 'serviceWorker' in navigator) void navigator.serviceWorker.register('./sw.js');
