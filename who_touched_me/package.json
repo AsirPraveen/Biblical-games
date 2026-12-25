@@ -1,0 +1,23 @@
+{
+  "name": "who-touched-me",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Mark 5, seen from under the veil of the woman in the crowd.",
+  "scripts": {
+    "dev": "vite --port 8839",
+    "build": "tsc --noEmit && vite build",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@fontsource/yrsa": "^5.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "sharp": "^0.35.6",
+    "typescript": "^5.9.3",
+    "vite": "^5.4.21",
+    "vite-node": "^2.1.9",
+    "vitest": "^2.1.9"
+  }
+}
