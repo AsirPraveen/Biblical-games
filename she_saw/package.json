@@ -1,0 +1,24 @@
+{
+  "name": "she-saw",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Numbers 22 from under the saddle. You are the ass, and you can see what he cannot.",
+  "scripts": {
+    "dev": "vite --port 8836",
+    "build": "tsc --noEmit && vite build",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@fontsource/bricolage-grotesque": "^5.3.1",
+    "@fontsource/young-serif": "^5.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "sharp": "^0.35.6",
+    "typescript": "^5.9.3",
+    "vite": "^5.4.21",
+    "vite-node": "^2.1.9",
+    "vitest": "^2.1.9"
+  }
+}
