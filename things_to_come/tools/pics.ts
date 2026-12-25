@@ -1,0 +1,3 @@
+import { writeFileSync } from 'node:fs'; import sharp from 'sharp'; import { R, scan } from '../src/sculpt'; import { PICS, svg } from './draw';
+/** Pictures to rows: for each row, starts and ends of dark, in thousandths of the width. */
+const S = 1040, out: Record<string, number[][]> = {}; for (const k of Object.keys(PICS)) { const { data, info } = await sharp(Buffer.from(svg(k, S))).greyscale().raw().toBuffer({ resolveWithObject: true }); const a = new Uint8Array(S * S); for (let i = 0; i < a.length; i++) a[i] = 255 - data[i * info.channels]; out[k] = scan(a, S, S, R).map((r) => r.flat().map((v) => Math.round((v + 1) * 1000))); } writeFileSync('src/pics.json', JSON.stringify(out)); console.log(Object.keys(out).length, JSON.stringify(out).length);

@@ -1,0 +1,21 @@
+import data from './pics.json'; import text from './verses.json'; import { agree, type Rows, type Shape } from './sculpt';
+export const V = text as Record<string, string>; const D = data as unknown as Record<string, number[][]>;
+export const rowsOf = (k: string): Rows => D[k].map((r) => { const o: Rows[0] = []; for (let i = 0; i < r.length; i += 2) o.push([r[i] / 1000 - 1, r[i + 1] / 1000 - 1]); return o; });
+export interface Plate { id: string; old: string; now: string; name: [string, string]; was: string[]; is: string[]; link: string; say: string; shape: Shape; turn: 'yaw' | 'free' | number; first?: boolean }
+const S = (slices: number, bands: number, seed: number, wave = 0.8): Shape => ({ slices, bands, seed, wave });
+/** Every link here is made by the New Testament itself: `link` is where it says so. */
+export const PLATES: Plate[] = [
+  { id: 'serpent', old: 'serpent', now: 'cross', name: ['The serpent of brass', 'The cross'], was: ['Numbers 21:9'], is: ['John 3:14', 'John 3:15'], link: 'John 3:14', say: 'Jesus chose this one himself, talking with Nicodemus at night.', shape: S(1, 1, 3, 0.9), turn: 'yaw', first: true },
+  { id: 'passover', old: 'passover', now: 'supper', name: ['The passover', 'The cup and the bread'], was: ['Exodus 12:7', 'Exodus 12:13'], is: ['1 Corinthians 5:7', 'Luke 22:20'], link: '1 Corinthians 5:7', say: 'The cup was poured at a passover supper.', shape: S(2, 1, 5), turn: 'yaw' },
+  { id: 'manna', old: 'manna', now: 'loaves', name: ['The pot of manna', 'The living bread'], was: ['Exodus 16:4', 'Exodus 16:33'], is: ['John 6:49', 'John 6:51'], link: 'John 6:49', say: 'He said it to people who had eaten the loaves the day before.', shape: S(2, 2, 11), turn: 'free' },
+  { id: 'rock', old: 'rock', now: 'well', name: ['The rock in Horeb', 'The well'], was: ['Exodus 17:6'], is: ['1 Corinthians 10:4', 'John 4:14'], link: '1 Corinthians 10:4', say: 'Struck once, and there was water for everyone.', shape: S(3, 2, 8), turn: 'free' },
+  { id: 'ark', old: 'ark', now: 'dove', name: ['The ark upon the waters', 'The dove over Jordan'], was: ['Genesis 7:18', 'Genesis 8:11'], is: ['1 Peter 3:21', 'Matthew 3:16'], link: '1 Peter 3:21', say: 'Peter’s word for it is “the like figure”.', shape: S(2, 2, 21), turn: 2 },
+  { id: 'fish', old: 'fish', now: 'tomb', name: ['Jonah and the fish', 'The empty tomb'], was: ['Jonah 1:17'], is: ['Matthew 12:40'], link: 'Matthew 12:40', say: 'The only sign he promised to those who asked for one.', shape: S(3, 3, 13), turn: 'free' },
+  { id: 'thorns', old: 'thorns', now: 'crown', name: ['Thorns and thistles', 'The crown of thorns'], was: ['Genesis 3:17', 'Genesis 3:18'], is: ['Galatians 3:13', 'Matthew 27:29'], link: 'Galatians 3:13', say: 'What grew out of the curse was set on his head.', shape: S(4, 3, 17), turn: 'free' },
+  { id: 'priest', old: 'priest', now: 'vail', name: ['The high priest', 'The vail rent'], was: ['Hebrews 9:7', 'Hebrews 9:8'], is: ['Matthew 27:51', 'Hebrews 10:19', 'Hebrews 10:20'], link: 'Hebrews 10:20', say: 'From the top to the bottom.', shape: S(2, 3, 31), turn: 3 },
+  { id: 'stone', old: 'refused', now: 'arch', name: ['The stone refused', 'The head of the corner'], was: ['Psalms 118:22'], is: ['Acts 4:11'], link: 'Acts 4:11', say: 'Peter said this to the builders.', shape: S(4, 4, 23), turn: 'free' },
+  { id: 'temple', old: 'temple', now: 'lamb', name: ['The temple', 'The Lamb'], was: ['1 Kings 8:11', '1 Kings 8:27'], is: ['John 2:19', 'John 2:21', 'Revelation 21:22'], link: 'Revelation 21:22', say: 'The last city in the Bible has no temple in it.', shape: S(3, 4, 41), turn: 4 },
+  { id: 'scroll', old: 'scroll', now: 'road', name: ['Moses and the prophets', 'The road to Emmaus'], was: ['Luke 24:44'], is: ['Luke 24:27', 'Luke 24:32'], link: 'Luke 24:27', say: 'Two people walked beside the answer, and did not know it.', shape: S(5, 4, 53), turn: 'free' },
+];
+export const rows = (p: Plate): [Rows, Rows] => { const [a, b] = agree(rowsOf(p.now), rowsOf(p.old)); /* the left wall is seen from within, so its picture is laid the other way */ return [a, mirror(b)]; };
+export const mirror = (r: Rows): Rows => r.map((q) => q.map(([a, b]) => [-b, -a] as [number, number]).reverse());

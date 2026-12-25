@@ -1,0 +1,2 @@
+import '@fontsource/sorts-mill-goudy/latin-400.css'; import '@fontsource/sorts-mill-goudy/latin-400-italic.css'; import '@fontsource/karla/latin-500.css'; import './style.css'; import { open } from './app';
+void Promise.all(['400 20px "Sorts Mill Goudy"', 'italic 400 20px "Sorts Mill Goudy"', '500 16px Karla'].map((f) => document.fonts.load(f).catch(() => []))).then(open); if (import.meta.env.PROD && 'serviceWorker' in navigator) void navigator.serviceWorker.register('./sw.js');
