@@ -1,0 +1,2 @@
+import '@fontsource/cardo/latin-400.css'; import '@fontsource/cardo/latin-400-italic.css'; import '@fontsource/cinzel/latin-600.css'; import './style.css'; import { open } from './app';
+void Promise.all(['400 20px Cardo', '600 20px Cinzel'].map((f) => document.fonts.load(f).catch(() => []))).then(open); if (import.meta.env.PROD && 'serviceWorker' in navigator) void navigator.serviceWorker.register('./sw.js');

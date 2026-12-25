@@ -1,0 +1,26 @@
+{
+  "name": "the-runaway",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "The story of Onesimus, from Colossae to Rome and home again with a letter.",
+  "scripts": {
+    "dev": "vite --port 8826",
+    "build": "tsc --noEmit && vite build",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@fontsource/cardo": "^5.3.1",
+    "@fontsource/cinzel": "^5.3.1",
+    "inkjs": "^2.4.1",
+    "konva": "^10.14.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "sharp": "^0.35.6",
+    "typescript": "^5.9.3",
+    "vite": "^5.4.21",
+    "vite-node": "^2.1.9",
+    "vitest": "^2.1.9"
+  }
+}
