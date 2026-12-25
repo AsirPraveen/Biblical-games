@@ -1,0 +1,20 @@
+/** Potsherds and iron ink, as SVG text. */
+import type { P } from './letters';
+const rnd = (seed: number) => { let s = (seed * 48271 + 11) % 2147483647; return () => (s = (s * 16807) % 2147483647) / 2147483647; }; const f = (n: number) => n.toFixed(1);
+/** Rounded, evenly stepped line through the points: what a hand does with corners. */
+export function smooth(s: P[], step = 2.2): P[] { if (s.length < 2) return s.slice(); const q: P[] = [s[0]]; for (let i = 1; i < s.length; i++) { const [a, b] = [s[i - 1], s[i]], n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / step)); for (let k = 1; k <= n; k++) q.push([a[0] + ((b[0] - a[0]) * k) / n, a[1] + ((b[1] - a[1]) * k) / n]); } return q.map((p, i) => { if (!i || i === q.length - 1) return p; const w = q.slice(Math.max(0, i - 2), i + 3); return [w.reduce((n, z) => n + z[0], 0) / w.length, w.reduce((n, z) => n + z[1], 0) / w.length]; }); }
+const N: P = [2.5, -6.3];
+/** A flat nib held as a scribe holds it: broad across, fine down. Every piece turns the same way, so they never cancel. */
+export function nib(strokes: P[][], part = 1): string {
+  const all = strokes.map((s) => smooth(s)), n = all.reduce((a, s) => a + s.length, 0) * part; let d = '', k = 0; for (const s of all) { if (s.length === 1 && k < n) d += quad([s[0][0] - 1, s[0][1]], [s[0][0] + 1, s[0][1]]); for (let i = 1; i < s.length && k + i < n; i++) d += quad(s[i - 1], s[i]); k += s.length; } return d || 'M0 0';
+}
+function quad(a: P, b: P): string { const p: P[] = [[a[0] - N[0], a[1] - N[1]], [a[0] + N[0], a[1] + N[1]], [b[0] + N[0], b[1] + N[1]], [b[0] - N[0], b[1] - N[1]]], area = p.reduce((n, q, i) => n + q[0] * p[(i + 1) % 4][1] - p[(i + 1) % 4][0] * q[1], 0); const o = area < 0 ? p.reverse() : p; return `M${o.map((q) => `${f(q[0])} ${f(q[1])}`).join('L')}Z`; }
+export const ink = (d: string, colour = '#2a1713', more = '') => `<path d="${d}" fill="${colour}" stroke="${colour}" stroke-width="2.4" stroke-linejoin="round"${more}/>`;
+
+/** A broken piece of a jar, 140 across, its middle at 50, 52. */
+export function sherd(seed: number, inside = '', dim = false): string {
+  const r = rnd(seed + 3), n = 8 + Math.floor(r() * 3), pts: P[] = Array.from({ length: n }, (_, i) => { const a = (i / n) * 6.283 + r() * 0.42, k = 64 + r() * 11; return [50 + Math.cos(a) * k * 1.02, 52 + Math.sin(a) * k]; }), edge = pts.map((p, i) => { const q = pts[(i + 1) % n], m = [0.33, 0.66].map((t) => `${f(p[0] + (q[0] - p[0]) * t + (r() - 0.5) * 5)} ${f(p[1] + (q[1] - p[1]) * t + (r() - 0.5) * 5)}`); return `${i ? 'L' : 'M'}${f(p[0])} ${f(p[1])}L${m.join('L')}`; }).join('') + 'Z', hue = 14 + r() * 13, light = 53 + r() * 11, id = `c${seed}${dim ? 'd' : ''}`, clay = (l: number, s = 1) => `hsl(${f(hue)} ${f((dim ? 16 : 49) * s)}% ${f(dim ? l * 0.62 : l)}%)`;
+  const turns = Array.from({ length: 9 }, (_, i) => `<path d="M-30 ${f(-16 + i * 16 + r() * 5)}Q50 ${f(-6 + i * 16 + r() * 8)} 130 ${f(-16 + i * 16 + r() * 5)}" stroke="${clay(r() < 0.5 ? light - 6 : light + 5)}" stroke-width="${f(1 + r() * 3)}" opacity=".55" fill="none"/>`).join(''), grit = Array.from({ length: 34 }, () => `<circle cx="${f(-18 + r() * 136)}" cy="${f(-14 + r() * 134)}" r="${f(0.5 + r() * 1.3)}" fill="${r() < 0.5 ? clay(light - 21) : clay(light + 21, 0.7)}"/>`).join('');
+  return `<defs><clipPath id="${id}"><path d="${edge}"/></clipPath><radialGradient id="g${id}" cx=".36" cy=".28" r=".9"><stop offset="0" stop-color="${clay(light + 9)}"/><stop offset=".6" stop-color="${clay(light)}"/><stop offset="1" stop-color="${clay(light - 13)}"/></radialGradient></defs><path d="${edge}" fill="#0007" transform="translate(3 6)"/><path d="${edge}" fill="${clay(light - 22)}" transform="translate(1.4 3)"/><path d="${edge}" fill="url(#g${id})"/><g clip-path="url(#${id})">${turns}${grit}</g><path d="${edge}" fill="none" stroke="${clay(light + 17, 0.8)}" stroke-width="1.5" opacity=".8"/>${inside}`;
+}
+export const BOX = '-26 -24 152 152'; export const piece = (seed: number, inside = '', dim = false) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${BOX}" aria-hidden="true">${sherd(seed, inside, dim)}</svg>`;

@@ -1,0 +1,2 @@
+import { writeFileSync } from 'node:fs'; import sharp from 'sharp'; import { ink, nib, sherd } from '../src/clay'; import { LETTERS } from '../src/letters';
+const s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-36 -34 172 172"><path fill="#17413f" d="M-36-34h172v172H-36z"/>${sherd(2, ink(nib(LETTERS[0].strokes)))}</svg>`; writeFileSync('public/icon.svg', s); for (const n of [192, 512]) await sharp(Buffer.from(s), { density: 300 }).resize(n, n).png().toFile(`public/icon-${n}.png`);
