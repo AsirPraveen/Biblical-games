@@ -1,0 +1,118 @@
+light|Light is made|Genesis 1:3|a|sun.y
+names|Adam names the animals|Genesis 2:20|a|man.r lion.y bird.b
+serpent|The serpent deceives Eve|Genesis 3:13|a|tree.g snake.k woman.r
+abel|Cain kills Abel|Genesis 4:8|a|man.k fallen.r
+ark|Noah goes into the ark|Genesis 7:7|a|ark.r rain.b
+dove|The dove brings an olive leaf|Genesis 8:11|a|ark.k dove.b leaf.g
+babel|The tower of Babel|Genesis 11:4|a|tower.r man.k*2
+abram|Abram leaves Haran|Genesis 12:4|b|man.b sheep.k*2
+stars|Abram is told to count the stars|Genesis 15:5|b|man.b star.y*5
+sodom|Fire falls on Sodom|Genesis 19:24|b|city.k fire.r*2
+isaac|Isaac is born to Sarah|Genesis 21:2|b|woman.r baby.b
+ram|A ram in place of Isaac|Genesis 22:13|b|altar.k ram.r
+rebekah|Rebekah draws water for the camels|Genesis 24:20|b|woman.b jar.r camel.y
+birthright|Esau sells his birthright|Genesis 25:33|b|man.r bowl.k man.b
+ladder|Jacob dreams of a ladder|Genesis 28:12|b|ladder.y sleeper.b
+wrestle|Jacob wrestles until daybreak|Genesis 32:24|b|man.b man.r sun.y
+coat|Joseph is given a coat of many colours|Genesis 37:3|b|coat.r
+sold|Joseph is sold for twenty pieces of silver|Genesis 37:28|b|man.r coin.y*4 camel.k
+dreams|Joseph explains Pharaoh's dreams|Genesis 41:25|b|king.y grain.g*3 cow.k
+goshen|Jacob and his family go down into Egypt|Genesis 46:6|b|man.b*3 pyramid.y
+basket|Moses is hidden in the bulrushes|Exodus 2:3|c|reeds.g baby.r reeds.g
+bush|The bush burns and is not consumed|Exodus 3:2|c|bush.g fire.r
+frogs|Frogs cover Egypt|Exodus 8:6|c|frog.g*3
+passover|The first passover|Exodus 12:13|c|door.r lamb.k
+redsea|The Red Sea is divided|Exodus 14:21|c|wave.b man.k*2 wave.b
+manna|Manna falls|Exodus 16:15|c|dew.k man.r jar.b
+sinai|The LORD comes down upon Sinai|Exodus 19:20|c|mount.k fire.r
+calf|The golden calf|Exodus 32:4|c|cow.y altar.k
+tent|The tabernacle is reared up|Exodus 40:17|c|tent.r lampstand.y
+grapes|The spies bring back grapes|Numbers 13:23|c|man.k grapes.b man.k
+brass|The serpent of brass|Numbers 21:9|c|polesnake.y man.r*2
+balaam|Balaam's ass speaks|Numbers 22:28|c|donkey.k man.r
+nebo|Moses dies in the land of Moab|Deuteronomy 34:5|c|mount.g man.k
+rahab|Rahab hides the spies|Joshua 2:4|d|woman.r door.k man.b*2
+jordan|The priests stand firm in the Jordan|Joshua 3:17|d|chest.y man.r*2 wave.b
+jericho|The wall of Jericho falls|Joshua 6:20|d|trumpet.y*2 broken.r
+sunstill|The sun stands still|Joshua 10:13|d|sun.y sword.k
+deborah|Deborah judges under the palm tree|Judges 4:5|d|palm.g woman.r
+gideon|Gideon's three hundred break their pitchers|Judges 7:20|d|jar.r trumpet.y torch.k
+samson|Samson tears a lion|Judges 14:6|d|man.r lion.y
+pillars|Samson pulls down the house|Judges 16:30|d|pillar.k man.r pillar.k
+ruth|Ruth gleans in the field of Boaz|Ruth 2:3|d|woman.b grain.y*3|deborah|samuel
+samuel|The LORD calls Samuel|1 Samuel 3:10|e|lampstand.y sleeper.r
+taken|The Philistines take the ark of God|1 Samuel 4:11|e|chest.y spear.k*2
+saul|Saul is chosen king|1 Samuel 10:24|e|king.k man.b*3
+anoint|David is anointed|1 Samuel 16:13|e|horn.y man.r
+goliath|David fells Goliath|1 Samuel 17:49|e|giant.k stone.r man.r
+gilboa|Saul falls on his own sword|1 Samuel 31:4|e|crown.y sword.k
+dance|David brings the ark to Jerusalem|2 Samuel 6:15|e|chest.y harp.r man.b
+nathan|Nathan says to David, Thou art the man|2 Samuel 12:7|e|man.k king.r
+absalom|Absalom is caught in an oak|2 Samuel 18:9|e|tree.g donkey.k
+judgment|Solomon judges between two mothers|1 Kings 3:25|e|woman.r baby.k woman.b
+temple|Solomon finishes the temple|1 Kings 6:38|e|temple.y
+sheba|The queen of Sheba comes|1 Kings 10:1|e|queen.r camel.k gift.y
+divided|Israel leaves the house of David|1 Kings 12:16|f|crown.r crown.b
+ravens|Ravens feed Elijah|1 Kings 17:6|f|raven.k*2 bread.y man.r
+carmel|Fire falls on mount Carmel|1 Kings 18:38|f|altar.k fire.r cow.k
+voice|A still small voice|1 Kings 19:12|f|cave.k man.r
+chariot|Elijah goes up by a whirlwind|2 Kings 2:11|f|chariot.r fire.y
+naaman|Naaman dips seven times in Jordan|2 Kings 5:14|f|wave.b man.r wave.b
+joash|The boy Joash is crowned|2 Kings 11:12|f|child.r crown.y spear.k
+jonah|A great fish swallows Jonah|Jonah 1:17|f|bigfish.b man.r
+isaiah|Isaiah sees the LORD upon a throne|Isaiah 6:1|f|throne.y wing.k*2
+samaria|Assyria takes Samaria|2 Kings 17:6|f|city.r spear.k*3
+senna|The angel smites the camp of Assyria|2 Kings 19:35|f|angel.y tent.k*2
+josiah|The book of the law is found|2 Kings 22:8|f|temple.k scroll.r
+danielgo|Daniel is carried to Babylon|Daniel 1:6|g|man.r*4 city.b
+burnt|The temple is burnt|2 Kings 25:9|g|temple.k fire.r*2
+furnace|Three men walk in the furnace|Daniel 3:25|g|fire.r man.k*4 fire.r|danielgo|writing
+bones|Ezekiel sees dry bones live|Ezekiel 37:10|g|bone.k*3 man.r*2|burnt|writing
+writing|A hand writes on the wall|Daniel 5:5|g|hand.k wall.y
+lions|Daniel in the den of lions|Daniel 6:16|g|lion.y man.r lion.y|writing|founded
+founded|The new temple's foundation is laid|Ezra 3:10|g|stone.k*3 trumpet.y|lions|founded
+esther|Esther is made queen|Esther 2:17|g|king.b queen.r
+wall|Nehemiah's wall is finished|Nehemiah 6:15|g|wall.r man.k*2
+ezra|Ezra reads the law to the people|Nehemiah 8:3|g|scroll.y man.k*4
+zacharias|An angel tells Zacharias of a son|Luke 1:13|h|angel.y altar.k man.b
+mary|An angel comes to Mary|Luke 1:30|h|angel.y woman.b
+johnborn|Zacharias writes, His name is John|Luke 1:63|h|tablet.k baby.r
+born|Jesus is born|Luke 2:7|h|manger.y star.k
+wise|The wise men bring gifts|Matthew 2:11|h|star.y king.r gift.k king.b
+flight|Joseph takes the child into Egypt|Matthew 2:14|h|donkey.k woman.b pyramid.y
+boy|The boy Jesus is found in the temple|Luke 2:46|h|temple.k child.r
+baptism|Jesus is baptized|Matthew 3:16|i|dove.k man.r wave.b
+tempted|Jesus is tempted in the wilderness|Matthew 4:3|i|stone.k*3 man.r
+cana|Water is made wine|John 2:9|i|jar.b*2 cup.r|tempted|fishers
+fishers|Fishers are called to follow|Matthew 4:19|i|net.k fish.b man.r|cana|sermon
+sermon|Jesus teaches on a mountain|Matthew 5:1|i|mount.g man.r man.k*3|fishers|storm
+storm|The storm is made still|Mark 4:39|i|boat.r wave.b
+jairus|Jairus' daughter rises|Mark 5:41|i|hand.k child.r
+loaves|Five thousand are fed|John 6:11|i|bread.y*5 fish.b*2
+walks|Jesus walks on the sea|Matthew 14:25|i|man.r boat.k wave.b
+shines|Jesus is transfigured|Matthew 17:2|i|mount.k man.y man.b*2
+lazarus|Lazarus comes out of the grave|John 11:44|i|tomb.k wrapped.r|shines|colt
+zacchaeus|Zacchaeus climbs a tree|Luke 19:4|i|tree.g man.k man.r|shines|colt
+colt|Jesus rides into Jerusalem|Matthew 21:7|j|donkey.k palm.g*2 gate.y
+supper|The last supper|Luke 22:19|j|bread.y cup.r
+garden|Jesus prays in agony|Luke 22:44|j|olive.g kneel.r
+rooster|Peter remembers when the cock crows|Luke 22:61|j|rooster.r man.b fire.y
+cross|Jesus is crucified|Luke 23:33|j|cross.k cross.r cross.k
+risen|The tomb is empty|Matthew 28:6|j|tomb.k angel.y sun.r
+emmaus|Two know him in the breaking of bread|Luke 24:35|j|man.b man.r man.b bread.y
+draught|A hundred and fifty and three fishes|John 21:11|j|net.k fish.b*4
+cloud|Jesus is taken up|Acts 1:9|k|cloud.b man.r man.k*2
+pentecost|Tongues of fire at Pentecost|Acts 2:3|k|fire.r*3 man.k*3
+stephen|Stephen is stoned|Acts 7:59|k|kneel.r stone.k*3
+eunuch|Philip baptizes the Ethiopian|Acts 8:38|k|chariot.y man.k wave.b
+saul2|A light shines round Saul|Acts 9:3|k|sun.y man.k kneel.b
+sheet|Peter sees a great sheet let down|Acts 10:11|k|sheet.y cow.k bird.b
+freed|An angel leads Peter out of prison|Acts 12:7|k|angel.y chain.k man.b
+sent|Barnabas and Saul are sent out|Acts 13:3|k|hand.k man.r*2 boat.b
+quake|An earthquake opens the prison at Philippi|Acts 16:26|k|broken.k chain.r
+athens|Paul speaks on Mars' hill|Acts 17:22|k|temple.b man.r
+eutychus|Eutychus falls from a window|Acts 20:9|k|window.k fallen.r
+agrippa|Paul stands before Agrippa|Acts 26:28|k|king.y chain.k man.r
+wreck|All come safe to land|Acts 27:44|k|wreck.r wave.b man.k*2
+rome|Paul lives two years in Rome|Acts 28:30|k|gate.r scroll.y man.k
+patmos|John is in the isle called Patmos|Revelation 1:9|k|island.g man.r scroll.k
