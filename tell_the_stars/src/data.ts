@@ -1,0 +1,13 @@
+import pack from './pack.json'; import { D, unit, type V3 } from './sky';
+const P = pack as unknown as { stars: number[]; names: Record<string, string>; people: [string, number, number, number, number][]; refs: string[]; text: Record<string, string> };
+export interface Person { id: number; name: string; up: number; ref: string; gap: boolean; she: boolean; star: number; kids: number[]; deep: number; house: string; size: number }
+export const COUNT = P.stars.length / 4; export const at = new Float32Array(COUNT * 3), look = new Float32Array(COUNT * 2);
+for (let i = 0; i < COUNT; i++) { at.set(unit(P.stars[i * 4] / 100, P.stars[i * 4 + 1] / 100), i * 3); look[i * 2] = P.stars[i * 4 + 2] / 100; look[i * 2 + 1] = P.stars[i * 4 + 3] / 100; }
+export const mag = (i: number) => look[i * 2]; export const place = (i: number): V3 => [at[i * 3], at[i * 3 + 1], at[i * 3 + 2]]; export const TEXT = P.text; export const known = (star: number): string | undefined => P.names[star];
+export const PEOPLE: Person[] = P.people.map(([name, up, r, f, star], id) => ({ id, name, up, ref: P.refs[r], gap: !!(f & 1), she: !!(f & 2), star, kids: [], deep: 0, house: '', size: 1 }));
+for (const p of PEOPLE) if (p.up >= 0) { const u = PEOPLE[p.up]; u.kids.push(p.id); p.deep = u.deep + 1; const isaac = u.up >= 0 ? PEOPLE[u.up] : null; p.house = u.name === 'Jacob' && isaac?.name === 'Isaac' ? p.name : u.name === 'Isaac' && p.name === 'Esau' ? 'Edom' : u.name === 'Abraham' && p.name === 'Ishmael' ? 'Ishmael' : u.name === 'Abraham' && p.name !== 'Isaac' ? 'Keturah' : u.house; } for (let i = PEOPLE.length - 1; i > 0; i--) PEOPLE[PEOPLE[i].up].size += PEOPLE[i].size;
+export const byStar = new Map(PEOPLE.map((p) => [p.star, p])); export const line = (id: number) => { const o: number[] = []; for (let k = id; k >= 0; k = PEOPLE[k].up) o.push(k); return o; };
+export const find = (who: string[]) => { const l = PEOPLE.filter((p) => { let k: Person | undefined = p; for (const n of who) { if (!k || k.name !== n) return false; k = PEOPLE[k.up]; } return true; }); if (l.length !== 1) throw Error(`${who.join(' of ')}: ${l.length}`); return l[0]; };
+/** The light of each house. */
+export const HUE: Record<string, string> = { Judah: '#ffcf6e', Levi: '#f4f1e6', Benjamin: '#a5d68c', Joseph: '#8fd0ea', Reuben: '#f0938a', Simeon: '#cfa6f2', Gad: '#d6bd93', Asher: '#86dfc2', Dan: '#f58fb4', Issachar: '#aaa3f5', Zebulun: '#f3dd9a', Naphtali: '#b4e86f', Edom: '#ef6f5a', Ishmael: '#e0a076', Keturah: '#c9a27a', Dinah: '#fff4d8', '': '#fff4d8' };
+export const SUN = unit(150, 12.3), MORNING = unit(122, 20); export { D };

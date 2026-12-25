@@ -1,0 +1,2 @@
+import '@fontsource/rosarivo/latin-400.css'; import '@fontsource/rosarivo/latin-400-italic.css'; import '@fontsource/overlock/latin-400.css'; import '@fontsource/overlock/latin-700.css'; import './style.css'; import { start } from './app';
+start(document.getElementById('app')!); if (import.meta.env.PROD && 'serviceWorker' in navigator) addEventListener('load', () => void navigator.serviceWorker.register('./sw.js'));

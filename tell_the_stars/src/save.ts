@@ -1,0 +1,5 @@
+export interface Mine { star: number; name: string }
+export interface Save { told: number; open: number[]; found: number; dawn: boolean; mine: Mine[]; sound: boolean }
+const KEY = 'tell_the_stars_v1'; const int = (v: unknown, hi: number): v is number => typeof v === 'number' && Number.isInteger(v) && v >= 0 && v < hi;
+export function read(t: string | null): Save { let o: Partial<Save> = {}; try { const p = JSON.parse(t ?? '{}'); if (p && typeof p === 'object' && !Array.isArray(p)) o = p; } catch { /* a fresh one */ } return { told: int(o.told, 1e5) ? o.told : 0, open: Array.isArray(o.open) ? [...new Set(o.open.filter((x) => int(x, 5000)))] : [], found: int(o.found, 99) ? o.found : 0, dawn: o.dawn === true, mine: Array.isArray(o.mine) ? o.mine.filter((m) => m && int(m.star, 9000) && typeof m.name === 'string' && m.name.trim()).slice(0, 60).map((m) => ({ star: m.star, name: m.name.slice(0, 24) })) : [], sound: o.sound !== false }; }
+export const load = () => { try { return read(localStorage.getItem(KEY)); } catch { return read(null); } }; export const store = (s: Save) => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch { /* private window */ } };

@@ -1,0 +1,444 @@
+# verse  parent > children   |  :> each the son of the one before  |  ~> of that house, but the steps between are not told  |  * a woman  |  A/B = the B whose father is A
+G16:15 Abraham > Ishmael
+G25:13 Ishmael > Nebajoth Kedar Adbeel Mibsam
+G25:14 Ishmael > Mishma Dumah Massa
+G25:15 Ishmael > Hadar Tema Jetur Naphish Kedemah
+G36:3 Ishmael > Bashemath*
+G25:2 Abraham > Zimran Jokshan Medan Midian Ishbak Shuah
+G25:3 Jokshan > Sheba Dedan
+G25:3 Dedan > Asshurim Letushim Leummim
+G25:4 Midian > Ephah Epher Hanoch Abidah Eldaah
+G21:3 Abraham > Isaac
+G25:25 Isaac > Esau
+G36:4 Esau > Eliphaz Reuel
+G36:5 Esau > Jeush Jaalam Korah
+G36:11 Eliphaz > Teman Omar Zepho Gatam Kenaz
+G36:12 Eliphaz > Amalek
+G36:13 Reuel > Nahath Zerah Shammah Mizzah
+G25:26 Isaac > Jacob
+G29:32 Isaac/Jacob > Reuben
+E6:14 Reuben > Hanoch Pallu Hezron Carmi
+N26:8 Pallu > Eliab
+N26:9 Eliab > Nemuel Dathan Abiram
+N16:1 Reuben ~> Peleth
+N16:1 Peleth > On
+N1:5 Reuben ~> Shedeur
+N1:5 Shedeur > Elizur
+N13:4 Reuben ~> Zaccur
+N13:4 Zaccur > Shammua
+C5:4 Reuben ~> Joel
+C5:4-6 Joel :> Shemaiah Gog Shimei Micah Reaia Baal Beerah
+C5:8 Reuben/Joel :> Shema Azaz Bela
+C5:7 Reuben ~> Jeiel Zechariah
+C11:42 Reuben ~> Shiza
+C11:42 Shiza > Adina
+G29:33 Isaac/Jacob > Simeon
+G46:10 Simeon > Jemuel Jamin Ohad Jachin Zohar Shaul
+C4:25-26 Shaul :> Shallum Mibsam Mishma Hamuel Zacchur Shimei
+C4:34 Simeon ~> Meshobab Jamlech Amaziah
+C4:34 Amaziah > Joshah
+C4:35 Simeon ~> Joel Asiel
+C4:35 Asiel :> Seraiah Josibiah Jehu
+C4:36 Simeon ~> Elioenai Jaakobah Jeshohaiah Asaiah Adiel Jesimiel Benaiah
+C4:37 Simeon ~> Shemaiah
+C4:37 Shemaiah :> Shimri Jedaiah Allon Shiphi Ziza
+C4:42 Simeon ~> Ishi
+C4:42 Ishi > Pelatiah Neariah Rephaiah Uzziel
+N1:6 Simeon ~> Zurishaddai
+N1:6 Zurishaddai > Shelumiel
+N13:5 Simeon ~> Hori
+N13:5 Hori > Shaphat
+N25:14 Simeon ~> Salu
+N25:14 Salu > Zimri
+N34:20 Simeon ~> Ammihud
+N34:20 Ammihud > Shemuel
+G29:34 Isaac/Jacob > Levi
+G46:11 Levi > Gershon Kohath Merari
+N26:59 Levi > Jochebed*
+E6:17 Gershon > Libni Shimi
+C6:20-21 Libni :> Jahath Zimmah Joah Iddo Zerah Jeaterai
+C23:10 Shimi > Jahath Zina Jeush Beriah
+C23:7 Gershon ~> Laadan
+C23:8 Laadan > Jehiel Zetham Joel
+C6:39-43 Gershon :> Jahath Shimei Zimmah Ethan Adaiah Zerah Ethni Malchiah Baaseiah Michael Shimea Berachiah Asaph
+C25:2 Asaph > Zaccur Joseph Nethaniah Asarelah
+C9:15 Asaph :> Zichri Micah Mattaniah
+H11:22 Mattaniah :> Hashabiah Bani Uzzi
+D20:14 Asaph ~> Mattaniah
+D20:14 Mattaniah :> Jeiel Benaiah Zechariah Jahaziel
+E6:18 Kohath > Amram Izhar Hebron Uzziel
+E6:20 Amram > Aaron Moses
+C6:3 Amram > Miriam*
+E6:23 Aaron > Nadab Abihu Eleazar Ithamar
+E6:25 Eleazar > Phinehas
+C6:4-15 Phinehas :> Abishua Bukki Uzzi Zerahiah Meraioth Amariah Ahitub Zadok Ahimaaz Azariah Johanan Azariah Amariah Ahitub Zadok Shallum Hilkiah Azariah Seraiah Jehozadak
+Z7:1 Seraiah > Ezra
+O1:1 Jehozadak > Joshua
+S14:3 Ithamar ~> Eli
+S1:3 Eli > Hophni Phinehas
+S14:3 Phinehas > Ahitub
+S4:21 Eli/Phinehas > Ichabod
+S14:3 Ahitub > Ahiah
+S22:20 Ahitub > Ahimelech
+S22:20 Ahimelech > Abiathar
+T15:27 Abiathar > Jonathan
+B1:1 Aaron ~> Hilkiah
+B1:1 Hilkiah > Jeremiah
+F1:3 Aaron ~> Buzi
+F1:3 Buzi > Ezekiel
+L1:5 Aaron ~> Elisabeth*
+L1:13 Elisabeth > John
+C23:15 Moses > Gershom Eliezer
+C23:16 Gershom > Shebuel
+C23:17 Eliezer > Rehabiah
+C24:21 Rehabiah > Isshiah
+C26:25 Rehabiah :> Jeshaiah Joram Zichri Shelomith
+E6:21 Izhar > Korah Nepheg Zichri
+C23:18 Izhar > Shelomith
+C24:22 Shelomoth=Shelomith > Jahath
+E6:24 Korah > Assir Elkanah Abiasaph
+C6:33-37 Abiasaph :> Assir Tahath Zephaniah Azariah Joel Elkanah Amasai Mahath Elkanah Zuph Toah Eliel Jeroham Elkanah
+S1:20 Elkanah > Samuel
+S8:2 Samuel > Joel Abiah
+C6:33 Joel > Heman
+C25:4 Heman > Bukkiah Mattaniah Uzziel Shebuel Jerimoth Hananiah Hanani Eliathah Giddalti Romamtiezer Joshbekashah Mallothi Hothir Mahazioth
+C26:1 Abiasaph ~> Kore
+C26:1 Kore > Meshelemiah
+C26:2-3 Meshelemiah > Zechariah Jediael Zebadiah Jathniel Elam Jehohanan Elioenai
+C23:19 Hebron > Jeriah Amariah Jahaziel Jekameam
+E6:22 Uzziel > Mishael Elzaphan Zithri
+C23:20 Kohath/Uzziel > Micah Jesiah
+C24:24 Micah > Shamir
+C24:25 Jesiah > Zechariah
+E6:19 Merari > Mahali Mushi
+C6:44-47 Mushi :> Mahli Shamer Bani Amzi Hilkiah Amaziah Hashabiah Malluch Abdi Kishi Ethan
+C23:23 Mushi > Eder Jeremoth
+C23:21 Mahali > Eleazar Kish
+C24:29 Kish > Jerahmeel
+C6:29-30 Mahali :> Libni Shimei Uzza Shimea Haggiah Asaiah
+C24:27 Merari ~> Jaaziah
+C24:27 Jaaziah > Beno Shoham Zaccur Ibri
+C26:10 Merari ~> Hosah
+C26:10-11 Hosah > Simri Hilkiah Tebaliah Zechariah
+C9:14 Merari ~> Hashabiah
+C9:14 Hashabiah :> Azrikam Hasshub Shemaiah
+C25:3 Levi ~> Jeduthun
+C25:3 Jeduthun > Gedaliah Zeri Jeshaiah Hashabiah Mattithiah
+C9:16 Jeduthun :> Galal Shemaiah Obadiah
+C26:4 Levi ~> Obededom
+C26:4-5 Obededom > Shemaiah Jehozabad Joah Sacar Nethaneel Ammiel Issachar Peulthai
+C26:7 Obededom/Shemaiah > Othni Rephael Obed Elzabad Elihu Semachiah
+A4:36 Levi ~> Barnabas
+G29:35 Isaac/Jacob > Judah
+G46:12 Judah > Er Onan Shelah Pharez Zarah
+C4:21-22 Shelah > Er Laadah Jokim Joash Saraph
+H11:5 Shelah ~> Shiloni
+H11:5 Shiloni :> Zechariah Joiarib Adaiah Hazaiah Colhozeh Baruch Maaseiah
+C2:6 Zarah > Zimri Ethan Heman Calcol Dara
+J7:1 Zimri :> Carmi Achan
+C2:8 Ethan > Azariah
+G46:12 Pharez > Hezron Hamul
+H11:4 Pharez ~> Mahalaleel
+H11:4 Mahalaleel :> Shephatiah Amariah Zechariah Uzziah Athaiah
+C9:4 Pharez ~> Bani
+C9:4 Bani :> Imri Omri Ammihud Uthai
+C2:9 Hezron > Jerahmeel
+C2:25 Jerahmeel > Ram Bunah Oren Ozem Ahijah
+C2:26 Jerahmeel > Onam
+C2:27 Ram > Maaz Jamin Eker
+C2:28 Onam > Shammai Jada
+C2:28 Shammai > Nadab Abishur
+C2:29 Abishur > Ahban Molid
+C2:30 Nadab > Seled Appaim
+C2:31 Appaim :> Ishi Sheshan Ahlai*
+C2:35-41 Sheshan :> Attai Nathan Zabad Ephlal Obed Jehu Azariah Helez Eleasah Sisamai Shallum Jekamiah Elishama
+C2:32 Jada > Jether Jonathan
+C2:33 Jonathan > Peleth Zaza
+C2:21-22 Pharez/Hezron :> Segub Jair
+C2:24 Pharez/Hezron > Ashur
+C4:6-7 Ashur > Ahuzam Hepher Temeni Haahashtari Zereth Jezoar Ethnan
+C2:18 Pharez/Hezron > Caleb
+C2:18 Caleb > Jesher Shobab Ardon
+C2:42 Caleb > Mesha Mareshah
+C2:42 Mesha > Ziph
+C2:42 Mareshah > Hebron
+C2:43 Hebron > Korah Tappuah Rekem Shema
+C2:44 Shema > Raham
+C2:44-45 Rekem :> Shammai Maon
+C2:46 Caleb > Haran Moza Gazez
+C2:47 Caleb ~> Jahdai
+C2:47 Jahdai > Regem Jotham Gesham Pelet Ephah Shaaph
+C2:48-49 Caleb > Sheber Tirhanah Shaaph Sheva
+C2:19 Caleb > Hur
+C2:20 Hur :> Uri Bezaleel
+C2:50-51 Hur > Shobal Salma Hareph
+C4:2 Shobal :> Reaiah Jahath
+C4:2 Jahath > Ahumai Lahad
+C4:3 Hur ~> Jezreel Ishma Idbash Hazelelponi*
+C4:4 Hur > Penuel Ezer
+C2:9 Pharez/Hezron > Ram
+C2:10-12 Ram :> Amminadab Nahshon Salma Boaz Obed Jesse
+E6:23 Amminadab > Elisheba*
+C2:13-14 Jesse > Eliab Abinadab Shimma Nethaneel Raddai
+C2:15 Jesse > Ozem
+C2:16 Jesse > Zeruiah* Abigail*
+C2:16 Zeruiah > Abishai Joab Asahel
+C2:17 Abigail > Amasa
+T21:21 Shimma > Jonathan
+T13:3 Shimma > Jonadab
+D11:18 Eliab > Abihail*
+C2:15 Jesse > David
+C3:1 David > Amnon Daniel
+C3:2-3 David > Absalom Adonijah Shephatiah Ithream
+T14:27 Absalom > Tamar*
+D11:20 Absalom > Maachah*
+C3:6-8 David > Ibhar Elishama Eliphelet Nogah Nepheg Japhia Elishama Eliada Eliphelet
+C3:9 David > Tamar*
+D11:18 David > Jerimoth
+D11:18 Jerimoth > Mahalath*
+C3:5 David > Shimea Shobab Nathan
+L3:27-31 Nathan :> Mattatha Menan Melea Eliakim Jonan Joseph Juda Simeon Levi Matthat Jorim Eliezer Jose Er Elmodam Cosam Addi Melchi Neri
+C3:5 David > Solomon
+K4:11 Solomon > Taphath*
+K4:15 Solomon > Basmath*
+C3:10 Solomon > Rehoboam
+D11:19 Rehoboam > Jeush Shamariah Zaham
+D11:20 Rehoboam > Attai Ziza Shelomith
+C3:10 Rehoboam :> Abia Asa Jehoshaphat
+D21:2 Jehoshaphat > Azariah Jehiel Zechariah Azariah Michael Shephatiah
+C3:11 Jehoshaphat > Joram
+D22:11 Joram > Jehoshabeath*
+C3:11-14 Joram :> Ahaziah Joash Amaziah Azariah Jotham Ahaz Hezekiah Manasseh Amon Josiah
+C3:15 Josiah > Johanan Zedekiah Shallum Jehoiakim
+C3:16 Jehoiakim > Zedekiah Jeconiah
+C3:17 Jeconiah > Assir
+C3:18 Jeconiah > Malchiram Pedaiah Shenazar Jecamiah Hoshama Nedabiah
+C3:19 Pedaiah > Shimei
+C3:17 Jeconiah > Salathiel
+Z3:2 Salathiel > Zerubbabel
+C3:19-20 Zerubbabel > Meshullam Shelomith* Hashubah Ohel Berechiah Hasadiah Jushabhesed Hananiah
+C3:21 Hananiah > Pelatiah Jesaiah
+C3:21 Hananiah ~> Rephaiah Arnan Obadiah Shechaniah
+C3:22 Shechaniah > Shemaiah
+C3:22 Shemaiah > Hattush Igeal Bariah Shaphat Neariah
+C3:23 Neariah > Hezekiah Azrikam Elioenai
+C3:24 Elioenai > Hodaiah Eliashib Pelaiah Akkub Johanan Dalaiah Anani
+L3:23-27 Zerubbabel :> Rhesa Joanna Juda Joseph Semei Mattathias Maath Nagge Esli Naum Amos Mattathias Joseph Janna Melchi Levi Matthat Heli
+M1:13-16 Zerubbabel :> Abiud Eliakim Azor Sadoc Achim Eliud Eleazar Matthan Jacob Joseph
+C4:8 Judah ~> Coz
+C4:8 Coz > Anub Zobebah
+C4:9 Judah ~> Jabez
+C4:11-12 Judah ~> Chelub
+C4:11 Chelub :> Mehir Eshton
+C4:12 Eshton > Bethrapha Paseah Tehinnah
+C4:13 Judah ~> Kenaz
+C4:13 Kenaz > Othniel Seraiah
+C4:13 Othniel > Hathath
+C4:14 Seraiah > Joab
+N13:6 Judah ~> Jephunneh
+N13:6 Jephunneh > Caleb
+J15:16 Caleb > Achsah*
+C4:15 Caleb > Iru Naam Elah
+C4:15 Elah > Kenaz
+C4:16 Judah ~> Jehaleleel
+C4:16 Jehaleleel > Ziph Ziphah Tiria Asareel
+C4:17 Judah ~> Ezra
+C4:17 Ezra > Jether Epher Jalon Mered
+C4:17 Mered > Miriam* Shammai Ishbah
+C4:18 Mered > Jered Heber Jekuthiel
+C4:20 Judah ~> Shimon Ishi
+C4:20 Shimon > Amnon Rinnah Benhanan Tilon
+C4:20 Ishi > Zoheth Benzoheth
+I1:6 Judah ~> Daniel Hananiah Mishael Azariah
+G30:6 Isaac/Jacob > Dan
+G46:23 Dan > Hushim
+E31:6 Dan ~> Ahisamach
+E31:6 Ahisamach > Aholiab
+N1:12 Dan ~> Ammishaddai
+N1:12 Ammishaddai > Ahiezer
+N13:12 Dan ~> Gemalli
+N13:12 Gemalli > Ammiel
+N34:22 Dan ~> Jogli
+N34:22 Jogli > Bukki
+V24:11 Dan ~> Dibri
+V24:11 Dibri > Shelomith*
+U13:2 Dan ~> Manoah
+U13:24 Manoah > Samson
+G30:8 Isaac/Jacob > Naphtali
+G46:24 Naphtali > Jahzeel Guni Jezer Shillem
+N1:15 Naphtali ~> Enan
+N1:15 Enan > Ahira
+N13:14 Naphtali ~> Vophsi
+N13:14 Vophsi > Nahbi
+N34:28 Naphtali ~> Ammihud
+N34:28 Ammihud > Pedahel
+U4:6 Naphtali ~> Abinoam
+U4:6 Abinoam > Barak
+G30:11 Isaac/Jacob > Gad
+G46:16 Gad > Ziphion Haggi Shuni Ezbon Eri Arodi Areli
+C5:12 Gad ~> Joel Shapham Jaanai Shaphat
+C5:14 Gad ~> Buz
+C5:14 Buz :> Jahdo Jeshishai Michael Gilead Jaroah Huri Abihail
+C5:13 Abihail > Michael Meshullam Sheba Jorai Jachan Zia Heber
+C5:15 Gad ~> Guni
+C5:15 Guni :> Abdiel Ahi
+N1:14 Gad ~> Deuel
+N1:14 Deuel > Eliasaph
+N13:15 Gad ~> Machi
+N13:15 Machi > Geuel
+C12:9-13 Gad ~> Ezer Obadiah Eliab Mishmannah Jeremiah Attai Eliel Johanan Elzabad Jeremiah Machbanai
+G30:13 Isaac/Jacob > Asher
+G46:17 Asher > Jimnah Ishuah Isui Serah* Beriah
+G46:17 Beriah > Heber Malchiel
+C7:31 Malchiel > Birzavith
+C7:32 Heber > Japhlet Shomer Hotham Shua*
+C7:33 Japhlet > Pasach Bimhal Ashvath
+C7:34 Shomer > Ahi Rohgah Jehubbah Aram
+C7:35 Hotham > Imna Shelesh Amal Zophah
+C7:36-37 Zophah > Suah Harnepher Shual Beri Imrah Bezer Hod Shamma Shilshah Ithran Beera
+C7:38 Asher ~> Jether
+C7:38 Jether > Jephunneh Pispah Ara
+C7:39 Asher ~> Ulla
+C7:39 Ulla > Arah Haniel Rezia
+N1:13 Asher ~> Ocran
+N1:13 Ocran > Pagiel
+N13:13 Asher ~> Michael
+N13:13 Michael > Sethur
+N34:27 Asher ~> Shelomi
+N34:27 Shelomi > Ahihud
+L2:36 Asher ~> Phanuel
+L2:36 Phanuel > Anna*
+G30:18 Isaac/Jacob > Issachar
+G46:13 Issachar > Phuvah Job Shimron Tola
+C7:2 Tola > Rephaiah Jeriel Jahmai Jibsam Shemuel Uzzi
+C7:3 Uzzi > Izrahiah
+C7:3 Izrahiah > Michael Obadiah Joel Ishiah
+N1:8 Issachar ~> Zuar
+N1:8 Zuar > Nethaneel
+N13:7 Issachar ~> Joseph
+N13:7 Joseph > Igal
+N34:26 Issachar ~> Azzan
+N34:26 Azzan > Paltiel
+U10:1 Issachar ~> Dodo
+U10:1 Dodo :> Puah Tola
+K15:27 Issachar ~> Ahijah
+K15:27 Ahijah > Baasha
+K16:8 Baasha > Elah
+G30:20 Isaac/Jacob > Zebulun
+G46:14 Zebulun > Sered Elon Jahleel
+N1:9 Zebulun ~> Helon
+N1:9 Helon > Eliab
+N13:10 Zebulun ~> Sodi
+N13:10 Sodi > Gaddiel
+N34:25 Zebulun ~> Parnach
+N34:25 Parnach > Elizaphan
+U12:11 Zebulun ~> Elon
+G30:21 Isaac/Jacob > Dinah*
+G30:24 Isaac/Jacob > Joseph
+G41:51 Joseph > Manasseh
+C7:14 Manasseh > Ashriel Machir
+C7:16 Machir > Peresh Sheresh
+C7:16 Sheresh > Ulam Rakem
+C7:17 Ulam > Bedan
+C7:18 Machir > Hammoleketh*
+C7:18 Hammoleketh > Ishod Abiezer Mahalah
+N26:29 Machir > Gilead
+N26:30 Gilead > Jeezer Helek
+N26:31 Gilead > Asriel Shechem
+N26:32 Gilead > Shemida Hepher
+C7:19 Shemida > Ahian Shechem Likhi Aniam
+N26:33 Hepher > Zelophehad
+N26:33 Zelophehad > Mahlah* Noah* Hoglah* Milcah* Tirzah*
+U6:11 Jeezer ~> Joash
+U6:11 Joash > Gideon
+U8:20 Gideon > Jether
+U8:31 Gideon > Abimelech
+U9:5 Gideon > Jotham
+C5:24 Manasseh ~> Epher Ishi Eliel Azriel Jeremiah Hodaviah Jahdiel
+N1:10 Manasseh ~> Pedahzur
+N1:10 Pedahzur > Gamaliel
+N13:11 Manasseh ~> Susi
+N13:11 Susi > Gaddi
+N34:23 Manasseh ~> Ephod
+N34:23 Ephod > Hanniel
+G41:52 Joseph > Ephraim
+C7:20-21 Ephraim :> Shuthelah Bered Tahath Eladah Tahath Zabad Shuthelah
+N26:36 Ephraim/Shuthelah > Eran
+N26:35 Ephraim > Becher Tahan
+C7:21 Ephraim > Ezer Elead
+C7:23 Ephraim > Beriah
+C7:24 Beriah > Sherah*
+C7:25 Beriah > Rephah Resheph
+C7:25-27 Resheph :> Telah Tahan Laadan Ammihud Elishama Non
+E33:11 Non > Joshua
+N34:24 Ephraim ~> Shiphtan
+N34:24 Shiphtan > Kemuel
+K11:26 Ephraim ~> Nebat
+K11:26 Nebat > Jeroboam
+K14:1 Jeroboam > Abijah
+K14:20 Jeroboam > Nadab
+D28:12 Ephraim ~> Johanan Meshillemoth Shallum Hadlai
+D28:12 Johanan > Azariah
+D28:12 Meshillemoth > Berechiah
+D28:12 Shallum > Jehizkiah
+D28:12 Hadlai > Amasa
+G35:18 Isaac/Jacob > Benjamin
+G46:21 Benjamin > Naaman Ehi Rosh Muppim Huppim Ard Ashbel
+C8:1-2 Benjamin > Aharah Nohah Rapha
+G46:21 Benjamin > Gera
+U3:15 Gera > Ehud
+G46:21 Benjamin > Belah
+C7:7 Belah > Ezbon Uzzi Uzziel Jerimoth Iri
+C8:3-5 Belah > Addar Gera Abihud Abishua Naaman Ahoah Shephuphan Huram
+G46:21 Benjamin > Becher
+C7:8 Becher > Zemira Joash Eliezer Elioenai Omri Jerimoth Abiah Anathoth Alameth
+C7:6 Benjamin > Jediael
+C7:10 Jediael > Bilhan
+C7:10 Bilhan > Jeush Benjamin Ehud Chenaanah Zethan Tharshish Ahishahar
+C8:8 Jacob/Benjamin ~> Shaharaim
+C8:9-11 Shaharaim > Jobab Zibia Mesha Malcham Jeuz Shachia Mirma Abitub Elpaal
+C8:12-13 Elpaal > Eber Misham Shamed Shema Beriah
+C8:17-18 Elpaal > Zebadiah Meshullam Hezeki Heber Ishmerai Jezliah Jobab
+C8:14-16 Beriah > Ahio Jeremoth Zebadiah Arad Ader Michael Ispah Joha Shashak
+C8:22-25 Shashak > Ishpan Heber Eliel Abdon Zichri Hanan Hananiah Elam Antothijah Iphedeiah Penuel
+C8:21 Jacob/Benjamin ~> Shimhi
+C8:19-21 Shimhi > Jakim Zichri Zabdi Elienai Zilthai Eliel Adaiah Beraiah Shimrath
+C8:27 Jacob/Benjamin ~> Jeroham
+C8:26-27 Jeroham > Shamsherai Shehariah Athaliah Jaresiah Eliah Zichri
+S9:1 Jacob/Benjamin ~> Aphiah
+S9:1 Aphiah :> Bechorath Zeror Abiel
+S14:51 Abiel > Ner
+S14:51 Ner > Abner
+S9:1 Abiel > Kish
+S9:2 Kish > Saul
+C8:33 Saul > Malchishua Abinadab Eshbaal
+S14:49 Saul > Merab* Michal*
+T21:8 Saul > Armoni Mephibosheth
+C8:33 Saul > Jonathan
+C8:34 Jonathan :> Meribbaal Micah
+C8:35 Micah > Pithon Melech Tarea Ahaz
+C8:36 Ahaz > Jehoadah
+C8:36 Jehoadah > Alemeth Azmaveth Zimri
+C8:36-37 Zimri :> Moza Binea Rapha Eleasah Azel
+C8:38 Azel > Azrikam Bocheru Ishmael Sheariah Obadiah Hanan
+C8:39 Eleasah > Eshek
+C8:39 Eshek > Ulam Jehush Eliphelet
+C9:7 Jacob/Benjamin ~> Hasenuah
+C9:7 Hasenuah :> Hodaviah Meshullam Sallu
+C9:8 Jacob/Benjamin ~> Michri
+C9:8 Michri :> Uzzi Elah
+C9:8 Jacob/Benjamin ~> Ibnijah
+C9:8 Ibnijah :> Reuel Shephathiah Meshullam
+N1:11 Jacob/Benjamin ~> Gideoni
+N1:11 Gideoni > Abidan
+N13:9 Jacob/Benjamin ~> Raphu
+N13:9 Raphu > Palti
+N34:21 Jacob/Benjamin ~> Chislon
+N34:21 Chislon > Elidad
+T20:1 Jacob/Benjamin ~> Bichri
+T20:1 Bichri > Sheba
+W2:5 Jacob/Benjamin ~> Kish
+W2:5 Kish :> Shimei Jair Mordecai
+W2:15 Jacob/Benjamin ~> Abihail
+W2:15 Abihail > Esther*
+X11:1 Jacob/Benjamin ~> Paul
