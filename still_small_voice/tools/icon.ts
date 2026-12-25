@@ -1,0 +1,6 @@
+/** The icon: one ring of ink, nearly closed, and one small red thing inside it. */
+import { writeFileSync } from 'node:fs'; import sharp from 'sharp';
+let s = 5; const r = () => ((s = (s * 16807) % 2147483647) / 2147483647); let d = '';
+for (let i = 0; i < 30; i++) { const o = (i / 29 - 0.5) * 58, R = 150 + o, a0 = -2.15 + r() * 0.12, a1 = a0 + 5.5 + r() * 0.5 - Math.abs(o) * 0.006, x = (a: number, q: number) => (256 + Math.cos(a) * q).toFixed(1), y = (a: number, q: number) => (256 + Math.sin(a) * q * 0.98).toFixed(1); d += `<path d="M${x(a0, R)} ${y(a0, R)}A${R} ${R * 0.98} 0 1 1 ${x(a1, R - o * 0.45)} ${y(a1, R - o * 0.45)}" stroke-width="${(2.2 + r() * 1.6).toFixed(1)}" opacity="${(0.6 + r() * 0.4).toFixed(2)}"/>`; }
+const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" fill="#efe9dc"/><g fill="none" stroke="#181a22" stroke-linecap="round">${d}</g><g fill="#181a22"><path d="M250 214Q268 206 276 224L280 240Q298 250 302 276L312 338H222L232 276Q234 250 250 240Q242 224 250 214Z"/></g><rect x="300" y="326" width="30" height="30" fill="#b3261e"/></svg>`;
+writeFileSync('public/icon.svg', svg); for (const q of [192, 512]) await sharp(Buffer.from(svg)).resize(q).png({ palette: true }).toFile(`public/icon-${q}.png`);
