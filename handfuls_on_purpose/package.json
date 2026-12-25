@@ -1,0 +1,24 @@
+{
+  "name": "handfuls-on-purpose",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Ruth 2 in a barley field. The harvest is what you leave.",
+  "scripts": {
+    "dev": "vite --port 8838",
+    "build": "tsc --noEmit && vite build",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@fontsource/gloock": "^5.3.1",
+    "@fontsource/brygada-1918": "^5.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "sharp": "^0.35.6",
+    "typescript": "^5.9.3",
+    "vite": "^5.4.21",
+    "vite-node": "^2.1.9",
+    "vitest": "^2.1.9"
+  }
+}
