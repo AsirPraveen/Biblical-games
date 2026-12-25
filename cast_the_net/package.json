@@ -1,0 +1,25 @@
+{
+  "name": "cast-the-net",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Night fishing on the Sea of Galilee, painted in dots, and the dawn of John 21.",
+  "scripts": {
+    "dev": "vite --port 8823",
+    "build": "tsc --noEmit && vite build",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@fontsource/bellefair": "^5.3.1",
+    "@fontsource/mulish": "^5.3.1",
+    "ogl": "^1.0.11"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "sharp": "^0.35.6",
+    "typescript": "^5.9.3",
+    "vite": "^5.4.21",
+    "vite-node": "^2.1.9",
+    "vitest": "^2.1.9"
+  }
+}

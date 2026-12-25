@@ -1,0 +1,8 @@
+import { type Gear, KINDS, mend, radius, reach, type Sea, sinks, start, step, tap } from './sea';
+/** A steady fisherman: rows to the best water in reach, throws, and draws when the net is deep enough. `slow` is how late the hand is, `miss` how far off the throw. */
+export function fish(s: Sea, slow = 0.25, miss = 1.5): Sea {
+  const dt = 1 / 30; let aim = 0, wait = 0, k = 1; const r = () => { k = (k * 16807 + 7) % 2147483647; return k / 2147483647 - 0.5; }; while (!s.over) { step(s, dt); s.events.length = 0; wait -= dt; if (wait > 0) continue; if (s.net) { if (s.net.phase === 'sink' && s.net.depth >= aim) { wait = slow; tap(s, 0, 0); } continue; } if (s.mending) continue; if (s.holes >= 2) { mend(s); continue; } const lead = 0.5; let best = { v: 0, x: 0, y: 0, d: 0, far: 0 };
+    for (const f of s.fish) { const c = s.schools[f.school], K = KINDS[f.kind], x = f.x + Math.cos(c.a) * K.speed * lead, y = f.y + Math.sin(c.a) * K.speed * lead, far = Math.hypot(x - s.boat.x, y - s.boat.y); if (f.seed > 0.4 && K.group > 4) continue; let v = 0, d = 0; for (const o of s.fish) if (Math.hypot(o.x - f.x, o.y - f.y) < radius(s) * 0.8) { v += KINDS[o.kind].value - (o.kind === 'catfish' ? 2 : 0); if (KINDS[o.kind].value) d = Math.max(d, KINDS[o.kind].depth[1]); } v /= 2.6 + d / sinks(s) + Math.max(0, far - reach(s)) / 12; if (v > best.v) best = { v, x, y, d, far }; }
+    if (best.v <= 0) continue; aim = best.d * 0.92; if (tap(s, best.x + r() * miss * 2, best.y + r() * miss * 2) === 'cast') wait = 0.5 + slow; else wait = 0.4; } return s;
+}
+export const night = (n: number, seed: number, gear: Gear[] = [], slow = 0.25, miss = 1.5, aspect = 0.6) => fish(start(n, seed, aspect, gear), slow, miss);
