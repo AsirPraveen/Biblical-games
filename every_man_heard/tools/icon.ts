@@ -1,0 +1,4 @@
+import { writeFileSync } from 'node:fs'; import sharp from 'sharp'; import { C, cut, reseed, round, tier } from '../src/art';
+reseed(2); const R = [true, true, true, true, true]; let t = ''; for (let i = 0; i < 3; i++) t += `<g transform="translate(128 ${236 - i * 46})">${tier(i * 2, 190, 46, R)}</g>`;
+const s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><rect width="256" height="256" fill="${C.sky}"/>${round(204, 52, 26, 26, C.sun)}${cut([[-4, 232], [260, 226], [260, 260], [-4, 260]], 1, C.sand)}${t}<g transform="translate(128 94) scale(2.5)"><path d="M0 -26Q11 -13 8 -3Q6 3 0 3Q-7 3 -8 -4Q-9 -11 -3 -14Q-2 -9 0 -9Q2 -16 0 -26Z" fill="#fdf1d8"/><path d="M1 -14Q7 -6 4 -1Q2 2 -1 1Q-5 0 -4 -4Q-1 -5 1 -14Z" fill="#f26a2e"/></g></svg>`;
+writeFileSync('public/icon.svg', s); for (const n of [192, 512]) await sharp(Buffer.from(s), { density: 300 }).resize(n, n).png().toFile(`public/icon-${n}.png`);
