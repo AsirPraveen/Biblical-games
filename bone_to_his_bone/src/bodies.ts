@@ -1,0 +1,13 @@
+/* The bodies of the valley: a posture, a verse, and how few sinews can hold it. */
+import type { Pose } from './body'; import type { Load } from './sinew';
+export interface Figure { id: string; name: string; ref: string; pose: Pose; load?: Load; /** on his knees: the shin lies on the ground */ knees?: true; given: string[]; par: number; say: string }
+export const FIGURES: Figure[] = [
+  { id: 'head', name: 'Look up', ref: 'Luke 21:28', pose: { ankle: -0.02, knee: 0.04, hip: -0.02, waist: 0.02, neck: 0.12, shoulder: 0.1, elbow: 0.15 }, given: ['heel-shinB', 'thighF-shinF', 'sacrum-thighB', 'sacrum-ribB', 'hipF-thighF'], par: 1, say: 'His head falls forward. A sinew can only pull, so lay it behind.' },
+  { id: 'knees', name: 'The feeble knees', ref: 'Isaiah 35:3', pose: { ankle: -0.4, knee: 0.85, hip: -0.62, waist: -0.08, neck: 0.12, shoulder: 0.35, elbow: 0.5 }, given: ['heel-shinB', 'sacrum-ribB', 'blade-nape'], par: 2, say: 'His knees give way, and his hips after them.' },
+  { id: 'hands', name: 'Lift up your hands', ref: 'Psalms 134:2', pose: { ankle: -0.02, knee: 0.04, hip: 0.02, waist: 0.06, neck: 0.3, shoulder: 2.3, elbow: 0.45 }, given: ['heel-shinB', 'thighF-shinF', 'sacrum-thighB', 'hipF-thighF'], par: 2, say: 'The arms are heavy, and his back must bear them too.' },
+  { id: 'bow', name: 'Bow down', ref: 'Psalms 95:6', pose: { ankle: 0.2, knee: 0.05, hip: -1.25, waist: -0.35, neck: -0.05, shoulder: 1.3, elbow: 0.3 }, given: [], par: 4, say: 'All his weight is out in front. What could hold it from behind?' },
+  { id: 'kneel', name: 'Upon his knees', ref: 'Daniel 6:10', pose: { foot: -1.42, ankle: -0.58, knee: 2.24, hip: -0.27, waist: 0.0, neck: 0.22, shoulder: 1.75, elbow: 0.35 }, knees: true, given: [], par: 5, say: 'His shins lie on the ground. Everything above the knee is yours to hold.' },
+  { id: 'burden', name: 'Bear the burden', ref: 'Galatians 6:2', pose: { ankle: -0.12, knee: 0.3, hip: -0.12, waist: 0.05, neck: 0.05, shoulder: 0.35, elbow: 1.35 }, load: { part: 'fore', at: [0.02, 0.78], m: 14 }, given: [], par: 4, say: 'He carries fourteen kilograms in front of him.' },
+  { id: 'ankles', name: 'Feet and ankle bones', ref: 'Acts 3:7', pose: { ankle: -0.45, knee: 1.15, hip: -1.02, waist: -0.1, neck: 0.25, shoulder: 0.5, elbow: 0.6 }, given: [], par: 6, say: 'He is only half up. His knees, his hips, his ankles: all of them bear.' },
+  { id: 'stand', name: 'Upon their feet', ref: 'Ezekiel 37:10', pose: { ankle: -0.02, knee: 0.03, hip: -0.01, waist: 0.0, neck: 0.05, shoulder: 0.05, elbow: 0.15 }, given: [], par: 4, say: 'Upright he needs very little. How little?' },
+];
