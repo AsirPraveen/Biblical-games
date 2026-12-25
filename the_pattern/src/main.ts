@@ -1,0 +1,2 @@
+import '@fontsource/spectral/latin-400.css'; import '@fontsource/spectral/latin-400-italic.css'; import '@fontsource/spectral/latin-600.css'; import '@fontsource/b612-mono/latin-400.css'; import './style.css'; import { open } from './app';
+void Promise.all(['400 20px Spectral', '400 16px "B612 Mono"'].map((f) => document.fonts.load(f).catch(() => []))).then(open); if (import.meta.env.PROD && 'serviceWorker' in navigator) void navigator.serviceWorker.register('./sw.js');

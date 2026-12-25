@@ -1,0 +1,25 @@
+{
+  "name": "the-pattern",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Raise the tabernacle of Moses from the words of Exodus 40, then walk in.",
+  "scripts": {
+    "dev": "vite --port 8828",
+    "build": "tsc --noEmit && vite build",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@babylonjs/core": "^9.40.0",
+    "@fontsource/b612-mono": "^5.3.1",
+    "@fontsource/spectral": "^5.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "sharp": "^0.35.6",
+    "typescript": "^5.9.3",
+    "vite": "^5.4.21",
+    "vite-node": "^2.1.9",
+    "vitest": "^2.1.9"
+  }
+}
