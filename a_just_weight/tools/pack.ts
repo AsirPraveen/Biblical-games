@@ -1,0 +1,3 @@
+import { readFileSync, writeFileSync } from 'node:fs'; import { ROOMS } from '../src/rooms'; import { VERSES } from '../src/words';
+const K = JSON.parse(readFileSync('../_shared/kjv.json', 'utf8')) as Record<string, string>, refs = new Set([...ROOMS.flatMap((r) => r.mobiles.flatMap((m) => m.refs)), ...VERSES.map((v) => v.ref), 'Proverbs 11:1', '2 Corinthians 4:17', 'Romans 8:18', 'Job 6:2', 'Mark 12:44']), out: Record<string, string> = {};
+for (const r of refs) { if (!K[r]) throw new Error(r); out[r] = K[r]; } writeFileSync('src/verses.json', JSON.stringify(out, null, 1)); console.log(refs.size);

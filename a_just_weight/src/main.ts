@@ -1,0 +1,2 @@
+import '@fontsource/familjen-grotesk/latin-400.css'; import '@fontsource/familjen-grotesk/latin-600.css'; import '@fontsource/familjen-grotesk/latin-700.css'; import '@fontsource/besley/latin-400.css'; import './style.css'; import { start } from './app';
+start(document.getElementById('app')!); if (import.meta.env.PROD && 'serviceWorker' in navigator) void navigator.serviceWorker.register('./sw.js');
