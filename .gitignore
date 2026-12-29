@@ -1,0 +1,4 @@
+# Built Android files of Pilgrim's Path (over 50 MB each)
+/downloads/
+node_modules/
+.claude/settings.local.json

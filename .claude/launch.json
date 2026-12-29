@@ -1,0 +1,538 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "web-build",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8791",
+        "--directory",
+        "pilgrims_path/build/web"
+      ],
+      "port": 8791,
+      "autoPort": false
+    },
+    {
+      "name": "long-way",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8792",
+        "--directory",
+        "D:/apps/Biblical games/the_long_way/build"
+      ],
+      "port": 8792,
+      "autoPort": false
+    },
+    {
+      "name": "two-by-two",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "two_by_two/node_modules/vite/bin/vite.js",
+        "two_by_two",
+        "--port",
+        "8801",
+        "--strictPort"
+      ],
+      "port": 8801,
+      "autoPort": false
+    },
+    {
+      "name": "built",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8800",
+        "--directory",
+        "who_touched_me/dist"
+      ],
+      "port": 8800,
+      "autoPort": false
+    },
+    {
+      "name": "evening-and-morning",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "evening_and_morning/node_modules/vite/bin/vite.js",
+        "evening_and_morning",
+        "--port",
+        "8803",
+        "--strictPort"
+      ],
+      "port": 8803,
+      "autoPort": false
+    },
+    {
+      "name": "fifty-two-days",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "fifty_two_days/node_modules/vite/bin/vite.js",
+        "fifty_two_days",
+        "--port",
+        "8804",
+        "--strictPort"
+      ],
+      "port": 8804,
+      "autoPort": false
+    },
+    {
+      "name": "five-smooth-stones",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "five_smooth_stones/node_modules/vite/bin/vite.js",
+        "five_smooth_stones",
+        "--port",
+        "8805",
+        "--strictPort"
+      ],
+      "port": 8805,
+      "autoPort": false
+    },
+    {
+      "name": "scriptorium",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "scriptorium/node_modules/vite/bin/vite.js",
+        "scriptorium",
+        "--port",
+        "8806",
+        "--strictPort"
+      ],
+      "port": 8806,
+      "autoPort": false
+    },
+    {
+      "name": "before-the-wreck",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "before_the_wreck/node_modules/vite/bin/vite.js",
+        "before_the_wreck",
+        "--port",
+        "8807",
+        "--strictPort"
+      ],
+      "port": 8807,
+      "autoPort": false
+    },
+    {
+      "name": "ten-lamps",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "ten_lamps/node_modules/vite/bin/vite.js",
+        "ten_lamps",
+        "--port",
+        "8808",
+        "--strictPort"
+      ],
+      "port": 8808,
+      "autoPort": false
+    },
+    {
+      "name": "the-fiftieth-year",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "the_fiftieth_year/node_modules/vite/bin/vite.js",
+        "the_fiftieth_year",
+        "--port",
+        "8809",
+        "--strictPort"
+      ],
+      "port": 8809,
+      "autoPort": false
+    },
+    {
+      "name": "songs-of-the-steps",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "songs_of_the_steps/node_modules/vite/bin/vite.js",
+        "songs_of_the_steps",
+        "--port",
+        "8810",
+        "--strictPort"
+      ],
+      "port": 8810,
+      "autoPort": false
+    },
+    {
+      "name": "the-scarlet-thread",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "the_scarlet_thread/node_modules/vite/bin/vite.js",
+        "the_scarlet_thread",
+        "--port",
+        "8811",
+        "--strictPort"
+      ],
+      "port": 8811,
+      "autoPort": false
+    },
+    {
+      "name": "for-such-a-time",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "for_such_a_time/node_modules/vite/bin/vite.js",
+        "for_such_a_time",
+        "--port",
+        "8812",
+        "--strictPort"
+      ],
+      "port": 8812,
+      "autoPort": false
+    },
+    {
+      "name": "three-hundred",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "three_hundred/node_modules/vite/bin/vite.js",
+        "three_hundred",
+        "--port",
+        "8813",
+        "--strictPort"
+      ],
+      "port": 8813,
+      "autoPort": false
+    },
+    {
+      "name": "seven-and-seven",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "seven_and_seven/node_modules/vite/bin/vite.js",
+        "seven_and_seven",
+        "--port",
+        "8814",
+        "--strictPort"
+      ],
+      "port": 8814,
+      "autoPort": false
+    },
+    {
+      "name": "the-great-fish",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "the_great_fish/node_modules/vite/bin/vite.js",
+        "the_great_fish",
+        "--port",
+        "8815",
+        "--strictPort"
+      ],
+      "port": 8815,
+      "autoPort": false
+    },
+    {
+      "name": "by-heart",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "by_heart/node_modules/vite/bin/vite.js",
+        "by_heart",
+        "--port",
+        "8816",
+        "--strictPort"
+      ],
+      "port": 8816,
+      "autoPort": false
+    },
+    {
+      "name": "two-spies",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "two_spies/node_modules/vite/bin/vite.js",
+        "two_spies",
+        "--port",
+        "8817",
+        "--strictPort"
+      ],
+      "port": 8817,
+      "autoPort": false
+    },
+    {
+      "name": "seven-signs",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "seven_signs/node_modules/vite/bin/vite.js",
+        "seven_signs",
+        "--port",
+        "8818",
+        "--strictPort"
+      ],
+      "port": 8818,
+      "autoPort": false
+    },
+    {
+      "name": "gihon",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "gihon/node_modules/vite/bin/vite.js",
+        "gihon",
+        "--port",
+        "8819",
+        "--strictPort"
+      ],
+      "port": 8819,
+      "autoPort": false
+    },
+    {
+      "name": "sheshach",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "sheshach/node_modules/vite/bin/vite.js",
+        "sheshach",
+        "--port",
+        "8820",
+        "--strictPort"
+      ],
+      "port": 8820,
+      "autoPort": false
+    },
+    {
+      "name": "forty-days",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "forty_days/node_modules/vite/bin/vite.js",
+        "forty_days",
+        "--port",
+        "8821",
+        "--strictPort"
+      ],
+      "port": 8821,
+      "autoPort": false
+    },
+    {
+      "name": "aleph-to-tav",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "aleph_to_tav/node_modules/vite/bin/vite.js",
+        "aleph_to_tav",
+        "--port",
+        "8822",
+        "--strictPort"
+      ],
+      "port": 8822,
+      "autoPort": false
+    },
+    {
+      "name": "cast-the-net",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "cast_the_net/node_modules/vite/bin/vite.js",
+        "cast_the_net",
+        "--port",
+        "8823",
+        "--strictPort"
+      ],
+      "port": 8823,
+      "autoPort": false
+    },
+    {
+      "name": "the-potters-house",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "the_potters_house/node_modules/vite/bin/vite.js",
+        "the_potters_house",
+        "--port",
+        "8824",
+        "--strictPort"
+      ],
+      "port": 8824,
+      "autoPort": false
+    },
+    {
+      "name": "from-the-beginning",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "from_the_beginning/node_modules/vite/bin/vite.js",
+        "from_the_beginning",
+        "--port",
+        "8825",
+        "--strictPort"
+      ],
+      "port": 8825,
+      "autoPort": false
+    },
+    {
+      "name": "the-runaway",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "the_runaway/node_modules/vite/bin/vite.js",
+        "the_runaway",
+        "--port",
+        "8826",
+        "--strictPort"
+      ],
+      "port": 8826,
+      "autoPort": false
+    },
+    {
+      "name": "the-way-of-the-plain",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "the_way_of_the_plain/node_modules/vite/bin/vite.js",
+        "the_way_of_the_plain",
+        "--port",
+        "8827",
+        "--strictPort"
+      ],
+      "port": 8827,
+      "autoPort": false
+    },
+    {
+      "name": "the-pattern",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "the_pattern/node_modules/vite/bin/vite.js",
+        "the_pattern",
+        "--port",
+        "8828",
+        "--strictPort"
+      ],
+      "port": 8828,
+      "autoPort": false
+    },
+    {
+      "name": "things-to-come",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "things_to_come/node_modules/vite/bin/vite.js",
+        "things_to_come",
+        "--port",
+        "8829",
+        "--strictPort"
+      ],
+      "port": 8829,
+      "autoPort": false
+    },
+    {
+      "name": "fitly-spoken",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "fitly_spoken/node_modules/vite/bin/vite.js",
+        "fitly_spoken",
+        "--port",
+        "8830",
+        "--strictPort"
+      ],
+      "port": 8830,
+      "autoPort": false
+    },
+    {
+      "name": "every-man-heard",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "every_man_heard/node_modules/vite/bin/vite.js",
+        "every_man_heard",
+        "--port",
+        "8831",
+        "--strictPort"
+      ],
+      "port": 8831,
+      "autoPort": false
+    },
+    {
+      "name": "bone-to-his-bone",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "bone_to_his_bone/node_modules/vite/bin/vite.js",
+        "bone_to_his_bone",
+        "--port",
+        "8832",
+        "--strictPort"
+      ],
+      "port": 8832,
+      "autoPort": false
+    },
+    {
+      "name": "tell-the-stars",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "tell_the_stars/node_modules/vite/bin/vite.js",
+        "tell_the_stars",
+        "--port",
+        "8833",
+        "--strictPort"
+      ],
+      "port": 8833,
+      "autoPort": false
+    },
+    {
+      "name": "a-just-weight",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "a_just_weight/node_modules/vite/bin/vite.js",
+        "a_just_weight",
+        "--port",
+        "8834",
+        "--strictPort"
+      ],
+      "port": 8834,
+      "autoPort": false
+    },
+    {
+      "name": "with-what-measure",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "with_what_measure/node_modules/vite/bin/vite.js",
+        "with_what_measure",
+        "--port",
+        "8835",
+        "--strictPort"
+      ],
+      "port": 8835,
+      "autoPort": false
+    },
+    {
+      "name": "she-saw",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "she_saw/node_modules/vite/bin/vite.js",
+        "she_saw",
+        "--port",
+        "8836",
+        "--strictPort"
+      ],
+      "port": 8836,
+      "autoPort": false
+    },
+    {
+      "name": "still-small-voice",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "still_small_voice/node_modules/vite/bin/vite.js",
+        "still_small_voice",
+        "--port",
+        "8837",
+        "--strictPort"
+      ],
+      "port": 8837,
+      "autoPort": false
+    },
+    {
+      "name": "handfuls-on-purpose",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "handfuls_on_purpose/node_modules/vite/bin/vite.js",
+        "handfuls_on_purpose",
+        "--port",
+        "8838",
+        "--strictPort"
+      ],
+      "port": 8838,
+      "autoPort": false
+    },
+    {
+      "name": "who-touched-me",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "who_touched_me/node_modules/vite/bin/vite.js",
+        "who_touched_me",
+        "--port",
+        "8839",
+        "--strictPort"
+      ],
+      "port": 8839,
+      "autoPort": false
+    }
+  ]
+}
