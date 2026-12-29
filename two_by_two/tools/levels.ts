@@ -50,7 +50,7 @@ const recipes: Recipe[] = [
 // `levels.ts 2 4` makes the second of four shares; `levels.ts join 4` puts them together.
 const [a, b] = process.argv.slice(2);
 const shares = Number(b);
-const part = (n: number) => `node_modules/.levels-${n}.json`;
+const part = (n: number) => `../node_modules/.levels-${n}.json`;
 if (a === 'join') {
   const all: Record<string, Level> = {};
   for (let n = 1; n <= shares; n++) Object.assign(all, JSON.parse(readFileSync(part(n), 'utf8')));

@@ -12,6 +12,10 @@ folder** (the user had too many repos). No new repo per project: a new project i
 with `_shared/ship.sh`. The repo links in the table below no longer work: those repos were deleted on 29 Dec (user said yes). Old git data:
 `D:\apps\Biblical games - old git backup`. Old and new commit numbers: `_shared/commit-map.tsv`.
 
+**One shared `node_modules` at the top (npm workspaces), never one per project.** A new project: write
+its package.json, add its folder to "workspaces" in the top package.json, run `npm install` at the top.
+Do not copy node_modules or package-lock.json into it. Run things from inside the folder as before.
+
 ## What the user wants from each one
 Complete, high quality, unique, attractive, biblical, optimised, visually rich,
 easy to use, top-level UI/UX. Every project must differ in approach, stack, genre, type,

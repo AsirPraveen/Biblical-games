@@ -12,7 +12,7 @@
   "dependencies": {
     "@fontsource/libre-caslon-display": "^5.3.1",
     "@fontsource/libre-caslon-text": "^5.3.1",
-    "twgl.js": "^7.0.6"
+    "twgl.js": "7.0.6"
   },
   "devDependencies": {
     "@types/node": "^20.19.43",

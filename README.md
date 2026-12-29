@@ -45,6 +45,16 @@ Forty Bible games and apps, one folder each. Every folder has its own README wit
 | 37 | [Handfuls On Purpose](handfuls_on_purpose/) | You lead Boaz's reapers through a real 3D barley field; nothing stops you reaping it all, but what is left standing, forgotten or let fall is what the people by the road carry home. The evening tells you, not the game. Ruth on day 4; the last words are what was written down | Ruth 2; Leviticus 19:9-10; Deuteronomy 24:19; Ruth 4; Luke 2:8 |
 | 38 | [Who Touched Me](who_touched_me/) | Seen only from under her own veil: hems, feet, ground. Twelve years down one street touching nobody, then push through the crowd to the fringe; colour comes back; tell him all the truth (made of your own counts); the veil is lifted; the girl of twelve gives you her hand | Mark 5:21-43; Luke 8:40-56; Numbers 15:38 |
 
+## Run one
+
+All the web projects share one `node_modules`. Install once, then work inside any folder:
+
+```
+npm install
+cd two_by_two
+npm run dev
+```
+
 ## History
 
 Each project began in a repository of its own. All of their commits are here, with their authors, dates and messages, moved into their folders. `_shared/commit-map.tsv` gives the old and new number of each commit. To see one project's history: `git log -- two_by_two`.

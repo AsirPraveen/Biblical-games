@@ -31,7 +31,7 @@
       "name": "two-by-two",
       "runtimeExecutable": "node",
       "runtimeArgs": [
-        "two_by_two/node_modules/vite/bin/vite.js",
+        "node_modules/vite/bin/vite.js",
         "two_by_two",
         "--port",
         "8801",
@@ -57,7 +57,7 @@
       "name": "evening-and-morning",
       "runtimeExecutable": "node",
       "runtimeArgs": [
-        "evening_and_morning/node_modules/vite/bin/vite.js",
+        "node_modules/vite/bin/vite.js",
         "evening_and_morning",
         "--port",
         "8803",
@@ -70,7 +70,7 @@
       "name": "fifty-two-days",
       "runtimeExecutable": "node",
       "runtimeArgs": [
-        "fifty_two_days/node_modules/vite/bin/vite.js",
+        "node_modules/vite/bin/vite.js",
         "fifty_two_days",
         "--port",
         "8804",
@@ -83,7 +83,7 @@
       "name": "five-smooth-stones",
       "runtimeExecutable": "node",
       "runtimeArgs": [
-        "five_smooth_stones/node_modules/vite/bin/vite.js",
+        "node_modules/vite/bin/vite.js",
         "five_smooth_stones",
         "--port",
         "8805",
@@ -96,7 +96,7 @@
       "name": "scriptorium",
       "runtimeExecutable": "node",
       "runtimeArgs": [
-        "scriptorium/node_modules/vite/bin/vite.js",
+        "node_modules/vite/bin/vite.js",
         "scriptorium",
         "--port",
         "8806",
@@ -109,7 +109,7 @@
       "name": "before-the-wreck",
       "runtimeExecutable": "node",
       "runtimeArgs": [
-        "before_the_wreck/node_modules/vite/bin/vite.js",
+        "node_modules/vite/bin/vite.js",
         "before_the_wreck",
         "--port",
         "8807",
@@ -122,7 +122,7 @@
       "name": "ten-lamps",
       "runtimeExecutable": "node",
       "runtimeArgs": [
-        "ten_lamps/node_modules/vite/bin/vite.js",
+        "node_modules/vite/bin/vite.js",
         "ten_lamps",
         "--port",
         "8808",
@@ -135,7 +135,7 @@
       "name": "the-fiftieth-year",
       "runtimeExecutable": "node",
       "runtimeArgs": [
-        "the_fiftieth_year/node_modules/vite/bin/vite.js",
+        "node_modules/vite/bin/vite.js",
         "the_fiftieth_year",
         "--port",
         "8809",
@@ -148,7 +148,7 @@
       "name": "songs-of-the-steps",
       "runtimeExecutable": "node",
       "runtimeArgs": [
-        "songs_of_the_steps/node_modules/vite/bin/vite.js",
+        "node_modules/vite/bin/vite.js",
         "songs_of_the_steps",
         "--port",
         "8810",
@@ -161,7 +161,7 @@
       "name": "the-scarlet-thread",
       "runtimeExecutable": "node",
       "runtimeArgs": [
-        "the_scarlet_thread/node_modules/vite/bin/vite.js",
+        "node_modules/vite/bin/vite.js",
         "the_scarlet_thread",
         "--port",
         "8811",
@@ -174,7 +174,7 @@
       "name": "for-such-a-time",
       "runtimeExecutable": "node",
       "runtimeArgs": [
-        "for_such_a_time/node_modules/vite/bin/vite.js",
+        "node_modules/vite/bin/vite.js",
         "for_such_a_time",
         "--port",
         "8812",
@@ -187,7 +187,7 @@
       "name": "three-hundred",
       "runtimeExecutable": "node",
       "runtimeArgs": [
-        "three_hundred/node_modules/vite/bin/vite.js",
+        "node_modules/vite/bin/vite.js",
         "three_hundred",
         "--port",
         "8813",
@@ -200,7 +200,7 @@
       "name": "seven-and-seven",
       "runtimeExecutable": "node",
       "runtimeArgs": [
-        "seven_and_seven/node_modules/vite/bin/vite.js",
+        "node_modules/vite/bin/vite.js",
         "seven_and_seven",
         "--port",
         "8814",
@@ -213,7 +213,7 @@
       "name": "the-great-fish",
       "runtimeExecutable": "node",
       "runtimeArgs": [
-        "the_great_fish/node_modules/vite/bin/vite.js",
+        "node_modules/vite/bin/vite.js",
         "the_great_fish",
         "--port",
         "8815",
@@ -226,7 +226,7 @@
       "name": "by-heart",
       "runtimeExecutable": "node",
       "runtimeArgs": [
-        "by_heart/node_modules/vite/bin/vite.js",
+        "node_modules/vite/bin/vite.js",
         "by_heart",
         "--port",
         "8816",
@@ -239,7 +239,7 @@
       "name": "two-spies",
       "runtimeExecutable": "node",
       "runtimeArgs": [
-        "two_spies/node_modules/vite/bin/vite.js",
+        "node_modules/vite/bin/vite.js",
         "two_spies",
         "--port",
         "8817",
@@ -252,7 +252,7 @@
       "name": "seven-signs",
       "runtimeExecutable": "node",
       "runtimeArgs": [
-        "seven_signs/node_modules/vite/bin/vite.js",
+        "node_modules/vite/bin/vite.js",
         "seven_signs",
         "--port",
         "8818",
@@ -265,7 +265,7 @@
       "name": "gihon",
       "runtimeExecutable": "node",
       "runtimeArgs": [
-        "gihon/node_modules/vite/bin/vite.js",
+        "node_modules/vite/bin/vite.js",
         "gihon",
         "--port",
         "8819",
@@ -278,7 +278,7 @@
       "name": "sheshach",
       "runtimeExecutable": "node",
       "runtimeArgs": [
-        "sheshach/node_modules/vite/bin/vite.js",
+        "node_modules/vite/bin/vite.js",
         "sheshach",
         "--port",
         "8820",
@@ -291,7 +291,7 @@
       "name": "forty-days",
       "runtimeExecutable": "node",
       "runtimeArgs": [
-        "forty_days/node_modules/vite/bin/vite.js",
+        "node_modules/vite/bin/vite.js",
         "forty_days",
         "--port",
         "8821",
@@ -304,7 +304,7 @@
       "name": "aleph-to-tav",
       "runtimeExecutable": "node",
       "runtimeArgs": [
-        "aleph_to_tav/node_modules/vite/bin/vite.js",
+        "node_modules/vite/bin/vite.js",
         "aleph_to_tav",
         "--port",
         "8822",
@@ -317,7 +317,7 @@
       "name": "cast-the-net",
       "runtimeExecutable": "node",
       "runtimeArgs": [
-        "cast_the_net/node_modules/vite/bin/vite.js",
+        "node_modules/vite/bin/vite.js",
         "cast_the_net",
         "--port",
         "8823",
@@ -330,7 +330,7 @@
       "name": "the-potters-house",
       "runtimeExecutable": "node",
       "runtimeArgs": [
-        "the_potters_house/node_modules/vite/bin/vite.js",
+        "node_modules/vite/bin/vite.js",
         "the_potters_house",
         "--port",
         "8824",
@@ -343,7 +343,7 @@
       "name": "from-the-beginning",
       "runtimeExecutable": "node",
       "runtimeArgs": [
-        "from_the_beginning/node_modules/vite/bin/vite.js",
+        "node_modules/vite/bin/vite.js",
         "from_the_beginning",
         "--port",
         "8825",
@@ -356,7 +356,7 @@
       "name": "the-runaway",
       "runtimeExecutable": "node",
       "runtimeArgs": [
-        "the_runaway/node_modules/vite/bin/vite.js",
+        "node_modules/vite/bin/vite.js",
         "the_runaway",
         "--port",
         "8826",
@@ -369,7 +369,7 @@
       "name": "the-way-of-the-plain",
       "runtimeExecutable": "node",
       "runtimeArgs": [
-        "the_way_of_the_plain/node_modules/vite/bin/vite.js",
+        "node_modules/vite/bin/vite.js",
         "the_way_of_the_plain",
         "--port",
         "8827",
@@ -382,7 +382,7 @@
       "name": "the-pattern",
       "runtimeExecutable": "node",
       "runtimeArgs": [
-        "the_pattern/node_modules/vite/bin/vite.js",
+        "node_modules/vite/bin/vite.js",
         "the_pattern",
         "--port",
         "8828",
@@ -395,7 +395,7 @@
       "name": "things-to-come",
       "runtimeExecutable": "node",
       "runtimeArgs": [
-        "things_to_come/node_modules/vite/bin/vite.js",
+        "node_modules/vite/bin/vite.js",
         "things_to_come",
         "--port",
         "8829",
@@ -408,7 +408,7 @@
       "name": "fitly-spoken",
       "runtimeExecutable": "node",
       "runtimeArgs": [
-        "fitly_spoken/node_modules/vite/bin/vite.js",
+        "node_modules/vite/bin/vite.js",
         "fitly_spoken",
         "--port",
         "8830",
@@ -421,7 +421,7 @@
       "name": "every-man-heard",
       "runtimeExecutable": "node",
       "runtimeArgs": [
-        "every_man_heard/node_modules/vite/bin/vite.js",
+        "node_modules/vite/bin/vite.js",
         "every_man_heard",
         "--port",
         "8831",
@@ -434,7 +434,7 @@
       "name": "bone-to-his-bone",
       "runtimeExecutable": "node",
       "runtimeArgs": [
-        "bone_to_his_bone/node_modules/vite/bin/vite.js",
+        "node_modules/vite/bin/vite.js",
         "bone_to_his_bone",
         "--port",
         "8832",
@@ -447,7 +447,7 @@
       "name": "tell-the-stars",
       "runtimeExecutable": "node",
       "runtimeArgs": [
-        "tell_the_stars/node_modules/vite/bin/vite.js",
+        "node_modules/vite/bin/vite.js",
         "tell_the_stars",
         "--port",
         "8833",
@@ -460,7 +460,7 @@
       "name": "a-just-weight",
       "runtimeExecutable": "node",
       "runtimeArgs": [
-        "a_just_weight/node_modules/vite/bin/vite.js",
+        "node_modules/vite/bin/vite.js",
         "a_just_weight",
         "--port",
         "8834",
@@ -473,7 +473,7 @@
       "name": "with-what-measure",
       "runtimeExecutable": "node",
       "runtimeArgs": [
-        "with_what_measure/node_modules/vite/bin/vite.js",
+        "node_modules/vite/bin/vite.js",
         "with_what_measure",
         "--port",
         "8835",
@@ -486,7 +486,7 @@
       "name": "she-saw",
       "runtimeExecutable": "node",
       "runtimeArgs": [
-        "she_saw/node_modules/vite/bin/vite.js",
+        "node_modules/vite/bin/vite.js",
         "she_saw",
         "--port",
         "8836",
@@ -499,7 +499,7 @@
       "name": "still-small-voice",
       "runtimeExecutable": "node",
       "runtimeArgs": [
-        "still_small_voice/node_modules/vite/bin/vite.js",
+        "node_modules/vite/bin/vite.js",
         "still_small_voice",
         "--port",
         "8837",
@@ -512,7 +512,7 @@
       "name": "handfuls-on-purpose",
       "runtimeExecutable": "node",
       "runtimeArgs": [
-        "handfuls_on_purpose/node_modules/vite/bin/vite.js",
+        "node_modules/vite/bin/vite.js",
         "handfuls_on_purpose",
         "--port",
         "8838",
@@ -525,7 +525,7 @@
       "name": "who-touched-me",
       "runtimeExecutable": "node",
       "runtimeArgs": [
-        "who_touched_me/node_modules/vite/bin/vite.js",
+        "node_modules/vite/bin/vite.js",
         "who_touched_me",
         "--port",
         "8839",
