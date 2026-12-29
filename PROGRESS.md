@@ -9,7 +9,7 @@ Never press that button for them.
 
 **Since 29 Dec 2026 everything is in ONE private repo, `AsirPraveen/Biblical-games`, whose top is this
 folder** (the user had too many repos). No new repo per project: a new project is a new folder, sent
-with `_shared/ship.sh`. The repo links in the table below are the old separate repos. Old git data:
+with `_shared/ship.sh`. The repo links in the table below no longer work: those repos were deleted on 29 Dec (user said yes). Old git data:
 `D:\apps\Biblical games - old git backup`. Old and new commit numbers: `_shared/commit-map.tsv`.
 
 ## What the user wants from each one
